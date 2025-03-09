@@ -128,6 +128,15 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="TestLauncher.cpp" />
+    <ClCompile Include="Tools.cpp" />
+    <ClCompile Include="WorkWithExplorer.cpp" />
+    <ClCompile Include="WorkWithLogger.cpp" />
+    <ClCompile Include="WorkWithStrings.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="TestLauncher.h" />
+    <ClInclude Include="Tools.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

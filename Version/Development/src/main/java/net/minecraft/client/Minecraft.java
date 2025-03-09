@@ -34,8 +34,6 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.datafixers.DataFixer;
 import com.mojang.logging.LogUtils;
-import com.mojang.realmsclient.client.RealmsClient;
-import com.mojang.realmsclient.gui.RealmsDataFetcher;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -147,7 +145,6 @@ import net.minecraft.client.resources.MobEffectTextureManager;
 import net.minecraft.client.resources.PaintingTextureManager;
 import net.minecraft.client.resources.SkinManager;
 import net.minecraft.client.resources.SplashManager;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.language.LanguageManager;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelManager;
@@ -250,6 +247,7 @@ import org.apache.commons.io.FileUtils;
 import org.joml.Matrix4f;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
 import org.slf4j.Logger;
+import woowz.st.SurvivalTools;
 
 @OnlyIn(Dist.CLIENT)
 public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements WindowEventHandler {
@@ -328,7 +326,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    private final BlockEntityRenderDispatcher blockEntityRenderDispatcher;
    private final ClientTelemetryManager telemetryManager;
    private final ProfileKeyPairManager profileKeyPairManager;
-   private final RealmsDataFetcher realmsDataFetcher;
    private final QuickPlayLog quickPlayLog;
    @Nullable
    public MultiPlayerGameMode gameMode;
@@ -389,7 +386,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    private double gpuUtilization;
    @Nullable
    private TimerQuery.FrameProfile currentFrameProfile;
-   private final Realms32BitWarningStatus realms32BitWarningStatus;
    private final GameNarrator narrator;
    private final ChatListener chatListener;
    private ReportingContext reportingContext;
@@ -423,7 +419,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.userApiService = this.createUserApiService(this.authenticationService, p_91084_);
       LOGGER.info("Setting user: {}", (Object)this.user.getName());
       LOGGER.debug("(Session ID is {})", (Object)this.user.getSessionId());
-      this.demo = p_91084_.game.demo;
+      this.demo = false;
       this.allowsMultiplayer = !p_91084_.game.disableMultiplayer;
       this.allowsChat = !p_91084_.game.disableChat;
       this.is64bit = checkIs64Bit();
@@ -528,8 +524,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.resourceManager.registerReloadListener(this.regionalCompliancies);
       this.gui = new Gui(this, this.itemRenderer);
       this.debugRenderer = new DebugRenderer(this);
-      RealmsClient realmsclient = RealmsClient.create(this);
-      this.realmsDataFetcher = new RealmsDataFetcher(realmsclient);
       RenderSystem.setErrorCallback(this::onFullscreenError);
       if (this.mainRenderTarget.width == this.window.getWidth() && this.mainRenderTarget.height == this.window.getHeight()) {
          if (this.options.fullscreen().get() && !this.window.isFullscreen()) {
@@ -553,7 +547,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.gameRenderer.preloadUiShader(this.vanillaPackResources.asProvider());
       this.telemetryManager = new ClientTelemetryManager(this, this.userApiService, this.user);
       this.profileKeyPairManager = ProfileKeyPairManager.create(this.userApiService, this.user, path);
-      this.realms32BitWarningStatus = new Realms32BitWarningStatus(this);
       this.narrator = new GameNarrator(this);
       this.narrator.checkStatus(this.options.narrator().get() != NarratorStatus.OFF);
       this.chatListener = new ChatListener(this);
@@ -564,7 +557,8 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.reloadStateTracker.startReload(ResourceLoadStateTracker.ReloadReason.INITIAL, list);
       ReloadInstance reloadinstance = this.resourceManager.createReload(Util.backgroundExecutor(), this, RESOURCE_RELOAD_INITIAL_TASK, list);
       GameLoadTimesEvent.INSTANCE.beginStep(TelemetryProperty.LOAD_TIME_LOADING_OVERLAY_MS);
-      Minecraft.GameLoadCookie minecraft$gameloadcookie = new Minecraft.GameLoadCookie(realmsclient, p_91084_.quickPlay);
+      Minecraft.GameLoadCookie minecraft$gameloadcookie = new Minecraft.GameLoadCookie(p_91084_.quickPlay);
+      SurvivalTools.StartMinecraft();
       this.setOverlay(new LoadingOverlay(this, reloadinstance, (p_296164_) -> {
          Util.ifElse(p_296164_, (p_296162_) -> {
             this.rollbackResourcePacks(p_296162_, minecraft$gameloadcookie);
@@ -605,7 +599,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.addInitialScreens(list);
       Runnable runnable = () -> {
          if (p_299870_ != null && p_299870_.quickPlayData().isEnabled()) {
-            QuickPlay.connect(this, p_299870_.quickPlayData(), p_299870_.realmsClient());
+            QuickPlay.connect(this, p_299870_.quickPlayData());
          } else {
             this.setScreen(new TitleScreen(true));
          }
@@ -672,29 +666,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    }
 
    private String createTitle() {
-      StringBuilder stringbuilder = new StringBuilder("Minecraft");
-      if (checkModStatus().shouldReportAsModified()) {
-         stringbuilder.append("*");
-      }
-
-      stringbuilder.append(" ");
-      stringbuilder.append(SharedConstants.getCurrentVersion().getName());
-      ClientPacketListener clientpacketlistener = this.getConnection();
-      if (clientpacketlistener != null && clientpacketlistener.getConnection().isConnected()) {
-         stringbuilder.append(" - ");
-         ServerData serverdata = this.getCurrentServer();
-         if (this.singleplayerServer != null && !this.singleplayerServer.isPublished()) {
-            stringbuilder.append(I18n.get("title.singleplayer"));
-         } else if (serverdata != null && serverdata.isRealm()) {
-            stringbuilder.append(I18n.get("title.multiplayer.realms"));
-         } else if (this.singleplayerServer == null && (serverdata == null || !serverdata.isLan())) {
-            stringbuilder.append(I18n.get("title.multiplayer.other"));
-         } else {
-            stringbuilder.append(I18n.get("title.multiplayer.lan"));
-         }
-      }
-
-      return stringbuilder.toString();
+      return "SurvivalTools (ALPHA TEST)";
    }
 
    private UserApiService createUserApiService(YggdrasilAuthenticationService p_193586_, GameConfig p_193587_) {
@@ -2823,10 +2795,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.getProfileKeyPairManager().prepareKeyPair();
    }
 
-   public Realms32BitWarningStatus getRealms32BitWarningStatus() {
-      return this.realms32BitWarningStatus;
-   }
-
    @Nullable
    public SignatureValidator getProfileKeySignatureValidator() {
       return SignatureValidator.from(this.authenticationService.getServicesKeySet(), ServicesKeyType.PROFILE_KEY);
@@ -2850,10 +2818,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
 
    public ReportingContext getReportingContext() {
       return this.reportingContext;
-   }
-
-   public RealmsDataFetcher realmsDataFetcher() {
-      return this.realmsDataFetcher;
    }
 
    public QuickPlayLog quickPlayLog() {
@@ -2906,6 +2870,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    }
 
    @OnlyIn(Dist.CLIENT)
-   static record GameLoadCookie(RealmsClient realmsClient, GameConfig.QuickPlayData quickPlayData) {
+   static record GameLoadCookie(GameConfig.QuickPlayData quickPlayData) {
    }
 }

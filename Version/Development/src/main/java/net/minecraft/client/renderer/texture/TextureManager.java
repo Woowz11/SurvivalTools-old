@@ -4,7 +4,6 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
-import com.mojang.realmsclient.gui.screens.RealmsPopupScreen;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -183,7 +182,6 @@ public class TextureManager implements PreparableReloadListener, Tickable, AutoC
       CompletableFuture<Void> completablefuture = new CompletableFuture<>();
       TitleScreen.preloadResources(this, p_118480_).thenCompose(p_118476_::wait).thenAcceptAsync((p_247950_) -> {
          MissingTextureAtlasSprite.getTexture();
-         RealmsPopupScreen.updateCarouselImages(this.resourceManager);
          Iterator<Map.Entry<ResourceLocation, AbstractTexture>> iterator = this.byPath.entrySet().iterator();
 
          while(iterator.hasNext()) {

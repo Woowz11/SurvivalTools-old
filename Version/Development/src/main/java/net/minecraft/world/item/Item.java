@@ -85,14 +85,15 @@ public class Item implements FeatureElement, ItemLike {
       return BY_BLOCK.getOrDefault(p_41440_, Items.AIR);
    }
 
-   public Item(Item.Properties p_41383_) {
-      this.rarity = p_41383_.rarity;
-      this.craftingRemainingItem = p_41383_.craftingRemainingItem;
-      this.maxDamage = p_41383_.maxDamage;
-      this.maxStackSize = p_41383_.maxStackSize;
-      this.foodProperties = p_41383_.foodProperties;
-      this.isFireResistant = p_41383_.isFireResistant;
-      this.requiredFeatures = p_41383_.requiredFeatures;
+   public Item(Item.Properties ItemProp) {
+      this.rarity                = ItemProp.rarity;
+      this.maxDamage             = ItemProp.maxDamage;
+      this.maxStackSize          = ItemProp.maxStackSize;
+      this.foodProperties        = ItemProp.foodProperties;
+      this.isFireResistant       = ItemProp.isFireResistant;
+      this.requiredFeatures      = ItemProp.requiredFeatures;
+      this.craftingRemainingItem = ItemProp.craftingRemainingItem;
+
       if (SharedConstants.IS_RUNNING_IN_IDE) {
          String s = this.getClass().getSimpleName();
          if (!s.endsWith("Item")) {
@@ -253,7 +254,7 @@ public class Item implements FeatureElement, ItemLike {
 
    public int getUseDuration(ItemStack p_41454_) {
       if (p_41454_.getItem().isEdible()) {
-         return this.getFoodProperties().isFastFood() ? 16 : 32;
+         return this.getFoodProperties().isFastFood() ? 16 : EAT_DURATION;
       } else {
          return 0;
       }
@@ -367,7 +368,7 @@ public class Item implements FeatureElement, ItemLike {
    }
 
    public static class Properties {
-      int maxStackSize = 64;
+      int maxStackSize = MAX_STACK_SIZE;
       int maxDamage;
       @Nullable
       Item craftingRemainingItem;

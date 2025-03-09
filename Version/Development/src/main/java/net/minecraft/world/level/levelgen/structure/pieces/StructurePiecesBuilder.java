@@ -29,8 +29,6 @@ public class StructurePiecesBuilder implements StructurePieceAccessor {
 
    }
 
-   /** @deprecated */
-   @Deprecated
    public int moveBelowSeaLevel(int p_226966_, int p_226967_, RandomSource p_226968_, int p_226969_) {
       int i = p_226966_ - p_226969_;
       BoundingBox boundingbox = this.getBoundingBox();
@@ -44,7 +42,6 @@ public class StructurePiecesBuilder implements StructurePieceAccessor {
       return k;
    }
 
-   /** @deprecated */
    public void moveInsideHeights(RandomSource p_226971_, int p_226972_, int p_226973_) {
       BoundingBox boundingbox = this.getBoundingBox();
       int i = p_226973_ - p_226972_ + 1 - boundingbox.getYSpan();

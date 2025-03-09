@@ -1,0 +1,25 @@
+package woowz.st.components;
+
+import woowz.st.other.ST_Check;
+
+public class STC_TKey {
+    public String ru; /* Русское */
+    public String en; /* Английское */
+
+    public STC_TKey(String base){
+        ru = ST_Check.N(base,"Не назначено название на кодовом уровне!");
+    }
+
+    private String Check(String str, String Language){
+        return ST_Check.N(str,ru + " [No " + Language + " version]");
+    }
+
+    public static STC_TKey RU(String str){
+        return new STC_TKey(str);
+    }
+
+    public STC_TKey EN(String str){
+        en = Check(str,"English");
+        return this;
+    }
+}

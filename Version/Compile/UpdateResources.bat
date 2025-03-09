@@ -1,0 +1,1 @@
+W:\Other\SurvivalTools\Launcher\SurvivalTools\x64\Debug\SurvivalTools.exe UpdateResources "W:\Other\SurvivalTools\Version\Compile\Resources" "C:\Users\Woowz11\.gradle\caches\forge_gradle\minecraft_repo\versions\1.20.2-20230921.100330\client-extra.jar"

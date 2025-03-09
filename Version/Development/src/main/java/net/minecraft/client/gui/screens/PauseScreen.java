@@ -1,6 +1,5 @@
 package net.minecraft.client.gui.screens;
 
-import com.mojang.realmsclient.RealmsMainScreen;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.SharedConstants;
@@ -112,8 +111,6 @@ public class PauseScreen extends Screen {
       TitleScreen titlescreen = new TitleScreen();
       if (flag) {
          this.minecraft.setScreen(titlescreen);
-      } else if (serverdata != null && serverdata.isRealm()) {
-         this.minecraft.setScreen(new RealmsMainScreen(titlescreen));
       } else {
          this.minecraft.setScreen(new JoinMultiplayerScreen(titlescreen));
       }

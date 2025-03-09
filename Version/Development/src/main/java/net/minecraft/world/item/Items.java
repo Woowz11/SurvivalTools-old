@@ -16,6 +16,7 @@ import net.minecraft.world.item.armortrim.TrimPatterns;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
+import woowz.st.register.STR_Items;
 
 public class Items {
    public static final Item AIR = registerBlock(Blocks.AIR, new AirItem(Blocks.AIR, new Item.Properties()));
@@ -1273,6 +1274,8 @@ public class Items {
    public static final Item SHELTER_POTTERY_SHERD = registerItem("shelter_pottery_sherd", new Item(new Item.Properties()));
    public static final Item SKULL_POTTERY_SHERD = registerItem("skull_pottery_sherd", new Item(new Item.Properties()));
    public static final Item SNORT_POTTERY_SHERD = registerItem("snort_pottery_sherd", new Item(new Item.Properties()));
+
+   public static final boolean SurvivalTools_Items_Registered = STR_Items.RegisterAll();
 
    public static Item registerBlock(Block p_42806_) {
       return registerBlock(new BlockItem(p_42806_, new Item.Properties()));

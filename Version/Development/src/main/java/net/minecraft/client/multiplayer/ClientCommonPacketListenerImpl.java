@@ -45,7 +45,6 @@ import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
 import net.minecraft.network.protocol.common.custom.BrandPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.common.custom.DiscardedPayload;
-import net.minecraft.realms.DisconnectedRealmsScreen;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagNetworkSerialization;
@@ -235,7 +234,7 @@ public abstract class ClientCommonPacketListenerImpl implements ClientCommonPack
       Screen screen = Objects.requireNonNullElseGet(this.postDisconnectScreen, () -> {
          return new JoinMultiplayerScreen(new TitleScreen());
       });
-      return (Screen)(this.serverData != null && this.serverData.isRealm() ? new DisconnectedRealmsScreen(screen, GENERIC_DISCONNECT_MESSAGE, p_299787_) : new DisconnectedScreen(screen, GENERIC_DISCONNECT_MESSAGE, p_299787_));
+      return (Screen)(new DisconnectedScreen(screen, GENERIC_DISCONNECT_MESSAGE, p_299787_));
    }
 
    @Nullable

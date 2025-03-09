@@ -45,7 +45,7 @@ public interface AbuseReportSender {
 
       public CompletableFuture<Unit> send(UUID p_239470_, ReportType p_297714_, AbuseReport p_239471_) {
          return CompletableFuture.supplyAsync(() -> {
-            AbuseReportRequest abusereportrequest = new AbuseReportRequest(1, p_239470_, p_239471_, this.environment.clientInfo(), this.environment.thirdPartyServerInfo(), this.environment.realmInfo(), p_297714_.backendName());
+            AbuseReportRequest abusereportrequest = new AbuseReportRequest(1, p_239470_, p_239471_, this.environment.clientInfo(), this.environment.thirdPartyServerInfo(), null, p_297714_.backendName());
 
             try {
                this.userApiService.reportAbuse(abusereportrequest);

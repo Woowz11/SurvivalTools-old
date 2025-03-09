@@ -133,10 +133,6 @@ public abstract class ChunkAccess implements BlockGetter, BiomeManager.NoiseBiom
       return -1;
    }
 
-   /** @deprecated */
-   @Deprecated(
-      forRemoval = true
-   )
    public int getHighestSectionPosition() {
       int i = this.getHighestFilledSectionIndex();
       return i == -1 ? this.getMinBuildHeight() : SectionPos.sectionToBlockCoord(this.getSectionYFromSectionIndex(i));

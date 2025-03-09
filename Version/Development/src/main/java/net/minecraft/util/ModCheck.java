@@ -33,9 +33,9 @@ public record ModCheck(ModCheck.Confidence confidence, String description) {
       final String description;
       final boolean shouldReportAsModified;
 
-      private Confidence(String p_184622_, boolean p_184623_) {
-         this.description = p_184622_;
-         this.shouldReportAsModified = p_184623_;
+      private Confidence(String Description, boolean Modified) {
+         this.description = Description;
+         this.shouldReportAsModified = false;
       }
    }
 }

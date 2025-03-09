@@ -122,10 +122,6 @@ public record Advancement(Optional<ResourceLocation> parent, Optional<DisplayInf
          return this;
       }
 
-      /** @deprecated */
-      @Deprecated(
-         forRemoval = true
-      )
       public Advancement.Builder parent(ResourceLocation p_138397_) {
          this.parent = Optional.of(p_138397_);
          return this;

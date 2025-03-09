@@ -39,7 +39,6 @@ import net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket;
 import net.minecraft.network.protocol.login.ServerboundKeyPacket;
 import net.minecraft.network.protocol.login.ServerboundLoginAcknowledgedPacket;
 import net.minecraft.network.protocol.login.custom.CustomQueryAnswerPayload;
-import net.minecraft.realms.DisconnectedRealmsScreen;
 import net.minecraft.util.Crypt;
 import net.minecraft.util.HttpUtil;
 import net.minecraft.world.flag.FeatureFlags;
@@ -154,12 +153,7 @@ public class ClientHandshakePacketListenerImpl implements ClientLoginPacketListe
    }
 
    public void onDisconnect(Component p_104543_) {
-      if (this.serverData != null && this.serverData.isRealm()) {
-         this.minecraft.setScreen(new DisconnectedRealmsScreen(this.parent, CommonComponents.CONNECT_FAILED, p_104543_));
-      } else {
-         this.minecraft.setScreen(new DisconnectedScreen(this.parent, CommonComponents.CONNECT_FAILED, p_104543_));
-      }
-
+      this.minecraft.setScreen(new DisconnectedScreen(this.parent, CommonComponents.CONNECT_FAILED, p_104543_));
    }
 
    public boolean isAcceptingMessages() {

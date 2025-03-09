@@ -1,8 +1,63 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "minecraft:block/tnt_bottom",
-    "side": "minecraft:block/tnt_side",
-    "top": "minecraft:block/tnt_top"
-  }
+	"credit": "By Woowz11",
+	"textures": {
+		"missing": "minecraft:block/dirt"
+	},
+	"elements": [
+		{
+			"from": [0, 30, 0],
+			"to": [9, 42, 10],
+			"color": 1,
+			"faces": {
+				"north": {"uv": [0, 0, 9, 12], "texture": "#missing"},
+				"east": {"uv": [0, 0, 10, 12], "texture": "#missing"},
+				"south": {"uv": [0, 0, 9, 12], "texture": "#missing"},
+				"west": {"uv": [0, 0, 10, 12], "texture": "#missing"},
+				"up": {"uv": [0, 0, 9, 10], "texture": "#missing"},
+				"down": {"uv": [0, 0, 9, 10], "texture": "#missing"}
+			}
+		},
+		{
+			"from": [-47.5, 6.5, 5],
+			"to": [-35.5, 15.5, 15],
+			"rotation": {"angle": 33, "axis": "z", "origin": [8.5, 11, 10]},
+			"color": 1,
+			"faces": {
+				"north": {"uv": [0, 0, 9, 12], "rotation": 270, "texture": "#missing"},
+				"east": {"uv": [0, 0, 9, 10], "rotation": 90, "texture": "#missing"},
+				"south": {"uv": [0, 0, 9, 12], "rotation": 90, "texture": "#missing"},
+				"west": {"uv": [0, 0, 9, 10], "rotation": 90, "texture": "#missing"},
+				"up": {"uv": [0, 0, 10, 12], "rotation": 90, "texture": "#missing"},
+				"down": {"uv": [0, 0, 10, 12], "rotation": 90, "texture": "#missing"}
+			}
+		},
+		{
+			"from": [4, 5, -12],
+			"to": [13, 17, -2],
+			"rotation": {"angle": -85.5, "axis": "z", "origin": [8.5, 11, -7]},
+			"color": 1,
+			"faces": {
+				"north": {"uv": [0, 0, 9, 12], "texture": "#missing"},
+				"east": {"uv": [0, 0, 10, 12], "texture": "#missing"},
+				"south": {"uv": [0, 0, 9, 12], "texture": "#missing"},
+				"west": {"uv": [0, 0, 10, 12], "texture": "#missing"},
+				"up": {"uv": [0, 0, 9, 10], "texture": "#missing"},
+				"down": {"uv": [0, 0, 9, 10], "texture": "#missing"}
+			}
+		},
+		{
+			"from": [4, 6, 18],
+			"to": [13, 16, 30],
+			"rotation": {"angle": -90.2, "axis": "x", "origin": [8.5, 11, 24]},
+			"color": 1,
+			"faces": {
+				"north": {"uv": [0, 0, 9, 10], "rotation": 180, "texture": "#missing"},
+				"east": {"uv": [0, 0, 10, 12], "rotation": 270, "texture": "#missing"},
+				"south": {"uv": [0, 0, 9, 10], "texture": "#missing"},
+				"west": {"uv": [0, 0, 10, 12], "rotation": 90, "texture": "#missing"},
+				"up": {"uv": [0, 0, 9, 12], "rotation": 180, "texture": "#missing"},
+				"down": {"uv": [0, 0, 9, 12], "texture": "#missing"}
+			}
+		}
+	]
 }

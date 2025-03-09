@@ -856,16 +856,17 @@ public class Util {
          this.telemetryName = p_183998_;
       }
 
-      public void openUrl(URL p_137651_) {
+      @SuppressWarnings("removal")
+      public void openUrl(URL URLLink) {
          try {
             Process process = AccessController.doPrivileged((PrivilegedExceptionAction<Process>)(() -> {
-               return Runtime.getRuntime().exec(this.getOpenUrlArguments(p_137651_));
+               return Runtime.getRuntime().exec(this.getOpenUrlArguments(URLLink));
             }));
             process.getInputStream().close();
             process.getErrorStream().close();
             process.getOutputStream().close();
          } catch (IOException | PrivilegedActionException privilegedactionexception) {
-            Util.LOGGER.error("Couldn't open url '{}'", p_137651_, privilegedactionexception);
+            Util.LOGGER.error("Couldn't open url '{}'", URLLink, privilegedactionexception);
          }
 
       }

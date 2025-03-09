@@ -98,22 +98,17 @@ public class BlockElement {
          return blockelementrotation;
       }
 
-      private float getAngle(JsonObject p_111343_) {
-         float f = GsonHelper.getAsFloat(p_111343_, "angle");
-         if (f != 0.0F && Mth.abs(f) != 22.5F && Mth.abs(f) != 45.0F) {
-            throw new JsonParseException("Invalid rotation " + f + " found, only -45/-22.5/0/22.5/45 allowed");
-         } else {
-            return f;
-         }
+      private float getAngle(JsonObject ModelInfo) {
+         return GsonHelper.getAsFloat(ModelInfo, "angle");
       }
 
-      private Direction.Axis getAxis(JsonObject p_111345_) {
-         String s = GsonHelper.getAsString(p_111345_, "axis");
-         Direction.Axis direction$axis = Direction.Axis.byName(s.toLowerCase(Locale.ROOT));
-         if (direction$axis == null) {
-            throw new JsonParseException("Invalid rotation axis: " + s);
+      private Direction.Axis getAxis(JsonObject ModelInfo) {
+         String Axis = GsonHelper.getAsString(ModelInfo, "axis");
+         Direction.Axis Axis_Direction = Direction.Axis.byName(Axis.toLowerCase(Locale.ROOT));
+         if (Axis_Direction == null) {
+            throw new JsonParseException("Invalid rotation axis: " + Axis);
          } else {
-            return direction$axis;
+            return Axis_Direction;
          }
       }
 
@@ -148,21 +143,11 @@ public class BlockElement {
       }
 
       private Vector3f getTo(JsonObject p_111353_) {
-         Vector3f vector3f = this.getVector3f(p_111353_, "to");
-         if (!(vector3f.x() < -16.0F) && !(vector3f.y() < -16.0F) && !(vector3f.z() < -16.0F) && !(vector3f.x() > 32.0F) && !(vector3f.y() > 32.0F) && !(vector3f.z() > 32.0F)) {
-            return vector3f;
-         } else {
-            throw new JsonParseException("'to' specifier exceeds the allowed boundaries: " + vector3f);
-         }
+         return this.getVector3f(p_111353_, "to");
       }
 
       private Vector3f getFrom(JsonObject p_111347_) {
-         Vector3f vector3f = this.getVector3f(p_111347_, "from");
-         if (!(vector3f.x() < -16.0F) && !(vector3f.y() < -16.0F) && !(vector3f.z() < -16.0F) && !(vector3f.x() > 32.0F) && !(vector3f.y() > 32.0F) && !(vector3f.z() > 32.0F)) {
-            return vector3f;
-         } else {
-            throw new JsonParseException("'from' specifier exceeds the allowed boundaries: " + vector3f);
-         }
+         return this.getVector3f(p_111347_, "from");
       }
 
       private Vector3f getVector3f(JsonObject p_111335_, String p_111336_) {

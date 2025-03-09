@@ -35,8 +35,8 @@ public class Frustum {
       double d0 = Math.floor(this.camX / (double)p_194442_) * (double)p_194442_;
       double d1 = Math.floor(this.camY / (double)p_194442_) * (double)p_194442_;
       double d2 = Math.floor(this.camZ / (double)p_194442_) * (double)p_194442_;
-      double d3 = Math.ceil(this.camX / (double)p_194442_) * (double)p_194442_;
-      double d4 = Math.ceil(this.camY / (double)p_194442_) * (double)p_194442_;
+      double d3 = Math.ceil (this.camX / (double)p_194442_) * (double)p_194442_;
+      double d4 = Math.ceil (this.camY / (double)p_194442_) * (double)p_194442_;
 
       for(double d5 = Math.ceil(this.camZ / (double)p_194442_) * (double)p_194442_; this.intersection.intersectAab((float)(d0 - this.camX), (float)(d1 - this.camY), (float)(d2 - this.camZ), (float)(d3 - this.camX), (float)(d4 - this.camY), (float)(d5 - this.camZ)) != -2; this.camZ -= (double)(this.viewVector.z() * 4.0F)) {
          this.camX -= (double)(this.viewVector.x() * 4.0F);
@@ -58,17 +58,11 @@ public class Frustum {
       this.viewVector = this.matrix.transformTranspose(new Vector4f(0.0F, 0.0F, 1.0F, 0.0F));
    }
 
-   public boolean isVisible(AABB p_113030_) {
-      return this.cubeInFrustum(p_113030_.minX, p_113030_.minY, p_113030_.minZ, p_113030_.maxX, p_113030_.maxY, p_113030_.maxZ);
+   public boolean isVisible(AABB Box) {
+      return this.cubeInFrustum(Box.minX, Box.minY, Box.minZ, Box.maxX, Box.maxY, Box.maxZ);
    }
 
-   private boolean cubeInFrustum(double p_113007_, double p_113008_, double p_113009_, double p_113010_, double p_113011_, double p_113012_) {
-      float f = (float)(p_113007_ - this.camX);
-      float f1 = (float)(p_113008_ - this.camY);
-      float f2 = (float)(p_113009_ - this.camZ);
-      float f3 = (float)(p_113010_ - this.camX);
-      float f4 = (float)(p_113011_ - this.camY);
-      float f5 = (float)(p_113012_ - this.camZ);
-      return this.intersection.testAab(f, f1, f2, f3, f4, f5);
+   private boolean cubeInFrustum(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
+      return this.intersection.testAab((float)(minX - this.camX), (float)(minY - this.camY), (float)(minZ - this.camZ), (float)(maxX - this.camX), (float)(maxY - this.camY), (float)(maxZ - this.camZ));
    }
 }

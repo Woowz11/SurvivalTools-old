@@ -1,0 +1,1 @@
+W:\Other\SurvivalTools\Launcher\SurvivalTools\x64\Debug\SurvivalTools.exe Compile "W:\Other\SurvivalTools\Version\Compile\Resources\assets" "W:\Other\SurvivalTools\Version\Compile\Resources\data" "W:\Other\SurvivalTools\Version\Development\build\libs\mcp-reborn-1.0.0.jar" "W:\Other\SurvivalTools\Version\1.20.2.jar"

@@ -386,30 +386,30 @@ public class ModelBakery {
       });
    }
 
-   private BlockModel loadBlockModel(ResourceLocation p_119365_) throws IOException {
-      String s = p_119365_.getPath();
-      if ("builtin/generated".equals(s)) {
+   private BlockModel loadBlockModel(ResourceLocation RL) throws IOException {
+      String Path = RL.getPath();
+      if ("builtin/generated".equals(Path)) {
          return GENERATION_MARKER;
-      } else if ("builtin/entity".equals(s)) {
+      } else if ("builtin/entity".equals(Path)) {
          return BLOCK_ENTITY_MARKER;
-      } else if (s.startsWith("builtin/")) {
-         String s1 = s.substring("builtin/".length());
+      } else if (Path.startsWith("builtin/")) {
+         String s1 = Path.substring("builtin/".length());
          String s2 = BUILTIN_MODELS.get(s1);
          if (s2 == null) {
-            throw new FileNotFoundException(p_119365_.toString());
+            throw new FileNotFoundException(RL.toString());
          } else {
             Reader reader = new StringReader(s2);
             BlockModel blockmodel1 = BlockModel.fromStream(reader);
-            blockmodel1.name = p_119365_.toString();
+            blockmodel1.name = RL.toString();
             return blockmodel1;
          }
       } else {
-         ResourceLocation resourcelocation = MODEL_LISTER.idToFile(p_119365_);
+         ResourceLocation resourcelocation = MODEL_LISTER.idToFile(RL);
          BlockModel blockmodel = this.modelResources.get(resourcelocation);
          if (blockmodel == null) {
             throw new FileNotFoundException(resourcelocation.toString());
          } else {
-            blockmodel.name = p_119365_.toString();
+            blockmodel.name = RL.toString();
             return blockmodel;
          }
       }
