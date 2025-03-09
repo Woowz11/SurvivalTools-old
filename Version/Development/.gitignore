@@ -10,5 +10,6 @@ gradle-app.setting
 .idea
 *.iml
 run/
+runserver/
 
 out/

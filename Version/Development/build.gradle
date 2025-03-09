@@ -93,7 +93,7 @@ tasks.register('runclient', JavaExec) {
     var versionJson = Utils.loadJson(downloadAssets.getMeta().get().getAsFile(), VersionJson.class)
 
     workingDir runFolder
-    args '--gameDir', '.'
+    args '--gameDir', runFolder
     args '--version', minecraft_version
     args '--assetsDir', runFolder.relativePath(assetsFolder)
     args '--assetIndex', versionJson.assetIndex.id
