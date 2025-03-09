@@ -1,0 +1,14 @@
+.gradle
+build/
+
+runclient
+
+gradle-app.setting
+
+!gradle-wrapper.jar
+
+.idea
+*.iml
+run/
+
+out/
