@@ -30,9 +30,6 @@ public class VillagerRenderer extends MobRenderer<Villager, VillagerModel<Villag
       float f = 0.9375F;
       if (p_116314_.isBaby()) {
          f *= 0.5F;
-         this.shadowRadius = 0.25F;
-      } else {
-         this.shadowRadius = 0.5F;
       }
 
       p_116315_.scale(f, f, f);

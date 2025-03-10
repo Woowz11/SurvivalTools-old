@@ -261,15 +261,15 @@ public class BufferBuilder extends DefaultedVertexConsumer implements BufferVert
 
    public void endVertex() {
       if (this.elementIndex != 0) {
-         throw new IllegalStateException("Not filled all elements of the vertex");
+         throw new IllegalStateException("Не все вершины вертикса были заполнены!");
       } else {
-         ++this.vertices;
+         this.vertices++;
          this.ensureVertexCapacity();
          if (this.mode == VertexFormat.Mode.LINES || this.mode == VertexFormat.Mode.LINE_STRIP) {
             int i = this.format.getVertexSize();
             this.buffer.put(this.nextElementByte, this.buffer, this.nextElementByte - i, i);
             this.nextElementByte += i;
-            ++this.vertices;
+            this.vertices++;
             this.ensureVertexCapacity();
          }
 

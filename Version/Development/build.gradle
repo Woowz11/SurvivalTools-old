@@ -93,12 +93,16 @@ tasks.register('runclient', JavaExec) {
     var versionJson = Utils.loadJson(downloadAssets.getMeta().get().getAsFile(), VersionJson.class)
 
     workingDir runFolder
-    args '--checkGlErrors', ''
+    args '--checkGlErrors'
     args '--gameDir', runFolder
-    args '--version', 'SurvivalTools-Development'
     args '--assetsDir', runFolder.relativePath(assetsFolder)
     args '--assetIndex', versionJson.assetIndex.id
     args '--accessToken', '0'
+
+    args '--dev'
+    args '--debug'
+    args '--generateCache'
+
     main 'net.minecraft.client.main.Main'
 }
 

@@ -21,56 +21,41 @@ public class User {
    private final Optional<String> clientId;
    private final User.Type type;
 
-   public User(String p_193799_, UUID p_297254_, String p_193800_, Optional<String> p_193802_, Optional<String> p_193803_, User.Type p_193804_) {
-      this.name = p_193799_;
-      this.uuid = p_297254_;
-      this.accessToken = p_193800_;
-      this.xuid = p_193802_;
-      this.clientId = p_193803_;
-      this.type = p_193804_;
+   public User(String Username, UUID UUID_, String AcessToken, Optional<String> XUID, Optional<String> ClientID, User.Type UserType) {
+      this.name = Username;
+      this.uuid = UUID_;
+      this.accessToken = AcessToken;
+      this.xuid = XUID;
+      this.clientId = ClientID;
+      this.type = UserType;
    }
 
-   public String getSessionId() {
-      return "token:" + this.accessToken + ":" + UndashedUuid.toString(this.uuid);
-   }
-
-   public UUID getProfileId() {
-      return this.uuid;
-   }
-
-   public String getName() {
-      return this.name;
-   }
-
-   public String getAccessToken() {
-      return this.accessToken;
-   }
-
-   public Optional<String> getClientId() {
-      return this.clientId;
-   }
-
-   public Optional<String> getXuid() {
-      return this.xuid;
-   }
-
-   public User.Type getType() {
-      return this.type;
-   }
+   public String getSessionId()          { return "token:" + this.accessToken + ":" + UndashedUuid.toString(this.uuid); }
+   public UUID getProfileId()            { return this.uuid; }
+   public String getName()               { return this.name; }
+   public String getAccessToken()        { return this.accessToken; }
+   public Optional<String> getClientId() { return this.clientId; }
+   public Optional<String> getXuid()     { return this.xuid; }
+   public User.Type getType()            { return this.type; }
 
    @OnlyIn(Dist.CLIENT)
    public static enum Type {
-      LEGACY("legacy"),
-      MOJANG("mojang"),
-      MSA("msa");
+      UNREGISTERED("unregistered"), /* Пользователь не зарегесрированый */
+      NOINTERNET  ("nointernet"  ), /* Отсутвует интернет */
+      REGISTERED  ("registered"  ), /* Пользователь зарегестированный */
+      DEVELOPER   ("developer"   ), /* Разработчик проекта */
+      BADHOST     ("badhost"     ), /* Проблемы с подключением */
+      BANNED      ("banned"      ), /* Пользователь забанен */
+      ADMIN       ("admin"       ), /* Администатор */
+      INDEV       ("indev"       ); /* Тестовый аккаунт, для разработки */
 
       private static final Map<String, User.Type> BY_NAME = Arrays.stream(values()).collect(Collectors.toMap((p_92560_) -> {
          return p_92560_.name;
       }, Function.identity()));
       private final String name;
 
-      private Type(String p_92558_) {
-         this.name = p_92558_;
+      private Type(String TypeOfUser) {
+         this.name = TypeOfUser;
       }
 
       @Nullable

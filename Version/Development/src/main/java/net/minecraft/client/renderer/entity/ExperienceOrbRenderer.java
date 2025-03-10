@@ -22,8 +22,6 @@ public class ExperienceOrbRenderer extends EntityRenderer<ExperienceOrb> {
 
    public ExperienceOrbRenderer(EntityRendererProvider.Context p_174110_) {
       super(p_174110_);
-      this.shadowRadius = 0.15F;
-      this.shadowStrength = 0.75F;
    }
 
    protected int getBlockLightLevel(ExperienceOrb p_114606_, BlockPos p_114607_) {

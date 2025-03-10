@@ -21,7 +21,6 @@ public class SlimeRenderer extends MobRenderer<Slime, SlimeModel<Slime>> {
    }
 
    public void render(Slime p_115976_, float p_115977_, float p_115978_, PoseStack p_115979_, MultiBufferSource p_115980_, int p_115981_) {
-      this.shadowRadius = 0.25F * (float)p_115976_.getSize();
       super.render(p_115976_, p_115977_, p_115978_, p_115979_, p_115980_, p_115981_);
    }
 

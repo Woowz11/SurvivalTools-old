@@ -257,9 +257,9 @@ public class GuiGraphics {
       this.drawString(p_282122_, p_282898_, p_281490_ - p_282122_.width(p_282898_) / 2, p_282853_, p_281258_);
    }
 
-   public void drawCenteredString(Font p_282901_, Component p_282456_, int p_283083_, int p_282276_, int p_281457_) {
-      FormattedCharSequence formattedcharsequence = p_282456_.getVisualOrderText();
-      this.drawString(p_282901_, formattedcharsequence, p_283083_ - p_282901_.width(formattedcharsequence) / 2, p_282276_, p_281457_);
+   public void drawCenteredString(Font Font_, Component Text, int x, int y, int Color) {
+      FormattedCharSequence formattedcharsequence = Text.getVisualOrderText();
+      this.drawString(Font_, formattedcharsequence, x - Font_.width(formattedcharsequence) / 2, y, Color);
    }
 
    public void drawCenteredString(Font p_282592_, FormattedCharSequence p_281854_, int p_281573_, int p_283511_, int p_282577_) {
@@ -280,8 +280,8 @@ public class GuiGraphics {
       }
    }
 
-   public int drawString(Font p_283019_, FormattedCharSequence p_283376_, int p_283379_, int p_283346_, int p_282119_) {
-      return this.drawString(p_283019_, p_283376_, p_283379_, p_283346_, p_282119_, true);
+   public int drawString(Font Font_, FormattedCharSequence p_283376_, int x, int y, int Color) {
+      return this.drawString(Font_, p_283376_, x, y, Color, true);
    }
 
    public int drawString(Font p_282636_, FormattedCharSequence p_281596_, int p_281586_, int p_282816_, int p_281743_, boolean p_282394_) {

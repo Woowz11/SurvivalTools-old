@@ -14,6 +14,13 @@ public class STC_TKey {
         return ST_Check.N(str,ru + " [No " + Language + " version]");
     }
 
+    public String toString(){
+        return "STC_TKey{\n" +
+                "RU(" + ru + ")\n" +
+                "EN(" + en + ")\n"
+                + "}";
+    }
+
     public static STC_TKey RU(String str){
         return new STC_TKey(str);
     }

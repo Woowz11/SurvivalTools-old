@@ -93,8 +93,8 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
       });
    };
 
-   protected Screen(Component p_96550_) {
-      this.title = p_96550_;
+   protected Screen(Component ScreenName) {
+      this.title = ScreenName;
    }
 
    public Component getTitle() {

@@ -11,5 +11,7 @@ public class STL_Items {
 
     public static void Install() {
         LIST.put("unknown", new STO_Item(STC_TKey.RU("Неизвестный предмет").EN("Unknown Item")));
+
+        CacheLists.CacheList("Items",LIST,STO_Item.class);
     }
 }

@@ -18,10 +18,6 @@ public class TurtleRenderer extends MobRenderer<Turtle, TurtleModel<Turtle>> {
    }
 
    public void render(Turtle p_116261_, float p_116262_, float p_116263_, PoseStack p_116264_, MultiBufferSource p_116265_, int p_116266_) {
-      if (p_116261_.isBaby()) {
-         this.shadowRadius *= 0.5F;
-      }
-
       super.render(p_116261_, p_116262_, p_116263_, p_116264_, p_116265_, p_116266_);
    }
 

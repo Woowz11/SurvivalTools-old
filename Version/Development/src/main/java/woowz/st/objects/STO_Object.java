@@ -12,4 +12,10 @@ public class STO_Object {
     public STO_Object(){
         this(null);
     }
+
+    public String toString(){
+        return "STO_Object{\n" +
+                "Name(" + Name.toString() + ")\n"
+                + "}";
+    }
 }

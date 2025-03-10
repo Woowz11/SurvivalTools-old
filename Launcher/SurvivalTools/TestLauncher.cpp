@@ -1,4 +1,4 @@
-#include <iostream>
+п»ї#include <iostream>
 #include <sstream>
 #include <vector>
 #include <string>
@@ -9,6 +9,7 @@
 void RunTestMinecraft() {
 	std::string Nickname = "STDev";
 	bool DevelopingVersion = true;
+	bool DebugVersion = true;
 
 	std::string Javaw = "W:\\STLauncher\\S\\j\\bin\\javaw.exe";
 	std::string MinecraftPath = "W:\\STLauncher\\S\\m";
@@ -23,7 +24,6 @@ void RunTestMinecraft() {
 	std::string MaxMemory = "-Xmx4096M";
 	std::string Width = "--width 925";
 	std::string Height = "--height 530";
-	std::string VersionType = "--versionType release";
 	std::string UserType = "--userType legacy";
 	std::string XUID = "--xuid ";
 	std::string ClientID = "--clientId ";
@@ -33,7 +33,6 @@ void RunTestMinecraft() {
 	std::string AssetIndex = "--assetIndex 8";
 	std::string AssetsDir = "--assetsDir " + AssetsPath;
 	std::string GameDir = "--gameDir " + MinecraftPath;
-	std::string GameVersion = "--version SurvivalTools";
 	std::string UserName = "--username " + Nickname;
 	std::string MainClass = "-Xss2M net.minecraft.client.main.Main";
 	std::string LauncherName = "-Dminecraft.launcher.brand=survivaltools-launcher";
@@ -128,7 +127,6 @@ void RunTestMinecraft() {
 	Arguments.push_back(Libraries);
 	Arguments.push_back(MainClass);
 	Arguments.push_back(UserName);
-	Arguments.push_back(GameVersion);
 	Arguments.push_back(GameDir);
 	Arguments.push_back(AssetsDir);
 	Arguments.push_back(AssetIndex);
@@ -137,11 +135,11 @@ void RunTestMinecraft() {
 	Arguments.push_back(ClientID);
 	Arguments.push_back(XUID);
 	Arguments.push_back(UserType);
-	Arguments.push_back(VersionType);
 	Arguments.push_back(Width);
 	Arguments.push_back(Height);
+	if (DebugVersion) { Arguments.push_back("--debug"); }
 
-	/* Добавление аргументов */
+	/* Р”РѕР±Р°РІР»РµРЅРёРµ Р°СЂРіСѓРјРµРЅС‚РѕРІ */
 	std::ostringstream oss;
 	for (size_t i = 0; i < Arguments.size(); i++) {
 		oss << Arguments[i];

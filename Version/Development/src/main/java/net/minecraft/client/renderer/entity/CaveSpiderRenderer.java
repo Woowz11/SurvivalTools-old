@@ -14,7 +14,6 @@ public class CaveSpiderRenderer extends SpiderRenderer<CaveSpider> {
 
    public CaveSpiderRenderer(EntityRendererProvider.Context p_173946_) {
       super(p_173946_, ModelLayers.CAVE_SPIDER);
-      this.shadowRadius *= 0.7F;
    }
 
    protected void scale(CaveSpider p_113974_, PoseStack p_113975_, float p_113976_) {

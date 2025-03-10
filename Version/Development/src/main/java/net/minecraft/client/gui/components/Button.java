@@ -60,25 +60,29 @@ public class Button extends AbstractButton {
          this.onPress = p_253761_;
       }
 
-      public Button.Builder pos(int p_254538_, int p_254216_) {
-         this.x = p_254538_;
-         this.y = p_254216_;
+      public Button.Builder pos(int x, int y) {
+         this.x = x;
+         this.y = y;
          return this;
       }
 
-      public Button.Builder width(int p_254259_) {
-         this.width = p_254259_;
+      public Button.Builder width(int w) {
+         this.width = w;
          return this;
       }
 
-      public Button.Builder size(int p_253727_, int p_254457_) {
-         this.width = p_253727_;
-         this.height = p_254457_;
+      public Button.Builder size(int w, int h) {
+         this.width = w;
+         this.height = h;
          return this;
       }
 
-      public Button.Builder bounds(int p_254166_, int p_253872_, int p_254522_, int p_253985_) {
-         return this.pos(p_254166_, p_253872_).size(p_254522_, p_253985_);
+      public Button.Builder bounds(int x, int y, int w, int h) {
+         return this.pos(x, y).size(w, h);
+      }
+
+      public Button.Builder boundsCentered(int x, int y, int w, int h) {
+         return this.pos(x - (int)Math.floor((double)w/2.0), y).size(w, h);
       }
 
       public Button.Builder tooltip(@Nullable Tooltip p_259609_) {

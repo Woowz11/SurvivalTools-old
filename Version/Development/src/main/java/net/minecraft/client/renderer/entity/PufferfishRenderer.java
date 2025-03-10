@@ -44,7 +44,6 @@ public class PufferfishRenderer extends MobRenderer<Pufferfish, EntityModel<Puff
       }
 
       this.puffStateO = i;
-      this.shadowRadius = 0.1F + 0.1F * (float)i;
       super.render(p_115777_, p_115778_, p_115779_, p_115780_, p_115781_, p_115782_);
    }
 

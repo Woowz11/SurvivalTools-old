@@ -39,7 +39,6 @@ public class EnderDragonRenderer extends EntityRenderer<EnderDragon> {
 
    public EnderDragonRenderer(EntityRendererProvider.Context p_173973_) {
       super(p_173973_);
-      this.shadowRadius = 0.5F;
       this.model = new EnderDragonRenderer.DragonModel(p_173973_.bakeLayer(ModelLayers.ENDER_DRAGON));
    }
 

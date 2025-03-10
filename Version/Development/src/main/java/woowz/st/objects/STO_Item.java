@@ -10,4 +10,10 @@ public class STO_Item extends STO_Object {
     public STO_Item(){
         this(null);
     }
+
+    public String toString(){
+        return "STO_Item{\n" +
+                "ObjectInfo(" + super.toString() + ")\n"
+                + "}";
+    }
 }

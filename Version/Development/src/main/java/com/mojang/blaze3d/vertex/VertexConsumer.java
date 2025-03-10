@@ -15,40 +15,40 @@ import org.lwjgl.system.MemoryStack;
 
 @OnlyIn(Dist.CLIENT)
 public interface VertexConsumer {
-   VertexConsumer vertex(double p_85945_, double p_85946_, double p_85947_);
+   VertexConsumer vertex(double x, double y, double z);
 
-   VertexConsumer color(int p_85973_, int p_85974_, int p_85975_, int p_85976_);
+   VertexConsumer color(int r, int g, int b, int a);
 
-   VertexConsumer uv(float p_85948_, float p_85949_);
+   VertexConsumer uv(float x, float y);
 
-   VertexConsumer overlayCoords(int p_85971_, int p_85972_);
+   VertexConsumer overlayCoords(int x, int y);
 
-   VertexConsumer uv2(int p_86010_, int p_86011_);
+   VertexConsumer uv2(int x, int y);
 
-   VertexConsumer normal(float p_86005_, float p_86006_, float p_86007_);
+   VertexConsumer normal(float x, float y, float z);
 
    void endVertex();
 
-   default void vertex(float p_85955_, float p_85956_, float p_85957_, float p_85958_, float p_85959_, float p_85960_, float p_85961_, float p_85962_, float p_85963_, int p_85964_, int p_85965_, float p_85966_, float p_85967_, float p_85968_) {
-      this.vertex((double)p_85955_, (double)p_85956_, (double)p_85957_);
-      this.color(p_85958_, p_85959_, p_85960_, p_85961_);
-      this.uv(p_85962_, p_85963_);
-      this.overlayCoords(p_85964_);
-      this.uv2(p_85965_);
-      this.normal(p_85966_, p_85967_, p_85968_);
+   default void vertex(float x, float y, float z, float r, float g, float b, float a, float uvx, float uvy, int OverlayCoords, int UV2, float nx, float ny, float nz) {
+      this.vertex((double)x, (double)y, (double)z);
+      this.color(r, g, b, a);
+      this.uv(uvx, uvy);
+      this.overlayCoords(OverlayCoords);
+      this.uv2(UV2);
+      this.normal(nx, ny, nz);
       this.endVertex();
    }
 
-   void defaultColor(int p_166901_, int p_166902_, int p_166903_, int p_166904_);
+   void defaultColor(int r, int g, int b, int a);
 
    void unsetDefaultColor();
 
-   default VertexConsumer color(float p_85951_, float p_85952_, float p_85953_, float p_85954_) {
-      return this.color((int)(p_85951_ * 255.0F), (int)(p_85952_ * 255.0F), (int)(p_85953_ * 255.0F), (int)(p_85954_ * 255.0F));
+   default VertexConsumer color(float r, float g, float b, float a) {
+      return this.color((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));
    }
 
-   default VertexConsumer color(int p_193480_) {
-      return this.color(FastColor.ARGB32.red(p_193480_), FastColor.ARGB32.green(p_193480_), FastColor.ARGB32.blue(p_193480_), FastColor.ARGB32.alpha(p_193480_));
+   default VertexConsumer color(int Color) {
+      return this.color(FastColor.ARGB32.red(Color), FastColor.ARGB32.green(Color), FastColor.ARGB32.blue(Color), FastColor.ARGB32.alpha(Color));
    }
 
    default VertexConsumer uv2(int p_85970_) {
@@ -109,13 +109,13 @@ public interface VertexConsumer {
 
    }
 
-   default VertexConsumer vertex(Matrix4f p_254075_, float p_254519_, float p_253869_, float p_253980_) {
-      Vector4f vector4f = p_254075_.transform(new Vector4f(p_254519_, p_253869_, p_253980_, 1.0F));
+   default VertexConsumer vertex(Matrix4f Mat, float x, float y, float z) {
+      Vector4f vector4f = Mat.transform(new Vector4f(x, y, z, 1.0F));
       return this.vertex((double)vector4f.x(), (double)vector4f.y(), (double)vector4f.z());
    }
 
-   default VertexConsumer normal(Matrix3f p_253747_, float p_254430_, float p_253877_, float p_254167_) {
-      Vector3f vector3f = p_253747_.transform(new Vector3f(p_254430_, p_253877_, p_254167_));
+   default VertexConsumer normal(Matrix3f Mat, float x, float y, float z) {
+      Vector3f vector3f = Mat.transform(new Vector3f(x, y, z));
       return this.normal(vector3f.x(), vector3f.y(), vector3f.z());
    }
 }

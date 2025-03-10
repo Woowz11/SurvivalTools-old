@@ -33,8 +33,6 @@ public class ItemEntityRenderer extends EntityRenderer<ItemEntity> {
    public ItemEntityRenderer(EntityRendererProvider.Context p_174198_) {
       super(p_174198_);
       this.itemRenderer = p_174198_.getItemRenderer();
-      this.shadowRadius = 0.15F;
-      this.shadowStrength = 0.75F;
    }
 
    private int getRenderAmount(ItemStack p_115043_) {
@@ -59,7 +57,7 @@ public class ItemEntityRenderer extends EntityRenderer<ItemEntity> {
       this.random.setSeed((long)i);
       BakedModel bakedmodel = this.itemRenderer.getModel(itemstack, p_115036_.level(), (LivingEntity)null, p_115036_.getId());
       boolean flag = bakedmodel.isGui3d();
-      int j = this.getRenderAmount(itemstack);
+      int Count = this.getRenderAmount(itemstack);
       float f = 0.25F;
       float f1 = Mth.sin(((float)p_115036_.getAge() + p_115038_) / 10.0F + p_115036_.bobOffs) * 0.1F + 0.1F;
       float f2 = bakedmodel.getTransforms().getTransform(ItemDisplayContext.GROUND).scale.y();
@@ -70,13 +68,13 @@ public class ItemEntityRenderer extends EntityRenderer<ItemEntity> {
       float f5 = bakedmodel.getTransforms().ground.scale.y();
       float f6 = bakedmodel.getTransforms().ground.scale.z();
       if (!flag) {
-         float f7 = -0.0F * (float)(j - 1) * 0.5F * f4;
-         float f8 = -0.0F * (float)(j - 1) * 0.5F * f5;
-         float f9 = -0.09375F * (float)(j - 1) * 0.5F * f6;
+         float f7 = -0.0F * (float)(Count - 1) * 0.5F * f4;
+         float f8 = -0.0F * (float)(Count - 1) * 0.5F * f5;
+         float f9 = -0.09375F * (float)(Count - 1) * 0.5F * f6;
          p_115039_.translate(f7, f8, f9);
       }
 
-      for(int k = 0; k < j; ++k) {
+      for(int k = 0; k < Count; ++k) {
          p_115039_.pushPose();
          if (k > 0) {
             if (flag) {

@@ -26,7 +26,6 @@ public class MinecartRenderer<T extends AbstractMinecart> extends EntityRenderer
 
    public MinecartRenderer(EntityRendererProvider.Context p_174300_, ModelLayerLocation p_174301_) {
       super(p_174300_);
-      this.shadowRadius = 0.7F;
       this.model = new MinecartModel<>(p_174300_.bakeLayer(p_174301_));
       this.blockRenderer = p_174300_.getBlockRenderDispatcher();
    }

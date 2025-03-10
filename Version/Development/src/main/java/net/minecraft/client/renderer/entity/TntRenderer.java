@@ -18,7 +18,6 @@ public class TntRenderer extends EntityRenderer<PrimedTnt> {
 
    public TntRenderer(EntityRendererProvider.Context p_174426_) {
       super(p_174426_);
-      this.shadowRadius = 0.5F;
       this.blockRenderer = p_174426_.getBlockRenderDispatcher();
    }
 

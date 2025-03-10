@@ -28,7 +28,6 @@ public class MagmaCubeRenderer extends MobRenderer<MagmaCube, LavaSlimeModel<Mag
    }
 
    public void render(MagmaCube p_265315_, float p_265620_, float p_265669_, PoseStack p_265647_, MultiBufferSource p_265147_, int p_265465_) {
-      this.shadowRadius = 0.25F * (float)p_265315_.getSize();
       super.render(p_265315_, p_265620_, p_265669_, p_265647_, p_265147_, p_265465_);
    }
 

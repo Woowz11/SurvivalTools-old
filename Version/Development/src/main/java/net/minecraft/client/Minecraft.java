@@ -103,6 +103,7 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.social.PlayerSocialManager;
 import net.minecraft.client.gui.screens.social.SocialInteractionsScreen;
+import net.minecraft.client.gui.screens.st.StartupUserTypeWarningScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldOpenFlows;
 import net.minecraft.client.main.GameConfig;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -418,7 +419,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          return this.minecraftSessionService.fetchProfile(this.user.getProfileId(), true);
       }, Util.ioPool());
       this.userApiService = this.createUserApiService(this.authenticationService, Config);
-      LOGGER.info("Никнейм: " + (Object)this.user.getName());
+      LOGGER.info("Пользователь: " + (Object)this.user.getName() + " (" + this.user.getType().getName() + ")");
       LOGGER.debug("(ID сессии: " + (Object)this.user.getSessionId() + ")");
       this.demo = false;
       this.allowsMultiplayer = !Config.game.disableMultiplayer;
@@ -591,9 +592,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       runnable.run();
    }
 
-   public boolean isGameLoadFinished() {
-      return this.gameLoadFinished;
-   }
+   public boolean isGameLoadFinished() { return this.gameLoadFinished; }
 
    private Runnable buildInitialScreens(@Nullable Minecraft.GameLoadCookie p_299870_) {
       List<Function<Runnable, Screen>> list = new ArrayList<>();
@@ -602,7 +601,9 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          if (p_299870_ != null && p_299870_.quickPlayData().isEnabled()) {
             QuickPlay.connect(this, p_299870_.quickPlayData());
          } else {
-            this.setScreen(new TitleScreen(true));
+            User.Type UT = this.user.getType();
+            boolean ShowSUTWS = !(UT.equals(User.Type.REGISTERED) || UT.equals(User.Type.ADMIN) || UT.equals(User.Type.DEVELOPER) || UT.equals(User.Type.INDEV));
+            this.setScreen(ShowSUTWS ? new StartupUserTypeWarningScreen(UT) : new TitleScreen(true));
          }
 
       };
@@ -662,12 +663,16 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       }
    }
 
-   public void updateTitle() {
-      this.window.setTitle(this.createTitle());
-   }
+   public void updateTitle() {this.window.setTitle(this.createTitle()); }
 
    private String createTitle() {
-      return "SurvivalTools (ALPHA TEST)";
+      String Result = "SurvivalTools" + (SurvivalTools.Dev ? "-Dev" : "") + (SurvivalTools.DebugVersion ? "-Debug" : "") + " (ALPHA TEST)";
+
+      if(SurvivalTools.DebugVersion){
+         Result += " | fps: " + this.getFps() + " | cpu: " + this.gpuUtilization + "%";
+      }
+
+      return Result;
    }
 
    private UserApiService createUserApiService(YggdrasilAuthenticationService p_193586_, GameConfig p_193587_) {
@@ -760,11 +765,11 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       } catch (ReportedException reportedexception) {
          this.fillReport(reportedexception.getReport());
          this.emergencySave();
-         LOGGER.error(LogUtils.FATAL_MARKER, "Исключение!", (Throwable)reportedexception);
+         LOGGER.error(LogUtils.FATAL_MARKER, "Краш:", (Throwable)reportedexception);
          crash(reportedexception.getReport());
       } catch (Throwable throwable) {
-         CrashReport crashreport = this.fillReport(new CrashReport("Неожиданная ошибка", throwable));
-         LOGGER.error(LogUtils.FATAL_MARKER, "Возникло незарегистрированное исключение!", throwable);
+         CrashReport crashreport = this.fillReport(new CrashReport("Незарегистрированный краш", throwable));
+         LOGGER.error(LogUtils.FATAL_MARKER, "Незарегистрированный краш:", throwable);
          this.emergencySave();
          crash(crashreport);
       }
@@ -1214,7 +1219,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       while(Util.getMillis() >= this.lastTime + 1000L) {
          String s;
          if (this.gpuUtilization > 0.0D) {
-            s = " GPU: " + (this.gpuUtilization > 100 ? ChatFormatting.RED : (this.gpuUtilization > 75 ? ChatFormatting.YELLOW : ChatFormatting.WHITE ) ) + Math.round(this.gpuUtilization) + "%";
+            s = " GPU: " + (this.gpuUtilization > 100 ? ChatFormatting.RED : (this.gpuUtilization > 75 ? ChatFormatting.YELLOW : "" ) ) + Math.round(this.gpuUtilization) + "%";
          } else {
             s = " GPU: ?%";
          }
@@ -1720,8 +1725,12 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    }
 
    public void tick() {
+      if(SurvivalTools.DebugVersion){
+         updateTitle();
+      }
+
       if (this.rightClickDelay > 0) {
-         --this.rightClickDelay;
+         this.rightClickDelay--;
       }
 
       this.profiler.push("gui");

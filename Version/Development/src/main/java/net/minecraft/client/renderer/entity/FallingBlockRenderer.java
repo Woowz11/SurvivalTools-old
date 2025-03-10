@@ -22,7 +22,6 @@ public class FallingBlockRenderer extends EntityRenderer<FallingBlockEntity> {
 
    public FallingBlockRenderer(EntityRendererProvider.Context p_174112_) {
       super(p_174112_);
-      this.shadowRadius = 0.5F;
       this.dispatcher = p_174112_.getBlockRenderDispatcher();
    }
 

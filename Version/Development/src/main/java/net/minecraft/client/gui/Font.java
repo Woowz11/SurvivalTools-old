@@ -71,12 +71,12 @@ public class Font {
       return this.drawInternal(p_272780_, p_272811_, p_272610_, p_273422_, p_273016_, p_273443_, p_273387_, p_273551_, p_272706_, p_273114_, p_273022_);
    }
 
-   public int drawInBatch(Component p_273032_, float p_273249_, float p_273594_, int p_273714_, boolean p_273050_, Matrix4f p_272974_, MultiBufferSource p_273695_, Font.DisplayMode p_272782_, int p_272603_, int p_273632_) {
-      return this.drawInBatch(p_273032_.getVisualOrderText(), p_273249_, p_273594_, p_273714_, p_273050_, p_272974_, p_273695_, p_272782_, p_272603_, p_273632_);
+   public int drawInBatch(Component p_273032_, float p_273249_, float p_273594_, int Color, boolean p_273050_, Matrix4f p_272974_, MultiBufferSource p_273695_, Font.DisplayMode p_272782_, int p_272603_, int p_273632_) {
+      return this.drawInBatch(p_273032_.getVisualOrderText(), p_273249_, p_273594_, Color, p_273050_, p_272974_, p_273695_, p_272782_, p_272603_, p_273632_);
    }
 
-   public int drawInBatch(FormattedCharSequence p_273262_, float p_273006_, float p_273254_, int p_273375_, boolean p_273674_, Matrix4f p_273525_, MultiBufferSource p_272624_, Font.DisplayMode p_273418_, int p_273330_, int p_272981_) {
-      return this.drawInternal(p_273262_, p_273006_, p_273254_, p_273375_, p_273674_, p_273525_, p_272624_, p_273418_, p_273330_, p_272981_);
+   public int drawInBatch(FormattedCharSequence p_273262_, float p_273006_, float p_273254_, int Color, boolean p_273674_, Matrix4f p_273525_, MultiBufferSource p_272624_, Font.DisplayMode p_273418_, int p_273330_, int p_272981_) {
+      return this.drawInternal(p_273262_, p_273006_, p_273254_, Color, p_273674_, p_273525_, p_272624_, p_273418_, p_273330_, p_272981_);
    }
 
    public void drawInBatch8xOutline(FormattedCharSequence p_168646_, float p_168647_, float p_168648_, int p_168649_, int p_168650_, Matrix4f p_254170_, MultiBufferSource p_168652_, int p_168653_) {
@@ -127,15 +127,15 @@ public class Font {
       return (int)p_273086_ + (p_272778_ ? 1 : 0);
    }
 
-   private int drawInternal(FormattedCharSequence p_273025_, float p_273121_, float p_272717_, int p_273653_, boolean p_273531_, Matrix4f p_273265_, MultiBufferSource p_273560_, Font.DisplayMode p_273342_, int p_273373_, int p_273266_) {
-      p_273653_ = adjustColor(p_273653_);
+   private int drawInternal(FormattedCharSequence p_273025_, float p_273121_, float p_272717_, int Color, boolean p_273531_, Matrix4f p_273265_, MultiBufferSource p_273560_, Font.DisplayMode p_273342_, int p_273373_, int p_273266_) {
+      Color = adjustColor(Color);
       Matrix4f matrix4f = new Matrix4f(p_273265_);
       if (p_273531_) {
-         this.renderText(p_273025_, p_273121_, p_272717_, p_273653_, true, p_273265_, p_273560_, p_273342_, p_273373_, p_273266_);
+         this.renderText(p_273025_, p_273121_, p_272717_, Color, true, p_273265_, p_273560_, p_273342_, p_273373_, p_273266_);
          matrix4f.translate(SHADOW_OFFSET);
       }
 
-      p_273121_ = this.renderText(p_273025_, p_273121_, p_272717_, p_273653_, false, matrix4f, p_273560_, p_273342_, p_273373_, p_273266_);
+      p_273121_ = this.renderText(p_273025_, p_273121_, p_272717_, Color, false, matrix4f, p_273560_, p_273342_, p_273373_, p_273266_);
       return (int)p_273121_ + (p_273531_ ? 1 : 0);
    }
 
@@ -235,19 +235,19 @@ public class Font {
          this.effects.add(p_92965_);
       }
 
-      public StringRenderOutput(MultiBufferSource p_181365_, float p_181366_, float p_181367_, int p_181368_, boolean p_181369_, Matrix4f p_254510_, Font.DisplayMode p_181371_, int p_181372_) {
-         this.bufferSource = p_181365_;
-         this.x = p_181366_;
-         this.y = p_181367_;
-         this.dropShadow = p_181369_;
-         this.dimFactor = p_181369_ ? 0.25F : 1.0F;
-         this.r = (float)(p_181368_ >> 16 & 255) / 255.0F * this.dimFactor;
-         this.g = (float)(p_181368_ >> 8 & 255) / 255.0F * this.dimFactor;
-         this.b = (float)(p_181368_ & 255) / 255.0F * this.dimFactor;
-         this.a = (float)(p_181368_ >> 24 & 255) / 255.0F;
-         this.pose = p_254510_;
-         this.mode = p_181371_;
-         this.packedLightCoords = p_181372_;
+      public StringRenderOutput(MultiBufferSource Buffer, float x, float y, int Color, boolean DropShadow, Matrix4f Pose, Font.DisplayMode DisplayMode, int PackedLightCoords) {
+         this.bufferSource = Buffer;
+         this.x = x;
+         this.y = y;
+         this.dropShadow = DropShadow;
+         this.dimFactor = DropShadow ? 0.25F : 1.0F;
+         this.r = (float)(Color >> 16 & 255) / 255.0F * this.dimFactor;
+         this.g = (float)(Color >> 8 & 255) / 255.0F * this.dimFactor;
+         this.b = (float)(Color & 255) / 255.0F * this.dimFactor;
+         this.a = (float)(Color >> 24 & 255) / 255.0F;
+         this.pose = Pose;
+         this.mode = DisplayMode;
+         this.packedLightCoords = PackedLightCoords;
       }
 
       public boolean accept(int p_92967_, Style p_92968_, int p_92969_) {

@@ -26,9 +26,6 @@ public class StriderRenderer extends MobRenderer<Strider, StriderModel<Strider>>
    protected void scale(Strider p_116066_, PoseStack p_116067_, float p_116068_) {
       if (p_116066_.isBaby()) {
          p_116067_.scale(0.5F, 0.5F, 0.5F);
-         this.shadowRadius = 0.25F;
-      } else {
-         this.shadowRadius = 0.5F;
       }
 
    }

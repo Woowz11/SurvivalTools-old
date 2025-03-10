@@ -55,97 +55,100 @@ public class Main {
    static final Logger LOGGER = LogUtils.getLogger();
 
    @DontObfuscate
-   public static void main(String[] p_129642_) {
-      Stopwatch stopwatch = Stopwatch.createStarted(Ticker.systemTicker());
-      Stopwatch stopwatch1 = Stopwatch.createStarted(Ticker.systemTicker());
-      GameLoadTimesEvent.INSTANCE.beginStep(TelemetryProperty.LOAD_TIME_TOTAL_TIME_MS, stopwatch);
-      GameLoadTimesEvent.INSTANCE.beginStep(TelemetryProperty.LOAD_TIME_PRE_WINDOW_MS, stopwatch1);
+   public static void main(String[] Arguments) {
+      Stopwatch STW  = Stopwatch.createStarted(Ticker.systemTicker());
+      Stopwatch STW2 = Stopwatch.createStarted(Ticker.systemTicker());
+      GameLoadTimesEvent.INSTANCE.beginStep(TelemetryProperty.LOAD_TIME_TOTAL_TIME_MS, STW);
+      GameLoadTimesEvent.INSTANCE.beginStep(TelemetryProperty.LOAD_TIME_PRE_WINDOW_MS, STW2);
       SharedConstants.tryDetectVersion();
       SharedConstants.enableDataFixerOptimizations();
-      OptionParser optionparser = new OptionParser();
-      optionparser.allowsUnrecognizedOptions();
-      optionparser.accepts("disableMultiplayer");
-      optionparser.accepts("disableChat");
-      optionparser.accepts("fullscreen");
-      optionparser.accepts("checkGlErrors");
-      OptionSpec<Void> optionspec = optionparser.accepts("jfrProfile");
-      OptionSpec<String> optionspec1 = optionparser.accepts("quickPlayPath").withRequiredArg();
-      OptionSpec<String> optionspec2 = optionparser.accepts("quickPlaySingleplayer").withRequiredArg();
-      OptionSpec<String> optionspec3 = optionparser.accepts("quickPlayMultiplayer").withRequiredArg();
-      OptionSpec<String> optionspec4 = optionparser.accepts("quickPlayRealms").withRequiredArg();
-      OptionSpec<File> optionspec5 = optionparser.accepts("gameDir").withRequiredArg().ofType(File.class).defaultsTo(new File("."));
-      OptionSpec<File> optionspec6 = optionparser.accepts("assetsDir").withRequiredArg().ofType(File.class);
-      OptionSpec<File> optionspec7 = optionparser.accepts("resourcePackDir").withRequiredArg().ofType(File.class);
-      OptionSpec<String> optionspec8 = optionparser.accepts("proxyHost").withRequiredArg();
-      OptionSpec<Integer> optionspec9 = optionparser.accepts("proxyPort").withRequiredArg().defaultsTo("8080").ofType(Integer.class);
-      OptionSpec<String> optionspec10 = optionparser.accepts("proxyUser").withRequiredArg();
-      OptionSpec<String> optionspec11 = optionparser.accepts("proxyPass").withRequiredArg();
-      OptionSpec<String> optionspec12 = optionparser.accepts("username").withRequiredArg().defaultsTo(SurvivalTools.Username);
-      OptionSpec<String> optionspec13 = optionparser.accepts("uuid").withRequiredArg();
-      OptionSpec<String> optionspec14 = optionparser.accepts("xuid").withOptionalArg().defaultsTo("");
-      OptionSpec<String> optionspec15 = optionparser.accepts("clientId").withOptionalArg().defaultsTo("");
-      OptionSpec<String> optionspec16 = optionparser.accepts("accessToken").withRequiredArg().required();
-      OptionSpec<String> optionspec17 = optionparser.accepts("version").withRequiredArg().required();
-      OptionSpec<Integer> optionspec18 = optionparser.accepts("width").withRequiredArg().ofType(Integer.class).defaultsTo(854);
-      OptionSpec<Integer> optionspec19 = optionparser.accepts("height").withRequiredArg().ofType(Integer.class).defaultsTo(480);
-      OptionSpec<Integer> optionspec20 = optionparser.accepts("fullscreenWidth").withRequiredArg().ofType(Integer.class);
-      OptionSpec<Integer> optionspec21 = optionparser.accepts("fullscreenHeight").withRequiredArg().ofType(Integer.class);
-      OptionSpec<String> optionspec22 = optionparser.accepts("userProperties").withRequiredArg().defaultsTo("{}");
-      OptionSpec<String> optionspec23 = optionparser.accepts("profileProperties").withRequiredArg().defaultsTo("{}");
-      OptionSpec<String> optionspec24 = optionparser.accepts("assetIndex").withRequiredArg();
-      OptionSpec<String> optionspec25 = optionparser.accepts("userType").withRequiredArg().defaultsTo(User.Type.LEGACY.getName());
-      OptionSpec<String> optionspec26 = optionparser.accepts("versionType").withRequiredArg().defaultsTo("release");
-      OptionSpec<String> optionspec27 = optionparser.nonOptions();
-      OptionSet optionset = optionparser.parse(p_129642_);
-      List<String> list = optionset.valuesOf(optionspec27);
-      if (!list.isEmpty()) {
-         LOGGER.info("Completely ignored arguments: " + list);
+      OptionParser OP = new OptionParser();
+      OP.allowsUnrecognizedOptions();
+      OP.accepts("disableMultiplayer");
+      OP.accepts("disableChat"       );
+      OP.accepts("fullscreen"        );
+      OP.accepts("checkGlErrors"     );
+      OptionSpec<Void>    opt_JFRProfile    = OP.accepts("jfrProfile"           );
+      OptionSpec<String>  opt_QuickPlayPath = OP.accepts("quickPlayPath"        ).withRequiredArg();
+      OptionSpec<String>  opt_QuickPlayS    = OP.accepts("quickPlaySingleplayer").withRequiredArg();
+      OptionSpec<String>  opt_QuickPlayM    = OP.accepts("quickPlayMultiplayer" ).withRequiredArg();
+      OptionSpec<File>    opt_MinecraftDir  = OP.accepts("gameDir"              ).withRequiredArg().ofType(File.class).defaultsTo(new File("."));
+      OptionSpec<File>    opt_AssetsDir     = OP.accepts("assetsDir"            ).withRequiredArg().ofType(File.class);
+      OptionSpec<File>    opt_ResPackDir    = OP.accepts("resourcePackDir"      ).withRequiredArg().ofType(File.class);
+      OptionSpec<String>  opt_ProxyHost     = OP.accepts("proxyHost"            ).withRequiredArg();
+      OptionSpec<Integer> opt_ProxyPort     = OP.accepts("proxyPort"            ).withRequiredArg().defaultsTo("8080").ofType(Integer.class);
+      OptionSpec<String>  opt_ProxyUser     = OP.accepts("proxyUser"            ).withRequiredArg();
+      OptionSpec<String>  opt_ProxyPass     = OP.accepts("proxyPass"            ).withRequiredArg();
+      OptionSpec<String>  opt_Username      = OP.accepts("username"             ).withRequiredArg().defaultsTo(SurvivalTools.Username);
+      OptionSpec<String>  opt_UUID          = OP.accepts("uuid"                 ).withRequiredArg();
+      OptionSpec<String>  opt_XUID          = OP.accepts("xuid"                 ).withOptionalArg().defaultsTo("");
+      OptionSpec<String>  opt_ClientID      = OP.accepts("clientId"             ).withOptionalArg().defaultsTo("");
+      OptionSpec<String>  opt_AccessToken   = OP.accepts("accessToken"          ).withRequiredArg().required();
+      OptionSpec<Integer> opt_Width         = OP.accepts("width"                ).withRequiredArg().ofType(Integer.class).defaultsTo(854);
+      OptionSpec<Integer> opt_Height        = OP.accepts("height"               ).withRequiredArg().ofType(Integer.class).defaultsTo(480);
+      OptionSpec<Integer> opt_FWidth        = OP.accepts("fullscreenWidth"      ).withRequiredArg().ofType(Integer.class);
+      OptionSpec<Integer> opt_FHeight       = OP.accepts("fullscreenHeight"     ).withRequiredArg().ofType(Integer.class);
+      OptionSpec<String>  opt_UserProp      = OP.accepts("userProperties"       ).withRequiredArg().defaultsTo("{}");
+      OptionSpec<String>  opt_ProfProp      = OP.accepts("profileProperties"    ).withRequiredArg().defaultsTo("{}");
+      OptionSpec<String>  opt_AssetIndex    = OP.accepts("assetIndex"           ).withRequiredArg();
+
+      /* Аргументы SurvivalTools */
+      OP.accepts("dev"          ); /* Версия в редакторе? */
+      OP.accepts("debug"        ); /* Версия с отладкой (доступна только разработчикам) */
+      OP.accepts("generateCache"); /* Генерировать кеш? */
+
+      OptionSpec<String> opt_Other = OP.nonOptions();
+      OptionSet OS = OP.parse(Arguments);
+      List<String> List_Other_Options = OS.valuesOf(opt_Other);
+      if (!List_Other_Options.isEmpty()) {
+         LOGGER.info("Список несуществующих параметров запуска: " + List_Other_Options);
       }
 
-      String s = parseArgument(optionset, optionspec8);
+      String ProxyHost = parseArgument(OS, opt_ProxyHost);
       Proxy proxy = Proxy.NO_PROXY;
-      if (s != null) {
+      if (ProxyHost != null) {
          try {
-            proxy = new Proxy(Type.SOCKS, new InetSocketAddress(s, parseArgument(optionset, optionspec9)));
+            proxy = new Proxy(Type.SOCKS, new InetSocketAddress(ProxyHost, parseArgument(OS, opt_ProxyPort)));
          } catch (Exception exception) {
          }
       }
 
-      final String s1 = parseArgument(optionset, optionspec10);
-      final String s2 = parseArgument(optionset, optionspec11);
-      if (!proxy.equals(Proxy.NO_PROXY) && stringHasValue(s1) && stringHasValue(s2)) {
+      final String ProxyUser = parseArgument(OS, opt_ProxyUser);
+      final String ProxyPass = parseArgument(OS, opt_ProxyPass);
+      if (!proxy.equals(Proxy.NO_PROXY) && stringHasValue(ProxyUser) && stringHasValue(ProxyPass)) {
          Authenticator.setDefault(new Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
-               return new PasswordAuthentication(s1, s2.toCharArray());
+               return new PasswordAuthentication(ProxyUser, ProxyPass.toCharArray());
             }
          });
       }
 
-      int i = parseArgument(optionset, optionspec18);
-      int j = parseArgument(optionset, optionspec19);
-      OptionalInt optionalint = ofNullable(parseArgument(optionset, optionspec20));
-      OptionalInt optionalint1 = ofNullable(parseArgument(optionset, optionspec21));
-      boolean flag = optionset.has("fullscreen");
-      boolean flag1 = optionset.has("demo");
-      boolean flag2 = optionset.has("disableMultiplayer");
-      boolean flag3 = optionset.has("disableChat");
-      String s3 = parseArgument(optionset, optionspec17);
+      SurvivalTools.Dev = OS.has("dev");
+      SurvivalTools.DebugVersion = OS.has("debug");
+      SurvivalTools.GenerateCache = OS.has("generateCache");
+
+      int WindowWidth = parseArgument(OS, opt_Width);
+      int WindowHeight = parseArgument(OS, opt_Height);
+      OptionalInt FullscreenWidth = ofNullable(parseArgument(OS, opt_FWidth));
+      OptionalInt FullscreenHeight = ofNullable(parseArgument(OS, opt_FHeight));
+      boolean b_Fullscreen = OS.has("fullscreen");
+      boolean b_DisableMultiplayer = OS.has("disableMultiplayer");
+      boolean b_DisableChat = OS.has("disableChat");
       Gson gson = (new GsonBuilder()).registerTypeAdapter(PropertyMap.class, new PropertyMap.Serializer()).create();
-      PropertyMap propertymap = GsonHelper.fromJson(gson, parseArgument(optionset, optionspec22), PropertyMap.class);
-      PropertyMap propertymap1 = GsonHelper.fromJson(gson, parseArgument(optionset, optionspec23), PropertyMap.class);
-      String s4 = parseArgument(optionset, optionspec26);
-      File file1 = parseArgument(optionset, optionspec5);
-      File file2 = optionset.has(optionspec6) ? parseArgument(optionset, optionspec6) : new File(file1, "assets/");
-      File file3 = optionset.has(optionspec7) ? parseArgument(optionset, optionspec7) : new File(file1, "resourcepacks/");
-      UUID uuid = optionset.has(optionspec13) ? UndashedUuid.fromStringLenient(optionspec13.value(optionset)) : UUIDUtil.createOfflinePlayerUUID(optionspec12.value(optionset));
-      String s5 = optionset.has(optionspec24) ? optionspec24.value(optionset) : null;
-      String s6 = optionset.valueOf(optionspec14);
-      String s7 = optionset.valueOf(optionspec15);
-      String s8 = parseArgument(optionset, optionspec1);
-      String s9 = unescapeJavaArgument(parseArgument(optionset, optionspec2));
-      String s10 = unescapeJavaArgument(parseArgument(optionset, optionspec3));
-      String s11 = unescapeJavaArgument(parseArgument(optionset, optionspec4));
-      if (optionset.has(optionspec)) {
+      PropertyMap propertymap = GsonHelper.fromJson(gson, parseArgument(OS, opt_UserProp), PropertyMap.class);
+      PropertyMap propertymap1 = GsonHelper.fromJson(gson, parseArgument(OS, opt_ProfProp), PropertyMap.class);
+      String s4 = SurvivalTools.Dev ? "Dev" : "GameReady";
+      File file1 = parseArgument(OS, opt_MinecraftDir);
+      File file2 = OS.has(opt_AssetsDir) ? parseArgument(OS, opt_AssetsDir) : new File(file1, "assets/");
+      File file3 = OS.has(opt_ResPackDir) ? parseArgument(OS, opt_ResPackDir) : new File(file1, "resourcepacks/");
+      UUID uuid = OS.has(opt_UUID) ? UndashedUuid.fromStringLenient(opt_UUID.value(OS)) : UUIDUtil.createOfflinePlayerUUID(opt_Username.value(OS));
+      String s5 = OS.has(opt_AssetIndex) ? opt_AssetIndex.value(OS) : null;
+      String s6 = OS.valueOf(opt_XUID);
+      String s7 = OS.valueOf(opt_ClientID);
+      String s8 = parseArgument(OS, opt_QuickPlayPath);
+      String s9 = unescapeJavaArgument(parseArgument(OS, opt_QuickPlayS));
+      String s10 = unescapeJavaArgument(parseArgument(OS, opt_QuickPlayM));
+      if (OS.has(opt_JFRProfile)) {
          JvmProfiler.INSTANCE.start(Environment.CLIENT);
       }
 
@@ -154,15 +157,11 @@ public class Main {
       GameLoadTimesEvent.INSTANCE.setBootstrapTime(Bootstrap.bootstrapDuration.get());
       Bootstrap.validate();
       Util.startTimerHackThread();
-      String s12 = optionspec25.value(optionset);
-      User.Type user$type = User.Type.byName(s12);
-      if (user$type == null) {
-         LOGGER.warn("Unrecognized user type: {}", (Object)s12);
-      }
+      User.Type UserType = SurvivalTools.Dev ? User.Type.INDEV : User.Type.REGISTERED; /* Тип пользователя */
 
-      User user = new User(optionspec12.value(optionset), uuid, optionspec16.value(optionset), emptyStringToEmptyOptional(s6), emptyStringToEmptyOptional(s7), user$type);
-      GameConfig gameconfig = new GameConfig(new GameConfig.UserData(user, propertymap, propertymap1, proxy), new DisplayData(i, j, optionalint, optionalint1, flag), new GameConfig.FolderData(file1, file3, file2, s5), new GameConfig.GameData(flag1, s3, s4, flag2, flag3), new GameConfig.QuickPlayData(s8, s9, s10, s11));
-      Thread thread = new Thread("Client Shutdown Thread") {
+      User user = new User(opt_Username.value(OS), uuid, opt_AccessToken.value(OS), emptyStringToEmptyOptional(s6), emptyStringToEmptyOptional(s7), UserType);
+      GameConfig gameconfig = new GameConfig(new GameConfig.UserData(user, propertymap, propertymap1, proxy), new DisplayData(WindowWidth, WindowHeight, FullscreenWidth, FullscreenHeight, b_Fullscreen), new GameConfig.FolderData(file1, file3, file2, s5), new GameConfig.GameData(false, "SurvivalTools", s4, b_DisableMultiplayer, b_DisableChat), new GameConfig.QuickPlayData(s8, s9, s10, null));
+      Thread thread = new Thread("Поток (Завершение работы клиента)") {
          public void run() {
             Minecraft minecraft1 = Minecraft.getInstance();
             if (minecraft1 != null) {
@@ -179,17 +178,17 @@ public class Main {
 
       final Minecraft minecraft;
       try {
-         Thread.currentThread().setName("Render thread");
+         Thread.currentThread().setName("Поток-Рендер");
          RenderSystem.initRenderThread();
          RenderSystem.beginInitialization();
          minecraft = new Minecraft(gameconfig);
          RenderSystem.finishInitialization();
       } catch (SilentInitException silentinitexception) {
-         LOGGER.warn("Failed to create window: ", (Throwable)silentinitexception);
+         LOGGER.warn("Не получилось создать окно: ", (Throwable)silentinitexception);
          return;
       } catch (Throwable throwable1) {
-         CrashReport crashreport = CrashReport.forThrowable(throwable1, "Initializing game");
-         CrashReportCategory crashreportcategory = crashreport.addCategory("Initialization");
+         CrashReport crashreport = CrashReport.forThrowable(throwable1, "Запуск игры");
+         CrashReportCategory crashreportcategory = crashreport.addCategory("Иницилизация");
          NativeModuleLister.addCrashSection(crashreportcategory);
          Minecraft.fillReport((Minecraft)null, (LanguageManager)null, gameconfig.game.launchVersion, (Options)null, crashreport);
          Minecraft.crash(crashreport);
@@ -198,13 +197,13 @@ public class Main {
 
       Thread thread1;
       if (minecraft.renderOnThread()) {
-         thread1 = new Thread("Game thread") {
+         thread1 = new Thread("Поток (Основной)") {
             public void run() {
                try {
                   RenderSystem.initGameThread(true);
                   minecraft.run();
                } catch (Throwable throwable2) {
-                  Main.LOGGER.error("Exception in client thread", throwable2);
+                  Main.LOGGER.error("Ошибка в потоке (Основном)", throwable2);
                }
 
             }
@@ -220,7 +219,7 @@ public class Main {
             RenderSystem.initGameThread(false);
             minecraft.run();
          } catch (Throwable throwable) {
-            LOGGER.error("Unhandled game exception", throwable);
+            LOGGER.error("Неизвестная ошибка", throwable);
          }
       }
 
@@ -232,7 +231,7 @@ public class Main {
             thread1.join();
          }
       } catch (InterruptedException interruptedexception) {
-         LOGGER.error("Exception during client thread shutdown", (Throwable)interruptedexception);
+         LOGGER.error("Ошибка во время закрытия игры", (Throwable)interruptedexception);
       } finally {
          minecraft.destroy();
       }
@@ -258,9 +257,9 @@ public class Main {
          return p_129639_.valueOf(p_129640_);
       } catch (Throwable throwable) {
          if (p_129640_ instanceof ArgumentAcceptingOptionSpec<T> argumentacceptingoptionspec) {
-            List<T> list = argumentacceptingoptionspec.defaultValues();
-            if (!list.isEmpty()) {
-               return list.get(0);
+            List<T> List_Other_Options = argumentacceptingoptionspec.defaultValues();
+            if (!List_Other_Options.isEmpty()) {
+               return List_Other_Options.get(0);
             }
          }
 
@@ -268,9 +267,7 @@ public class Main {
       }
    }
 
-   private static boolean stringHasValue(@Nullable String p_129637_) {
-      return p_129637_ != null && !p_129637_.isEmpty();
-   }
+   private static boolean stringHasValue(@Nullable String Argument) { return Argument != null && !Argument.isEmpty(); }
 
    static {
       System.setProperty("java.awt.headless", "true");

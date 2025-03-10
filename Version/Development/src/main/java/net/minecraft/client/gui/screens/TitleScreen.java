@@ -52,18 +52,16 @@ public class TitleScreen extends Screen {
    private TitleScreen.WarningLabel warningLabel;
    private final LogoRenderer logoRenderer;
 
-   public TitleScreen() {
-      this(false);
+   public TitleScreen() { this(false); }
+
+   public TitleScreen(boolean Fading) {
+      this(Fading, (LogoRenderer)null);
    }
 
-   public TitleScreen(boolean p_96733_) {
-      this(p_96733_, (LogoRenderer)null);
-   }
-
-   public TitleScreen(boolean p_265779_, @Nullable LogoRenderer p_265067_) {
+   public TitleScreen(boolean Fading, @Nullable LogoRenderer LogoRender) {
       super(Component.translatable("narrator.screen.title"));
-      this.fading = p_265779_;
-      this.logoRenderer = Objects.requireNonNullElseGet(p_265067_, () -> {
+      this.fading = Fading;
+      this.logoRenderer = Objects.requireNonNullElseGet(LogoRender, () -> {
          return new LogoRenderer(false);
       });
    }
@@ -74,13 +72,8 @@ public class TitleScreen extends Screen {
       return CompletableFuture.allOf(p_96755_.preload(LogoRenderer.MINECRAFT_LOGO, p_96756_), p_96755_.preload(LogoRenderer.MINECRAFT_EDITION, p_96756_), p_96755_.preload(PANORAMA_OVERLAY, p_96756_), CUBE_MAP.preload(p_96755_, p_96756_));
    }
 
-   public boolean isPauseScreen() {
-      return false;
-   }
-
-   public boolean shouldCloseOnEsc() {
-      return false;
-   }
+   public boolean isPauseScreen() { return false; }
+   public boolean shouldCloseOnEsc() { return false; }
 
    protected void init() {
       if (this.splash == null) {

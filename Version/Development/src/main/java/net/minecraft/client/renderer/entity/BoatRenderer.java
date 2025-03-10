@@ -32,7 +32,7 @@ public class BoatRenderer extends EntityRenderer<Boat> {
 
    public BoatRenderer(EntityRendererProvider.Context p_234563_, boolean p_234564_) {
       super(p_234563_);
-      this.shadowRadius = 0.8F;
+
       this.boatResources = Stream.of(Boat.Type.values()).collect(ImmutableMap.toImmutableMap((p_173938_) -> {
          return p_173938_;
       }, (p_247941_) -> {

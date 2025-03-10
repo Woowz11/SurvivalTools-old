@@ -35,7 +35,6 @@ public class EndCrystalRenderer extends EntityRenderer<EndCrystal> {
 
    public EndCrystalRenderer(EntityRendererProvider.Context p_173970_) {
       super(p_173970_);
-      this.shadowRadius = 0.5F;
       ModelPart modelpart = p_173970_.bakeLayer(ModelLayers.END_CRYSTAL);
       this.glass = modelpart.getChild("glass");
       this.cube = modelpart.getChild("cube");

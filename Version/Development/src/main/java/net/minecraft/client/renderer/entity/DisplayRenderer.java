@@ -44,8 +44,6 @@ public abstract class DisplayRenderer<T extends Display, S> extends EntityRender
          S s = this.getSubState(p_270405_);
          if (s != null) {
             float f = p_270405_.calculateInterpolationProgress(p_270279_);
-            this.shadowRadius = display$renderstate.shadowRadius().get(f);
-            this.shadowStrength = display$renderstate.shadowStrength().get(f);
             int i = display$renderstate.brightnessOverride();
             int j = i != -1 ? i : p_270298_;
             super.render(p_270405_, p_270225_, p_270279_, p_270728_, p_270209_, j);
