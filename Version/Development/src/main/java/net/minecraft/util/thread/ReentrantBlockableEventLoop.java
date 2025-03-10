@@ -15,13 +15,13 @@ public abstract class ReentrantBlockableEventLoop<R extends Runnable> extends Bl
       return this.reentrantCount != 0;
    }
 
-   public void doRunTask(R p_18769_) {
-      ++this.reentrantCount;
+   public void doRunTask(R runnable) {
+      this.reentrantCount++;
 
       try {
-         super.doRunTask(p_18769_);
+         super.doRunTask(runnable);
       } finally {
-         --this.reentrantCount;
+         this.reentrantCount--;
       }
 
    }

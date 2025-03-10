@@ -107,22 +107,20 @@ public class CrashReport {
 
    public String getFriendlyReport() {
       StringBuilder stringbuilder = new StringBuilder();
-      stringbuilder.append("---- Minecraft Crash Report ----\n");
-      stringbuilder.append("// ");
+      stringbuilder.append(":=====: SurvivalTools КРАШ :=====:\n\n");
       stringbuilder.append(getErrorComment());
       stringbuilder.append("\n\n");
-      stringbuilder.append("Time: ");
+      stringbuilder.append("Время: ");
       stringbuilder.append(DATE_TIME_FORMATTER.format(ZonedDateTime.now()));
       stringbuilder.append("\n");
-      stringbuilder.append("Description: ");
+      stringbuilder.append("Краткое описание: ");
       stringbuilder.append(this.title);
       stringbuilder.append("\n\n");
       stringbuilder.append(this.getExceptionMessage());
-      stringbuilder.append("\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n");
+      String NextMessageDetailString = "Подробное описание ошибки, ее путь к коду и все известные детали приведены ниже:";
+      stringbuilder.append("\n\n" + NextMessageDetailString + "\n");
 
-      for(int i = 0; i < 87; ++i) {
-         stringbuilder.append("-");
-      }
+      stringbuilder.append("-".repeat(NextMessageDetailString.length()));
 
       stringbuilder.append("\n\n");
       this.getDetails(stringbuilder);
@@ -133,24 +131,24 @@ public class CrashReport {
       return this.saveFile;
    }
 
-   public boolean saveToFile(File p_127513_) {
+   public boolean saveToFile(File CrashFile) {
       if (this.saveFile != null) {
          return false;
       } else {
-         if (p_127513_.getParentFile() != null) {
-            p_127513_.getParentFile().mkdirs();
+         if (CrashFile.getParentFile() != null) {
+            CrashFile.getParentFile().mkdirs();
          }
 
          Writer writer = null;
 
          boolean flag;
          try {
-            writer = new OutputStreamWriter(new FileOutputStream(p_127513_), StandardCharsets.UTF_8);
+            writer = new OutputStreamWriter(new FileOutputStream(CrashFile), StandardCharsets.UTF_8);
             writer.write(this.getFriendlyReport());
-            this.saveFile = p_127513_;
+            this.saveFile = CrashFile;
             return true;
          } catch (Throwable throwable) {
-            LOGGER.error("Could not save crash report to {}", p_127513_, throwable);
+            LOGGER.error("Не получилось сохранить краш-лог: {}", CrashFile, throwable);
             flag = false;
          } finally {
             IOUtils.closeQuietly(writer);
@@ -201,12 +199,24 @@ public class CrashReport {
    }
 
    private static String getErrorComment() {
-      String[] astring = new String[]{"Who set us up the TNT?", "Everything's going to plan. No, really, that was supposed to happen.", "Uh... Did I do that?", "Oops.", "Why did you do that?", "I feel sad now :(", "My bad.", "I'm sorry, Dave.", "I let you down. Sorry :(", "On the bright side, I bought you a teddy bear!", "Daisy, daisy...", "Oh - I know what I did wrong!", "Hey, that tickles! Hehehe!", "I blame Dinnerbone.", "You should try our sister game, Minceraft!", "Don't be sad. I'll do better next time, I promise!", "Don't be sad, have a hug! <3", "I just don't know what went wrong :(", "Shall we play a game?", "Quite honestly, I wouldn't worry myself about that.", "I bet Cylons wouldn't have this problem.", "Sorry :(", "Surprise! Haha. Well, this is awkward.", "Would you like a cupcake?", "Hi. I'm Minecraft, and I'm a crashaholic.", "Ooh. Shiny.", "This doesn't make any sense!", "Why is it breaking :(", "Don't do that.", "Ouch. That hurt :(", "You're mean.", "This is a token for 1 free hug. Redeem at your nearest Mojangsta: [~~HUG~~]", "There are four lights!", "But it works on my machine."};
+      String[] astring = new String[]{
+              "Полное говно!","Врагу не пожелаешь...","Говно проект","Код говна",
+              "Ебучий SHA256 и его проверка на целостность файлов просто убожество... привет)",
+              "Мне это не одобрили","Оно крашнулось","Ливни","Ну киньте мне этот крашлог пожалуйста(((",
+              "Не выдержал тряски","JAVA POOPO???","ПИЗДЕЦ!!!!!","БЛЯЯЯЯЯЯЯ","СУКААААААА","НЕНАВИЖУ!!!!",
+              "Блядство!","Хуйланище крашнулось","Фу говно ебучее","Фу завоняло","Забудь это как страшный сон",
+              "Топ 100 ответов на краш","А где эти ваши добренькие ответы про краши а?????","SurvivalTools не выйдет...",
+              "Это кстати фатальная ошибка под номером 26 в топе!!!","УРААА!!!! КРАШНУЛОСЬ!!!!","Он специально это сделал",
+              "Я вызвал тебе краш системы","Я убью твой компьютер","Я загрузил тебе в компьютер троян, ой...",
+              "Майнкрафт не выдержал майнера...","Кто виноват? разрабы ST или майнкрафта???","Топ 100 исключений",
+              "Ещё раз вылезет ошибка... и я выпелюсь!!!","КТО ЭТО КОДИЛ УРОД!!!","卐","Твою мать!",
+              "Вулди в этом 100% замешан..."
+      };
 
       try {
          return astring[(int)(Util.getNanos() % (long)astring.length)];
       } catch (Throwable throwable) {
-         return "Witty comment unavailable :(";
+         return "Это говно настолько поломалось, что даже не может загрузить комментарий!";
       }
    }
 

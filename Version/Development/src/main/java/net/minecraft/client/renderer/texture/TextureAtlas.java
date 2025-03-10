@@ -52,7 +52,7 @@ public class TextureAtlas extends AbstractTexture implements Dumpable, Tickable 
    }
 
    public void upload(SpriteLoader.Preparations p_250662_) {
-      LOGGER.info("Created: {}x{}x{} {}-atlas", p_250662_.width(), p_250662_.height(), p_250662_.mipLevel(), this.location);
+      LOGGER.info("Создан атлас: {}x{}x{} {}-atlas", p_250662_.width(), p_250662_.height(), p_250662_.mipLevel(), this.location);
       TextureUtil.prepareImage(this.getId(), p_250662_.mipLevel(), p_250662_.width(), p_250662_.height());
       this.width = p_250662_.width();
       this.height = p_250662_.height();
@@ -61,7 +61,7 @@ public class TextureAtlas extends AbstractTexture implements Dumpable, Tickable 
       this.texturesByName = Map.copyOf(p_250662_.regions());
       this.missingSprite = this.texturesByName.get(MissingTextureAtlasSprite.getLocation());
       if (this.missingSprite == null) {
-         throw new IllegalStateException("Atlas '" + this.location + "' (" + this.texturesByName.size() + " sprites) has no missing texture sprite");
+         throw new IllegalStateException("Атлас '" + this.location + "' (" + this.texturesByName.size() + " текстурок) не имеет текстуры ошибки!");
       } else {
          List<SpriteContents> list = new ArrayList<>();
          List<TextureAtlasSprite.Ticker> list1 = new ArrayList<>();
@@ -72,10 +72,10 @@ public class TextureAtlas extends AbstractTexture implements Dumpable, Tickable 
             try {
                textureatlassprite.uploadFirstFrame();
             } catch (Throwable throwable) {
-               CrashReport crashreport = CrashReport.forThrowable(throwable, "Stitching texture atlas");
-               CrashReportCategory crashreportcategory = crashreport.addCategory("Texture being stitched together");
-               crashreportcategory.setDetail("Atlas path", this.location);
-               crashreportcategory.setDetail("Sprite", textureatlassprite);
+               CrashReport crashreport = CrashReport.forThrowable(throwable, "Сшивание атласа");
+               CrashReportCategory crashreportcategory = crashreport.addCategory("Перед сшиванием атласа");
+               crashreportcategory.setDetail("Путь до атласа", this.location);
+               crashreportcategory.setDetail("Текстура", textureatlassprite);
                throw new ReportedException(crashreport);
             }
 
@@ -105,7 +105,7 @@ public class TextureAtlas extends AbstractTexture implements Dumpable, Tickable 
             writer.write(String.format(Locale.ROOT, "%s\tx=%d\ty=%d\tw=%d\th=%d%n", entry.getKey(), textureatlassprite.getX(), textureatlassprite.getY(), textureatlassprite.contents().width(), textureatlassprite.contents().height()));
          }
       } catch (IOException ioexception) {
-         LOGGER.warn("Failed to write file {}", path, ioexception);
+         LOGGER.warn("Не получилось записать файл: " + path, ioexception);
       }
 
    }
@@ -131,7 +131,7 @@ public class TextureAtlas extends AbstractTexture implements Dumpable, Tickable 
    public TextureAtlasSprite getSprite(ResourceLocation p_118317_) {
       TextureAtlasSprite textureatlassprite = this.texturesByName.getOrDefault(p_118317_, this.missingSprite);
       if (textureatlassprite == null) {
-         throw new IllegalStateException("Tried to lookup sprite, but atlas is not initialized");
+         throw new IllegalStateException("Не получилось получить текстуру, потому-что атлас не создан! getSprite(" + p_118317_.toString() + ");");
       } else {
          return textureatlassprite;
       }
@@ -146,23 +146,13 @@ public class TextureAtlas extends AbstractTexture implements Dumpable, Tickable 
       this.missingSprite = null;
    }
 
-   public ResourceLocation location() {
-      return this.location;
-   }
+   public ResourceLocation location() { return this.location; }
 
-   public int maxSupportedTextureSize() {
-      return this.maxSupportedTextureSize;
-   }
+   public int maxSupportedTextureSize() { return this.maxSupportedTextureSize; }
 
-   int getWidth() {
-      return this.width;
-   }
+   int getWidth() { return this.width; }
 
-   int getHeight() {
-      return this.height;
-   }
+   int getHeight() { return this.height; }
 
-   public void updateFilter(SpriteLoader.Preparations p_251993_) {
-      this.setFilter(false, p_251993_.mipLevel() > 0);
-   }
+   public void updateFilter(SpriteLoader.Preparations p_251993_) { this.setFilter(false, p_251993_.mipLevel() > 0); }
 }

@@ -48,6 +48,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.StringEscapeUtils;
 import org.slf4j.Logger;
+import woowz.st.SurvivalTools;
 
 @OnlyIn(Dist.CLIENT)
 public class Main {
@@ -63,7 +64,6 @@ public class Main {
       SharedConstants.enableDataFixerOptimizations();
       OptionParser optionparser = new OptionParser();
       optionparser.allowsUnrecognizedOptions();
-      optionparser.accepts("demo");
       optionparser.accepts("disableMultiplayer");
       optionparser.accepts("disableChat");
       optionparser.accepts("fullscreen");
@@ -80,7 +80,7 @@ public class Main {
       OptionSpec<Integer> optionspec9 = optionparser.accepts("proxyPort").withRequiredArg().defaultsTo("8080").ofType(Integer.class);
       OptionSpec<String> optionspec10 = optionparser.accepts("proxyUser").withRequiredArg();
       OptionSpec<String> optionspec11 = optionparser.accepts("proxyPass").withRequiredArg();
-      OptionSpec<String> optionspec12 = optionparser.accepts("username").withRequiredArg().defaultsTo("Player" + Util.getMillis() % 1000L);
+      OptionSpec<String> optionspec12 = optionparser.accepts("username").withRequiredArg().defaultsTo(SurvivalTools.Username);
       OptionSpec<String> optionspec13 = optionparser.accepts("uuid").withRequiredArg();
       OptionSpec<String> optionspec14 = optionparser.accepts("xuid").withOptionalArg().defaultsTo("");
       OptionSpec<String> optionspec15 = optionparser.accepts("clientId").withOptionalArg().defaultsTo("");

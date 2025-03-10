@@ -394,34 +394,35 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    private boolean gameLoadFinished;
    private String debugPath = "root";
 
-   public Minecraft(GameConfig p_91084_) {
+   public Minecraft(GameConfig Config) {
       super("Client");
       instance = this;
-      this.gameDirectory = p_91084_.location.gameDirectory;
-      File file1 = p_91084_.location.assetDirectory;
-      this.resourcePackDirectory = p_91084_.location.resourcePackDirectory.toPath();
-      this.launchedVersion = p_91084_.game.launchVersion;
-      this.versionType = p_91084_.game.versionType;
+
+      this.gameDirectory = Config.location.gameDirectory;
+      File file1 = Config.location.assetDirectory;
+      this.resourcePackDirectory = Config.location.resourcePackDirectory.toPath();
+      this.launchedVersion = Config.game.launchVersion;
+      this.versionType = Config.game.versionType;
       Path path = this.gameDirectory.toPath();
       this.directoryValidator = LevelStorageSource.parseValidator(path.resolve("allowed_symlinks.txt"));
-      ClientPackSource clientpacksource = new ClientPackSource(p_91084_.location.getExternalAssetSource(), this.directoryValidator);
+      ClientPackSource clientpacksource = new ClientPackSource(Config.location.getExternalAssetSource(), this.directoryValidator);
       this.downloadedPackSource = new DownloadedPackSource(new File(this.gameDirectory, "server-resource-packs"));
       RepositorySource repositorysource = new FolderRepositorySource(this.resourcePackDirectory, PackType.CLIENT_RESOURCES, PackSource.DEFAULT, this.directoryValidator);
       this.resourcePackRepository = new PackRepository(clientpacksource, this.downloadedPackSource, repositorysource);
       this.vanillaPackResources = clientpacksource.getVanillaPack();
-      this.proxy = p_91084_.user.proxy;
+      this.proxy = Config.user.proxy;
       this.authenticationService = new YggdrasilAuthenticationService(this.proxy);
       this.minecraftSessionService = this.authenticationService.createMinecraftSessionService();
-      this.user = p_91084_.user.user;
+      this.user = Config.user.user;
       this.profileFuture = CompletableFuture.supplyAsync(() -> {
          return this.minecraftSessionService.fetchProfile(this.user.getProfileId(), true);
       }, Util.ioPool());
-      this.userApiService = this.createUserApiService(this.authenticationService, p_91084_);
-      LOGGER.info("Setting user: {}", (Object)this.user.getName());
-      LOGGER.debug("(Session ID is {})", (Object)this.user.getSessionId());
+      this.userApiService = this.createUserApiService(this.authenticationService, Config);
+      LOGGER.info("Никнейм: " + (Object)this.user.getName());
+      LOGGER.debug("(ID сессии: " + (Object)this.user.getSessionId() + ")");
       this.demo = false;
-      this.allowsMultiplayer = !p_91084_.game.disableMultiplayer;
-      this.allowsChat = !p_91084_.game.disableChat;
+      this.allowsMultiplayer = !Config.game.disableMultiplayer;
+      this.allowsChat = !Config.game.disableChat;
       this.is64bit = checkIs64Bit();
       this.singleplayerServer = null;
       KeybindResolver.setKeyResolver(KeyMapping::createNameSupplier);
@@ -433,12 +434,12 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.running = true;
       this.tutorial = new Tutorial(this, this.options);
       this.hotbarManager = new HotbarManager(this.gameDirectory, this.fixerUpper);
-      LOGGER.info("Backend library: {}", (Object)RenderSystem.getBackendDescription());
+      LOGGER.info("Бэкэнд-библиотека: " + (Object)RenderSystem.getBackendDescription());
       DisplayData displaydata;
       if (this.options.overrideHeight > 0 && this.options.overrideWidth > 0) {
-         displaydata = new DisplayData(this.options.overrideWidth, this.options.overrideHeight, p_91084_.display.fullscreenWidth, p_91084_.display.fullscreenHeight, p_91084_.display.isFullscreen);
+         displaydata = new DisplayData(this.options.overrideWidth, this.options.overrideHeight, Config.display.fullscreenWidth, Config.display.fullscreenHeight, Config.display.isFullscreen);
       } else {
-         displaydata = p_91084_.display;
+         displaydata = Config.display;
       }
 
       Util.timeSource = RenderSystem.initBackendSystem();
@@ -450,7 +451,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       try {
          this.window.setIcon(this.vanillaPackResources, SharedConstants.getCurrentVersion().isStable() ? IconSet.RELEASE : IconSet.SNAPSHOT);
       } catch (IOException ioexception) {
-         LOGGER.error("Couldn't set icon", (Throwable)ioexception);
+         LOGGER.error("Не получилось установить иконку приложению!", (Throwable)ioexception);
       }
 
       this.window.setFramerateLimit(this.options.framerateLimit().get());
@@ -484,9 +485,9 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.selectMainFont(this.isEnforceUnicode());
       this.resourceManager.registerReloadListener(new GrassColorReloadListener());
       this.resourceManager.registerReloadListener(new FoliageColorReloadListener());
-      this.window.setErrorSection("Startup");
+      this.window.setErrorSection("Запуск");
       RenderSystem.setupDefaultState(0, 0, this.window.getWidth(), this.window.getHeight());
-      this.window.setErrorSection("Post startup");
+      this.window.setErrorSection("После запуска");
       this.blockColors = BlockColors.createDefault();
       this.itemColors = ItemColors.createDefault(this.blockColors);
       this.modelManager = new ModelManager(this.textureManager, this.blockColors, this.options.mipmapLevels().get());
@@ -557,7 +558,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.reloadStateTracker.startReload(ResourceLoadStateTracker.ReloadReason.INITIAL, list);
       ReloadInstance reloadinstance = this.resourceManager.createReload(Util.backgroundExecutor(), this, RESOURCE_RELOAD_INITIAL_TASK, list);
       GameLoadTimesEvent.INSTANCE.beginStep(TelemetryProperty.LOAD_TIME_LOADING_OVERLAY_MS);
-      Minecraft.GameLoadCookie minecraft$gameloadcookie = new Minecraft.GameLoadCookie(p_91084_.quickPlay);
+      Minecraft.GameLoadCookie minecraft$gameloadcookie = new Minecraft.GameLoadCookie(Config.quickPlay);
       SurvivalTools.StartMinecraft();
       this.setOverlay(new LoadingOverlay(this, reloadinstance, (p_296164_) -> {
          Util.ifElse(p_296164_, (p_296162_) -> {
@@ -571,7 +572,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
             this.onResourceLoadFinished(minecraft$gameloadcookie);
          });
       }, false));
-      this.quickPlayLog = QuickPlayLog.of(p_91084_.quickPlay.path());
+      this.quickPlayLog = QuickPlayLog.of(Config.quickPlay.path());
    }
 
    private void onResourceLoadFinished(@Nullable Minecraft.GameLoadCookie p_299693_) {
@@ -752,18 +753,18 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
                this.emergencySave();
                this.setScreen(new OutOfMemoryScreen());
                System.gc();
-               LOGGER.error(LogUtils.FATAL_MARKER, "Out of memory", (Throwable)outofmemoryerror);
+               LOGGER.error(LogUtils.FATAL_MARKER, "Не хватило памяти", (Throwable)outofmemoryerror);
                flag = true;
             }
          }
       } catch (ReportedException reportedexception) {
          this.fillReport(reportedexception.getReport());
          this.emergencySave();
-         LOGGER.error(LogUtils.FATAL_MARKER, "Reported exception thrown!", (Throwable)reportedexception);
+         LOGGER.error(LogUtils.FATAL_MARKER, "Исключение!", (Throwable)reportedexception);
          crash(reportedexception.getReport());
       } catch (Throwable throwable) {
-         CrashReport crashreport = this.fillReport(new CrashReport("Unexpected error", throwable));
-         LOGGER.error(LogUtils.FATAL_MARKER, "Unreported exception thrown!", throwable);
+         CrashReport crashreport = this.fillReport(new CrashReport("Неожиданная ошибка", throwable));
+         LOGGER.error(LogUtils.FATAL_MARKER, "Возникло незарегистрированное исключение!", throwable);
          this.emergencySave();
          crash(crashreport);
       }
@@ -859,13 +860,13 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       File file2 = new File(file1, "crash-" + Util.getFilenameFormattedDateTime() + "-client.txt");
       Bootstrap.realStdoutPrintln(p_91333_.getFriendlyReport());
       if (p_91333_.getSaveFile() != null) {
-         Bootstrap.realStdoutPrintln("#@!@# Game crashed! Crash report saved to: #@!@# " + p_91333_.getSaveFile());
+         Bootstrap.realStdoutPrintln("!!! Игра крашнулась! Репорт: " + p_91333_.getSaveFile() + " !!!");
          System.exit(-1);
       } else if (p_91333_.saveToFile(file2)) {
-         Bootstrap.realStdoutPrintln("#@!@# Game crashed! Crash report saved to: #@!@# " + file2.getAbsolutePath());
+         Bootstrap.realStdoutPrintln("!!! Игра крашнулась! Репорт: " + file2.getAbsolutePath() + " !!!");
          System.exit(-1);
       } else {
-         Bootstrap.realStdoutPrintln("#@?@# Game crashed! Crash report could not be saved. #@?@#");
+         Bootstrap.realStdoutPrintln("!!! Игра крашнулась! Не получилось сохранить репорт. !!!");
          System.exit(-2);
       }
 
@@ -924,7 +925,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
             if (blockstate.getRenderShape() == RenderShape.MODEL) {
                BakedModel bakedmodel1 = blockmodelshaper.getBlockModel(blockstate);
                if (bakedmodel1 == bakedmodel) {
-                  LOGGER.debug("Missing model for: {}", (Object)blockstate);
+                  LOGGER.debug("Отсутствует модель для " + (Object)blockstate);
                   flag = true;
                }
             }
@@ -937,7 +938,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          for(BlockState blockstate1 : block1.getStateDefinition().getPossibleStates()) {
             TextureAtlasSprite textureatlassprite = blockmodelshaper.getParticleIcon(blockstate1);
             if (!blockstate1.isAir() && textureatlassprite == textureatlassprite1) {
-               LOGGER.debug("Missing particle icon for: {}", (Object)blockstate1);
+               LOGGER.debug("Отсутствует партикл для: " + (Object)blockstate1);
             }
          }
       }
@@ -947,14 +948,14 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          String s = itemstack.getDescriptionId();
          String s1 = Component.translatable(s).getString();
          if (s1.toLowerCase(Locale.ROOT).equals(item.getDescriptionId())) {
-            LOGGER.debug("Missing translation for: {} {} {}", itemstack, s, item);
+            LOGGER.debug("Отсутвует перевод для: " + itemstack + " " + s + " " + item);
          }
       }
 
       flag |= MenuScreens.selfTest();
       flag |= EntityRenderers.validateRegistrations();
       if (flag) {
-         throw new IllegalStateException("Your game data is foobar, fix the errors above!");
+         throw new IllegalStateException("Игра содержит недочёты, см. выше!");
       }
    }
 
@@ -988,7 +989,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
 
    public void setScreen(@Nullable Screen p_91153_) {
       if (SharedConstants.IS_RUNNING_IN_IDE && Thread.currentThread() != this.gameThread) {
-         LOGGER.error("setScreen called from non-game thread");
+         LOGGER.error("setScreen вызывается из неигрового потока!");
       }
 
       if (this.screen != null) {
@@ -1030,7 +1031,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
 
    public void destroy() {
       try {
-         LOGGER.info("Stopping!");
+         LOGGER.info("Остоновка игры...");
 
          try {
             this.narrator.destroy();
@@ -1082,7 +1083,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          this.resourceManager.close();
          Util.shutdownExecutors();
       } catch (Throwable throwable) {
-         LOGGER.error("Shutdown failure!", throwable);
+         LOGGER.error("Не получилось адекватно остановить игру!", throwable);
          throw throwable;
       } finally {
          this.virtualScreen.close();
@@ -1092,7 +1093,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    }
 
    private void runTick(boolean p_91384_) {
-      this.window.setErrorSection("Pre render");
+      this.window.setErrorSection("Пре-рендер");
       long i = Util.getNanos();
       if (this.window.shouldClose()) {
          this.stop();
@@ -1127,7 +1128,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       }
 
       this.mouseHandler.turnPlayer();
-      this.window.setErrorSection("Render");
+      this.window.setErrorSection("Рендер");
       this.profiler.push("sound");
       this.soundManager.updateSource(this.gameRenderer.getMainCamera());
       this.profiler.pop();
@@ -1184,7 +1185,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.profiler.popPush("yield");
       Thread.yield();
       this.profiler.pop();
-      this.window.setErrorSection("Post render");
+      this.window.setErrorSection("Пост-рендер");
       ++this.frames;
       boolean flag1 = this.hasSingleplayerServer() && (this.screen != null && this.screen.isPauseScreen() || this.overlay != null && this.overlay.isPauseScreen()) && !this.singleplayerServer.isPublished();
       if (this.pause != flag1) {
@@ -1213,13 +1214,13 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       while(Util.getMillis() >= this.lastTime + 1000L) {
          String s;
          if (this.gpuUtilization > 0.0D) {
-            s = " GPU: " + (this.gpuUtilization > 100.0D ? ChatFormatting.RED + "100%" : Math.round(this.gpuUtilization) + "%");
+            s = " GPU: " + (this.gpuUtilization > 100 ? ChatFormatting.RED : (this.gpuUtilization > 75 ? ChatFormatting.YELLOW : ChatFormatting.WHITE ) ) + Math.round(this.gpuUtilization) + "%";
          } else {
-            s = "";
+            s = " GPU: ?%";
          }
 
          fps = this.frames;
-         this.fpsString = String.format(Locale.ROOT, "%d fps T: %s%s%s%s B: %d%s", fps, k1 == 260 ? "inf" : k1, this.options.enableVsync().get() ? " vsync" : "", this.options.graphicsMode().get(), this.options.cloudStatus().get() == CloudStatus.OFF ? "" : (this.options.cloudStatus().get() == CloudStatus.FAST ? " fast-clouds" : " fancy-clouds"), this.options.biomeBlendRadius().get(), s);
+         this.fpsString = String.format(Locale.ROOT, "%d FPS | T: %s%s%s%s | B: %d%s", fps, k1 == 260 ? "∞" : k1, this.options.enableVsync().get() ? " VSYNC" : "", this.options.graphicsMode().get(), this.options.cloudStatus().get() == CloudStatus.OFF ? "" : (this.options.cloudStatus().get() == CloudStatus.FAST ? " fast-clouds" : " fancy-clouds"), this.options.biomeBlendRadius().get(), s);
          this.lastTime += 1000L;
          this.frames = 0;
       }
@@ -1413,7 +1414,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
             try {
                FileUtils.forceDelete(path1.toFile());
             } catch (IOException ioexception) {
-               LOGGER.warn("Failed to delete temporary profiling result {}", path1, ioexception);
+               LOGGER.warn("Не удалось удалить временный результат профилирования " + path1, ioexception);
             }
          }
 
@@ -1598,7 +1599,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       if (this.missTime > 0) {
          return false;
       } else if (this.hitResult == null) {
-         LOGGER.error("Null returned as 'hitResult', this shouldn't happen!");
+         LOGGER.error("Возвращено значение null как \"hitResult\", это не должно было произойти! (Атака)");
          if (this.gameMode.hasMissTime()) {
             this.missTime = 10;
          }
@@ -1645,7 +1646,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          this.rightClickDelay = 4;
          if (!this.player.isHandsBusy()) {
             if (this.hitResult == null) {
-               LOGGER.warn("Null returned as 'hitResult', this shouldn't happen!");
+               LOGGER.warn("Возвращено значение null как \"hitResult\", это не должно было произойти! (Использование предмета)");
             }
 
             for(InteractionHand interactionhand : InteractionHand.values()) {
@@ -1816,10 +1817,10 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
                   return true;
                });
             } catch (Throwable throwable) {
-               CrashReport crashreport = CrashReport.forThrowable(throwable, "Exception in world tick");
+               CrashReport crashreport = CrashReport.forThrowable(throwable, "Исключение в tick (обновлении каждый тик)");
                if (this.level == null) {
-                  CrashReportCategory crashreportcategory = crashreport.addCategory("Affected level");
-                  crashreportcategory.setDetail("Problem", "Level is null!");
+                  CrashReportCategory crashreportcategory = crashreport.addCategory("Затронутый мир");
+                  crashreportcategory.setDetail("Проблема", "Мир равен null!");
                } else {
                   this.level.fillReportDetails(crashreport);
                }
@@ -2000,8 +2001,8 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       } catch (Throwable throwable) {
          CrashReport crashreport = CrashReport.forThrowable(throwable, "Starting integrated server");
          CrashReportCategory crashreportcategory = crashreport.addCategory("Starting integrated server");
-         crashreportcategory.setDetail("Level ID", p_261891_);
-         crashreportcategory.setDetail("Level Name", () -> {
+         crashreportcategory.setDetail("ID мира", p_261891_);
+         crashreportcategory.setDetail("Название мира", () -> {
             return p_261470_.worldData().getLevelName();
          });
          throw new ReportedException(crashreport);
@@ -2320,38 +2321,35 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    }
 
    private static SystemReport fillSystemReport(SystemReport p_167851_, @Nullable Minecraft p_167852_, @Nullable LanguageManager p_167853_, String p_167854_, Options p_167855_) {
-      p_167851_.setDetail("JVM uptime in seconds", () -> {
+      p_167851_.setDetail("Время работы JVM в сек.", () -> {
          return String.valueOf((double)ManagementFactory.getRuntimeMXBean().getUptime() / 1000.0D);
       });
-      p_167851_.setDetail("Launched Version", () -> {
+      p_167851_.setDetail("Запущенная версия", () -> {
          return p_167854_;
       });
-      p_167851_.setDetail("Backend library", RenderSystem::getBackendDescription);
-      p_167851_.setDetail("Backend API", RenderSystem::getApiDescription);
-      p_167851_.setDetail("Window size", () -> {
-         return p_167852_ != null ? p_167852_.window.getWidth() + "x" + p_167852_.window.getHeight() : "<not initialized>";
+      p_167851_.setDetail("Бэкэнд-библиотека", RenderSystem::getBackendDescription);
+      p_167851_.setDetail("Бэкэнд API", RenderSystem::getApiDescription);
+      p_167851_.setDetail("Размер окна", () -> {
+         return p_167852_ != null ? p_167852_.window.getWidth() + "x" + p_167852_.window.getHeight() : "<не-создано>";
       });
       p_167851_.setDetail("GL Caps", RenderSystem::getCapsString);
-      p_167851_.setDetail("GL debug messages", () -> {
-         return GlDebug.isDebugEnabled() ? String.join("\n", GlDebug.getLastOpenGlDebugMessages()) : "<disabled>";
+      p_167851_.setDetail("Отладочные сообщения GL", () -> {
+         return GlDebug.isDebugEnabled() ? String.join("\n", GlDebug.getLastOpenGlDebugMessages()) : "<отключены>";
       });
-      p_167851_.setDetail("Using VBOs", () -> {
-         return "Yes";
+      p_167851_.setDetail("Используется VBO", () -> {
+         return "Да";
       });
-      p_167851_.setDetail("Is Modded", () -> {
-         return checkModStatus().fullDescription();
-      });
-      p_167851_.setDetail("Type", "Client (map_client.txt)");
+      p_167851_.setDetail("Тип", "Клиентский (map_client.txt)");
       if (p_167855_ != null) {
          if (instance != null) {
             String s = instance.getGpuWarnlistManager().getAllWarnings();
             if (s != null) {
-               p_167851_.setDetail("GPU Warnings", s);
+               p_167851_.setDetail("Предупреждения процессора", s);
             }
          }
 
-         p_167851_.setDetail("Graphics mode", p_167855_.graphicsMode().get().toString());
-         p_167851_.setDetail("Resource Packs", () -> {
+         p_167851_.setDetail("Режим графики", p_167855_.graphicsMode().get().toString());
+         p_167851_.setDetail("Ресурс паки", () -> {
             StringBuilder stringbuilder = new StringBuilder();
 
             for(String s1 : p_167855_.resourcePacks) {
@@ -2361,7 +2359,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
 
                stringbuilder.append(s1);
                if (p_167855_.incompatibleResourcePacks.contains(s1)) {
-                  stringbuilder.append(" (incompatible)");
+                  stringbuilder.append(" (не поддерживаемый)");
                }
             }
 
@@ -2370,12 +2368,12 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       }
 
       if (p_167853_ != null) {
-         p_167851_.setDetail("Current Language", () -> {
+         p_167851_.setDetail("Текущий язык", () -> {
             return p_167853_.getSelected();
          });
       }
 
-      p_167851_.setDetail("Locale", String.valueOf((Object)Locale.getDefault()));
+      p_167851_.setDetail("Язык", String.valueOf((Object)Locale.getDefault()));
       p_167851_.setDetail("CPU", GlUtil::getCpuInfo);
       return p_167851_;
    }

@@ -1,0 +1,2 @@
+Name: assets/minecraft/lang/en_us.json
+SHA-256-Digest: hMKdfzxqn3lYyYY39p41VTYPztco71zjmyAfnVmnuq8=

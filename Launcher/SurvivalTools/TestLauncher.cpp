@@ -33,7 +33,7 @@ void RunTestMinecraft() {
 	std::string AssetIndex = "--assetIndex 8";
 	std::string AssetsDir = "--assetsDir " + AssetsPath;
 	std::string GameDir = "--gameDir " + MinecraftPath;
-	std::string GameVersion = "--version 1.20.2";
+	std::string GameVersion = "--version SurvivalTools";
 	std::string UserName = "--username " + Nickname;
 	std::string MainClass = "-Xss2M net.minecraft.client.main.Main";
 	std::string LauncherName = "-Dminecraft.launcher.brand=survivaltools-launcher";

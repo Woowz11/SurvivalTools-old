@@ -37,18 +37,18 @@ public class PlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
    private final ModelPart ear;
    private final boolean slim;
 
-   public PlayerModel(ModelPart p_170821_, boolean p_170822_) {
-      super(p_170821_, RenderType::entityTranslucent);
-      this.slim = p_170822_;
-      this.ear = p_170821_.getChild("ear");
-      this.cloak = p_170821_.getChild("cloak");
-      this.leftSleeve = p_170821_.getChild("left_sleeve");
-      this.rightSleeve = p_170821_.getChild("right_sleeve");
-      this.leftPants = p_170821_.getChild("left_pants");
-      this.rightPants = p_170821_.getChild("right_pants");
-      this.jacket = p_170821_.getChild("jacket");
-      this.parts = p_170821_.getAllParts().filter((p_170824_) -> {
-         return !p_170824_.isEmpty();
+   public PlayerModel(ModelPart Model, boolean PlayerSlim) {
+      super(Model, RenderType::entityTranslucent);
+      this.slim        = PlayerSlim;
+      this.ear         = Model.getChild("ear");
+      this.cloak       = Model.getChild("cloak");
+      this.leftSleeve  = Model.getChild("left_sleeve");
+      this.rightSleeve = Model.getChild("right_sleeve");
+      this.leftPants   = Model.getChild("left_pants");
+      this.rightPants  = Model.getChild("right_pants");
+      this.jacket      = Model.getChild("jacket");
+      this.parts       = Model.getAllParts().filter((M) -> {
+         return !M.isEmpty();
       }).collect(ImmutableList.toImmutableList());
    }
 

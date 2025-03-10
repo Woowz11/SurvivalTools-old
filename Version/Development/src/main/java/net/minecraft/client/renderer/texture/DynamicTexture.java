@@ -19,8 +19,8 @@ public class DynamicTexture extends AbstractTexture implements Dumpable {
    @Nullable
    private NativeImage pixels;
 
-   public DynamicTexture(NativeImage p_117984_) {
-      this.pixels = p_117984_;
+   public DynamicTexture(NativeImage Image) {
+      this.pixels = Image;
       if (!RenderSystem.isOnRenderThread()) {
          RenderSystem.recordRenderCall(() -> {
             TextureUtil.prepareImage(this.getId(), this.pixels.getWidth(), this.pixels.getHeight());
@@ -33,9 +33,9 @@ public class DynamicTexture extends AbstractTexture implements Dumpable {
 
    }
 
-   public DynamicTexture(int p_117980_, int p_117981_, boolean p_117982_) {
+   public DynamicTexture(int w, int h, boolean p_117982_) {
       RenderSystem.assertOnGameThreadOrInit();
-      this.pixels = new NativeImage(p_117980_, p_117981_, p_117982_);
+      this.pixels = new NativeImage(w, h, p_117982_);
       TextureUtil.prepareImage(this.getId(), this.pixels.getWidth(), this.pixels.getHeight());
    }
 
@@ -47,7 +47,7 @@ public class DynamicTexture extends AbstractTexture implements Dumpable {
          this.bind();
          this.pixels.upload(0, 0, 0, false);
       } else {
-         LOGGER.warn("Trying to upload disposed texture {}", (int)this.getId());
+         LOGGER.warn("Trying to upload disposed texture " + (int)this.getId());
       }
 
    }
@@ -74,11 +74,10 @@ public class DynamicTexture extends AbstractTexture implements Dumpable {
 
    }
 
-   public void dumpContents(ResourceLocation p_276119_, Path p_276105_) throws IOException {
+   public void dumpContents(ResourceLocation Res, Path path) throws IOException {
       if (this.pixels != null) {
-         String s = p_276119_.toDebugFileName() + ".png";
-         Path path = p_276105_.resolve(s);
-         this.pixels.writeToFile(path);
+         String s = Res.toDebugFileName() + ".png";
+         this.pixels.writeToFile(path.resolve(s));
       }
 
    }

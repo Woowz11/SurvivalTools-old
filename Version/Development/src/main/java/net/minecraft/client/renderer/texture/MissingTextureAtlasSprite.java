@@ -14,35 +14,35 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public final class MissingTextureAtlasSprite {
-   private static final int MISSING_IMAGE_WIDTH = 16;
-   private static final int MISSING_IMAGE_HEIGHT = 16;
+   private static final int MISSING_IMAGE_WIDTH = 4;
+   private static final int MISSING_IMAGE_HEIGHT = 4;
    private static final String MISSING_TEXTURE_NAME = "missingno";
-   private static final ResourceLocation MISSING_TEXTURE_LOCATION = new ResourceLocation("missingno");
+   private static final ResourceLocation MISSING_TEXTURE_LOCATION = new ResourceLocation(MISSING_TEXTURE_NAME);
    private static final ResourceMetadata SPRITE_METADATA = (new ResourceMetadata.Builder()).put(AnimationMetadataSection.SERIALIZER, new AnimationMetadataSection(ImmutableList.of(new AnimationFrame(0, -1)), 16, 16, 1, false)).build();
    @Nullable
    private static DynamicTexture missingTexture;
 
-   private static NativeImage generateMissingImage(int p_249811_, int p_249362_) {
-      NativeImage nativeimage = new NativeImage(p_249811_, p_249362_, false);
-      int i = -16777216;
-      int j = -524040;
+   private static NativeImage generateMissingImage() {
+      NativeImage Result = new NativeImage(MISSING_IMAGE_WIDTH, MISSING_IMAGE_HEIGHT, false);
+      int Color1 = 0xFF000000;
+      int Color2 = 0xFF0000FF;
 
-      for(int k = 0; k < p_249362_; ++k) {
-         for(int l = 0; l < p_249811_; ++l) {
-            if (k < p_249362_ / 2 ^ l < p_249811_ / 2) {
-               nativeimage.setPixelRGBA(l, k, -524040);
+      for(int y_ = 0; y_ < MISSING_IMAGE_HEIGHT; y_++) {
+         for(int x_ = 0; x_ < MISSING_IMAGE_WIDTH; x_++) {
+            if ((x_ + y_) % 2 == 0) {
+               Result.setPixelRGBA(x_, y_, Color1);
             } else {
-               nativeimage.setPixelRGBA(l, k, -16777216);
+               Result.setPixelRGBA(x_, y_, Color2);
             }
          }
       }
 
-      return nativeimage;
+      return Result;
    }
 
    public static SpriteContents create() {
-      NativeImage nativeimage = generateMissingImage(16, 16);
-      return new SpriteContents(MISSING_TEXTURE_LOCATION, new FrameSize(16, 16), nativeimage, SPRITE_METADATA);
+      NativeImage Result = generateMissingImage();
+      return new SpriteContents(MISSING_TEXTURE_LOCATION, new FrameSize(MISSING_IMAGE_WIDTH, MISSING_IMAGE_HEIGHT), Result, SPRITE_METADATA);
    }
 
    public static ResourceLocation getLocation() {
@@ -51,9 +51,9 @@ public final class MissingTextureAtlasSprite {
 
    public static DynamicTexture getTexture() {
       if (missingTexture == null) {
-         NativeImage nativeimage = generateMissingImage(16, 16);
-         nativeimage.untrack();
-         missingTexture = new DynamicTexture(nativeimage);
+         NativeImage Result = generateMissingImage();
+         Result.untrack();
+         missingTexture = new DynamicTexture(Result);
          Minecraft.getInstance().getTextureManager().register(MISSING_TEXTURE_LOCATION, missingTexture);
       }
 

@@ -12,6 +12,11 @@ public class SurvivalTools {
 
     /* =============================== */
 
+    /* Имя игрока при тесте версии */
+    public static String Username = "STDev";
+
+    /* =============================== */
+
     static final Logger LOGGER = LogUtils.getLogger();
 
     /* Вызывается при старте Minecraft */

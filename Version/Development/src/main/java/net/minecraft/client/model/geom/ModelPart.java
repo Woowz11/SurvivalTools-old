@@ -81,56 +81,52 @@ public final class ModelPart {
       this.z = p_104316_.z;
    }
 
-   public boolean hasChild(String p_233563_) {
-      return this.children.containsKey(p_233563_);
-   }
+   public boolean hasChild(String Name) { return this.children.containsKey(Name); }
 
-   public ModelPart getChild(String p_171325_) {
-      ModelPart modelpart = this.children.get(p_171325_);
+   public ModelPart getChild(String Name) {
+      ModelPart modelpart = this.children.get(Name);
       if (modelpart == null) {
-         throw new NoSuchElementException("Can't find part " + p_171325_);
+         throw new NoSuchElementException("Не получается найти часть тела " + Name);
       } else {
          return modelpart;
       }
    }
 
-   public void setPos(float p_104228_, float p_104229_, float p_104230_) {
-      this.x = p_104228_;
-      this.y = p_104229_;
-      this.z = p_104230_;
+   public void setPos(float x, float y, float z) {
+      this.x = x;
+      this.y = y;
+      this.z = z;
    }
 
-   public void setRotation(float p_171328_, float p_171329_, float p_171330_) {
-      this.xRot = p_171328_;
-      this.yRot = p_171329_;
-      this.zRot = p_171330_;
+   public void setRotation(float xr, float yr, float zr) {
+      this.xRot = xr;
+      this.yRot = yr;
+      this.zRot = zr;
    }
 
-   public void render(PoseStack p_104302_, VertexConsumer p_104303_, int p_104304_, int p_104305_) {
-      this.render(p_104302_, p_104303_, p_104304_, p_104305_, 1.0F, 1.0F, 1.0F, 1.0F);
+   public void render(PoseStack PS, VertexConsumer p_104303_, int p_104304_, int p_104305_) {
+      this.render(PS, p_104303_, p_104304_, p_104305_, 1.0F, 1.0F, 1.0F, 1.0F);
    }
 
-   public void render(PoseStack p_104307_, VertexConsumer p_104308_, int p_104309_, int p_104310_, float p_104311_, float p_104312_, float p_104313_, float p_104314_) {
+   public void render(PoseStack PS, VertexConsumer p_104308_, int p_104309_, int p_104310_, float p_104311_, float p_104312_, float p_104313_, float p_104314_) {
       if (this.visible) {
          if (!this.cubes.isEmpty() || !this.children.isEmpty()) {
-            p_104307_.pushPose();
-            this.translateAndRotate(p_104307_);
+            PS.pushPose();
+            this.translateAndRotate(PS);
             if (!this.skipDraw) {
-               this.compile(p_104307_.last(), p_104308_, p_104309_, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
+               this.compile(PS.last(), p_104308_, p_104309_, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
             }
 
-            for(ModelPart modelpart : this.children.values()) {
-               modelpart.render(p_104307_, p_104308_, p_104309_, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
+            for(ModelPart Model_Child : this.children.values()) {
+               Model_Child.render(PS, p_104308_, p_104309_, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
             }
 
-            p_104307_.popPose();
+            PS.popPose();
          }
       }
    }
 
-   public void visit(PoseStack p_171310_, ModelPart.Visitor p_171311_) {
-      this.visit(p_171310_, p_171311_, "");
-   }
+   public void visit(PoseStack p_171310_, ModelPart.Visitor p_171311_) { this.visit(p_171310_, p_171311_, ""); }
 
    private void visit(PoseStack p_171313_, ModelPart.Visitor p_171314_, String p_171315_) {
       if (!this.cubes.isEmpty() || !this.children.isEmpty()) {
@@ -159,23 +155,19 @@ public final class ModelPart {
       if (this.xScale != 1.0F || this.yScale != 1.0F || this.zScale != 1.0F) {
          p_104300_.scale(this.xScale, this.yScale, this.zScale);
       }
-
    }
 
    private void compile(PoseStack.Pose p_104291_, VertexConsumer p_104292_, int p_104293_, int p_104294_, float p_104295_, float p_104296_, float p_104297_, float p_104298_) {
       for(ModelPart.Cube modelpart$cube : this.cubes) {
          modelpart$cube.compile(p_104291_, p_104292_, p_104293_, p_104294_, p_104295_, p_104296_, p_104297_, p_104298_);
       }
-
    }
 
-   public ModelPart.Cube getRandomCube(RandomSource p_233559_) {
-      return this.cubes.get(p_233559_.nextInt(this.cubes.size()));
+   public ModelPart.Cube getRandomCube(RandomSource Rand) {
+      return this.cubes.get(Rand.nextInt(this.cubes.size()));
    }
 
-   public boolean isEmpty() {
-      return this.cubes.isEmpty();
-   }
+   public boolean isEmpty() { return this.cubes.isEmpty(); }
 
    public void offsetPos(Vector3f p_253873_) {
       this.x += p_253873_.x();
@@ -183,21 +175,19 @@ public final class ModelPart {
       this.z += p_253873_.z();
    }
 
-   public void offsetRotation(Vector3f p_253983_) {
-      this.xRot += p_253983_.x();
-      this.yRot += p_253983_.y();
-      this.zRot += p_253983_.z();
+   public void offsetRotation(Vector3f Add) {
+      this.xRot += Add.x();
+      this.yRot += Add.y();
+      this.zRot += Add.z();
    }
 
-   public void offsetScale(Vector3f p_253957_) {
-      this.xScale += p_253957_.x();
-      this.yScale += p_253957_.y();
-      this.zScale += p_253957_.z();
+   public void offsetScale(Vector3f Add) {
+      this.xScale += Add.x();
+      this.yScale += Add.y();
+      this.zScale += Add.z();
    }
 
-   public Stream<ModelPart> getAllParts() {
-      return Stream.concat(Stream.of(this), this.children.values().stream().flatMap(ModelPart::getAllParts));
-   }
+   public Stream<ModelPart> getAllParts() { return Stream.concat(Stream.of(this), this.children.values().stream().flatMap(ModelPart::getAllParts)); }
 
    @OnlyIn(Dist.CLIENT)
    public static class Cube {
@@ -209,46 +199,46 @@ public final class ModelPart {
       public final float maxY;
       public final float maxZ;
 
-      public Cube(int p_273701_, int p_273034_, float p_272824_, float p_273777_, float p_273748_, float p_273722_, float p_273763_, float p_272823_, float p_272945_, float p_272790_, float p_272870_, boolean p_273589_, float p_273591_, float p_273313_, Set<Direction> p_273291_) {
-         this.minX = p_272824_;
-         this.minY = p_273777_;
-         this.minZ = p_273748_;
-         this.maxX = p_272824_ + p_273722_;
-         this.maxY = p_273777_ + p_273763_;
-         this.maxZ = p_273748_ + p_272823_;
+      public Cube(int p_273701_, int p_273034_, float x, float y, float z, float sx, float sy, float sz, float p_272945_, float p_272790_, float p_272870_, boolean p_273589_, float p_273591_, float p_273313_, Set<Direction> p_273291_) {
+         this.minX = x;
+         this.minY = y;
+         this.minZ = z;
+         this.maxX = x + sx;
+         this.maxY = y + sy;
+         this.maxZ = z + sz;
          this.polygons = new ModelPart.Polygon[p_273291_.size()];
-         float f = p_272824_ + p_273722_;
-         float f1 = p_273777_ + p_273763_;
-         float f2 = p_273748_ + p_272823_;
-         p_272824_ -= p_272945_;
-         p_273777_ -= p_272790_;
-         p_273748_ -= p_272870_;
+         float f = x + sx;
+         float f1 = y + sy;
+         float f2 = z + sz;
+         x -= p_272945_;
+         y -= p_272790_;
+         z -= p_272870_;
          f += p_272945_;
          f1 += p_272790_;
          f2 += p_272870_;
          if (p_273589_) {
             float f3 = f;
-            f = p_272824_;
-            p_272824_ = f3;
+            f = x;
+            x = f3;
          }
 
-         ModelPart.Vertex modelpart$vertex7 = new ModelPart.Vertex(p_272824_, p_273777_, p_273748_, 0.0F, 0.0F);
-         ModelPart.Vertex modelpart$vertex = new ModelPart.Vertex(f, p_273777_, p_273748_, 0.0F, 8.0F);
-         ModelPart.Vertex modelpart$vertex1 = new ModelPart.Vertex(f, f1, p_273748_, 8.0F, 8.0F);
-         ModelPart.Vertex modelpart$vertex2 = new ModelPart.Vertex(p_272824_, f1, p_273748_, 8.0F, 0.0F);
-         ModelPart.Vertex modelpart$vertex3 = new ModelPart.Vertex(p_272824_, p_273777_, f2, 0.0F, 0.0F);
-         ModelPart.Vertex modelpart$vertex4 = new ModelPart.Vertex(f, p_273777_, f2, 0.0F, 8.0F);
+         ModelPart.Vertex modelpart$vertex7 = new ModelPart.Vertex(x, y, z, 0.0F, 0.0F);
+         ModelPart.Vertex modelpart$vertex  = new ModelPart.Vertex(f, y, z, 0.0F, 8.0F);
+         ModelPart.Vertex modelpart$vertex1 = new ModelPart.Vertex(f, f1, z, 8.0F, 8.0F);
+         ModelPart.Vertex modelpart$vertex2 = new ModelPart.Vertex(x, f1, z, 8.0F, 0.0F);
+         ModelPart.Vertex modelpart$vertex3 = new ModelPart.Vertex(x, y, f2, 0.0F, 0.0F);
+         ModelPart.Vertex modelpart$vertex4 = new ModelPart.Vertex(f, y, f2, 0.0F, 8.0F);
          ModelPart.Vertex modelpart$vertex5 = new ModelPart.Vertex(f, f1, f2, 8.0F, 8.0F);
-         ModelPart.Vertex modelpart$vertex6 = new ModelPart.Vertex(p_272824_, f1, f2, 8.0F, 0.0F);
+         ModelPart.Vertex modelpart$vertex6 = new ModelPart.Vertex(x, f1, f2, 8.0F, 0.0F);
          float f4 = (float)p_273701_;
-         float f5 = (float)p_273701_ + p_272823_;
-         float f6 = (float)p_273701_ + p_272823_ + p_273722_;
-         float f7 = (float)p_273701_ + p_272823_ + p_273722_ + p_273722_;
-         float f8 = (float)p_273701_ + p_272823_ + p_273722_ + p_272823_;
-         float f9 = (float)p_273701_ + p_272823_ + p_273722_ + p_272823_ + p_273722_;
+         float f5 = (float)p_273701_ + sz;
+         float f6 = (float)p_273701_ + sz + sx;
+         float f7 = (float)p_273701_ + sz + sx + sx;
+         float f8 = (float)p_273701_ + sz + sx + sz;
+         float f9 = (float)p_273701_ + sz + sx + sz + sx;
          float f10 = (float)p_273034_;
-         float f11 = (float)p_273034_ + p_272823_;
-         float f12 = (float)p_273034_ + p_272823_ + p_273763_;
+         float f11 = (float)p_273034_ + sz;
+         float f12 = (float)p_273034_ + sz + sy;
          int i = 0;
          if (p_273291_.contains(Direction.DOWN)) {
             this.polygons[i++] = new ModelPart.Polygon(new ModelPart.Vertex[]{modelpart$vertex4, modelpart$vertex3, modelpart$vertex7, modelpart$vertex}, f5, f10, f6, f11, p_273591_, p_273313_, p_273589_, Direction.DOWN);
@@ -343,16 +333,14 @@ public final class ModelPart {
          return new ModelPart.Vertex(this.pos, p_104385_, p_104386_);
       }
 
-      public Vertex(Vector3f p_253667_, float p_253662_, float p_254308_) {
-         this.pos = p_253667_;
-         this.u = p_253662_;
-         this.v = p_254308_;
+      public Vertex(Vector3f pos_, float u_, float v_) {
+         this.pos = pos_;
+         this.u = u_;
+         this.v = v_;
       }
    }
 
    @FunctionalInterface
    @OnlyIn(Dist.CLIENT)
-   public interface Visitor {
-      void visit(PoseStack.Pose p_171342_, String p_171343_, int p_171344_, ModelPart.Cube p_171345_);
-   }
+   public interface Visitor { void visit(PoseStack.Pose p_171342_, String p_171343_, int p_171344_, ModelPart.Cube p_171345_); }
 }

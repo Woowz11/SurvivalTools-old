@@ -44,18 +44,18 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class PlayerRenderer extends LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
-   public PlayerRenderer(EntityRendererProvider.Context p_174557_, boolean p_174558_) {
-      super(p_174557_, new PlayerModel<>(p_174557_.bakeLayer(p_174558_ ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), p_174558_), 0.5F);
-      this.addLayer(new HumanoidArmorLayer<>(this, new HumanoidArmorModel(p_174557_.bakeLayer(p_174558_ ? ModelLayers.PLAYER_SLIM_INNER_ARMOR : ModelLayers.PLAYER_INNER_ARMOR)), new HumanoidArmorModel(p_174557_.bakeLayer(p_174558_ ? ModelLayers.PLAYER_SLIM_OUTER_ARMOR : ModelLayers.PLAYER_OUTER_ARMOR)), p_174557_.getModelManager()));
-      this.addLayer(new PlayerItemInHandLayer<>(this, p_174557_.getItemInHandRenderer()));
-      this.addLayer(new ArrowLayer<>(p_174557_, this));
-      this.addLayer(new Deadmau5EarsLayer(this));
-      this.addLayer(new CapeLayer(this));
-      this.addLayer(new CustomHeadLayer<>(this, p_174557_.getModelSet(), p_174557_.getItemInHandRenderer()));
-      this.addLayer(new ElytraLayer<>(this, p_174557_.getModelSet()));
-      this.addLayer(new ParrotOnShoulderLayer<>(this, p_174557_.getModelSet()));
-      this.addLayer(new SpinAttackEffectLayer<>(this, p_174557_.getModelSet()));
-      this.addLayer(new BeeStingerLayer<>(this));
+   public PlayerRenderer(EntityRendererProvider.Context Cont, boolean PlayerSlim) {
+      super(Cont, new PlayerModel<>(Cont.bakeLayer(PlayerSlim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), PlayerSlim), 0.5F);
+      this.addLayer(new HumanoidArmorLayer   <>(this, new HumanoidArmorModel(Cont.bakeLayer(PlayerSlim ? ModelLayers.PLAYER_SLIM_INNER_ARMOR : ModelLayers.PLAYER_INNER_ARMOR)), new HumanoidArmorModel(Cont.bakeLayer(PlayerSlim ? ModelLayers.PLAYER_SLIM_OUTER_ARMOR : ModelLayers.PLAYER_OUTER_ARMOR)), Cont.getModelManager()));
+      this.addLayer(new PlayerItemInHandLayer<>(this, Cont.getItemInHandRenderer()));
+      this.addLayer(new ArrowLayer           <>(Cont, this));
+      this.addLayer(new Deadmau5EarsLayer      (this));
+      this.addLayer(new CapeLayer              (this));
+      this.addLayer(new CustomHeadLayer      <>(this, Cont.getModelSet(), Cont.getItemInHandRenderer()));
+      this.addLayer(new ElytraLayer          <>(this, Cont.getModelSet()));
+      this.addLayer(new ParrotOnShoulderLayer<>(this, Cont.getModelSet()));
+      this.addLayer(new SpinAttackEffectLayer<>(this, Cont.getModelSet()));
+      this.addLayer(new BeeStingerLayer      <>(this));
    }
 
    public void render(AbstractClientPlayer p_117788_, float p_117789_, float p_117790_, PoseStack p_117791_, MultiBufferSource p_117792_, int p_117793_) {

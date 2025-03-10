@@ -202,8 +202,6 @@ public class ChatListener {
 
    @OnlyIn(Dist.CLIENT)
    static record Message(@Nullable MessageSignature signature, BooleanSupplier handler) {
-      public boolean accept() {
-         return this.handler.getAsBoolean();
-      }
+      public boolean accept() { return this.handler.getAsBoolean(); }
    }
 }

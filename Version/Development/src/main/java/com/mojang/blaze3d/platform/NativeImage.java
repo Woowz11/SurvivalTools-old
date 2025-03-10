@@ -43,16 +43,16 @@ public final class NativeImage implements AutoCloseable {
    private long pixels;
    private final long size;
 
-   public NativeImage(int p_84968_, int p_84969_, boolean p_84970_) {
-      this(NativeImage.Format.RGBA, p_84968_, p_84969_, p_84970_);
+   public NativeImage(int w, int h, boolean p_84970_) {
+      this(NativeImage.Format.RGBA, w, h, p_84970_);
    }
 
-   public NativeImage(NativeImage.Format p_84972_, int p_84973_, int p_84974_, boolean p_84975_) {
-      if (p_84973_ > 0 && p_84974_ > 0) {
-         this.format = p_84972_;
-         this.width = p_84973_;
-         this.height = p_84974_;
-         this.size = (long)p_84973_ * (long)p_84974_ * (long)p_84972_.components();
+   public NativeImage(NativeImage.Format ColorFormat, int w, int h, boolean p_84975_) {
+      if (w > 0 && h > 0) {
+         this.format = ColorFormat;
+         this.width = w;
+         this.height = h;
+         this.size = (long)w * (long)h * (long)ColorFormat.components();
          this.useStbFree = false;
          if (p_84975_) {
             this.pixels = MemoryUtil.nmemCalloc(1L, this.size);
@@ -61,23 +61,23 @@ public final class NativeImage implements AutoCloseable {
          }
 
          if (this.pixels == 0L) {
-            throw new IllegalStateException("Unable to allocate texture of size " + p_84973_ + "x" + p_84974_ + " (" + p_84972_.components() + " channels)");
+            throw new IllegalStateException("Unable to allocate texture of size " + w + "x" + h + " (" + ColorFormat.components() + " channels)");
          }
       } else {
-         throw new IllegalArgumentException("Invalid texture size: " + p_84973_ + "x" + p_84974_);
+         throw new IllegalArgumentException("Неверный размер текстуры: " + w + "x" + h);
       }
    }
 
-   private NativeImage(NativeImage.Format p_84977_, int p_84978_, int p_84979_, boolean p_84980_, long p_84981_) {
-      if (p_84978_ > 0 && p_84979_ > 0) {
-         this.format = p_84977_;
-         this.width = p_84978_;
-         this.height = p_84979_;
-         this.useStbFree = p_84980_;
-         this.pixels = p_84981_;
-         this.size = (long)p_84978_ * (long)p_84979_ * (long)p_84977_.components();
+   private NativeImage(NativeImage.Format ColorFormat, int w, int h, boolean StbFree, long Pixels) {
+      if (w > 0 && h > 0) {
+         this.format = ColorFormat;
+         this.width = w;
+         this.height = h;
+         this.useStbFree = StbFree;
+         this.pixels = Pixels;
+         this.size = (long)w * (long)h * (long)ColorFormat.components();
       } else {
-         throw new IllegalArgumentException("Invalid texture size: " + p_84978_ + "x" + p_84979_);
+         throw new IllegalArgumentException("Неверный размер текстуры: " + w + "x" + h);
       }
    }
 
@@ -124,9 +124,9 @@ public final class NativeImage implements AutoCloseable {
 
    public static NativeImage read(@Nullable NativeImage.Format p_85052_, ByteBuffer p_85053_) throws IOException {
       if (p_85052_ != null && !p_85052_.supportedByStb()) {
-         throw new UnsupportedOperationException("Don't know how to read format " + p_85052_);
+         throw new UnsupportedOperationException("Неизвестный цветовой формат: " + p_85052_);
       } else if (MemoryUtil.memAddress(p_85053_) == 0L) {
-         throw new IllegalArgumentException("Invalid buffer");
+         throw new IllegalArgumentException("Неверный буффер");
       } else {
          try (MemoryStack memorystack = MemoryStack.stackPush()) {
             IntBuffer intbuffer = memorystack.mallocInt(1);
@@ -134,7 +134,7 @@ public final class NativeImage implements AutoCloseable {
             IntBuffer intbuffer2 = memorystack.mallocInt(1);
             ByteBuffer bytebuffer = STBImage.stbi_load_from_memory(p_85053_, intbuffer, intbuffer1, intbuffer2, p_85052_ == null ? 0 : p_85052_.components);
             if (bytebuffer == null) {
-               throw new IOException("Could not load image: " + STBImage.stbi_failure_reason());
+               throw new IOException("Не получилось загрузить изображение: " + STBImage.stbi_failure_reason());
             } else {
                return new NativeImage(p_85052_ == null ? NativeImage.Format.getStbFormat(intbuffer2.get(0)) : p_85052_, intbuffer.get(0), intbuffer1.get(0), true, MemoryUtil.memAddress(bytebuffer));
             }
@@ -196,15 +196,15 @@ public final class NativeImage implements AutoCloseable {
       }
    }
 
-   public void setPixelRGBA(int p_84989_, int p_84990_, int p_84991_) {
+   public void setPixelRGBA(int x, int y, int Color) {
       if (this.format != NativeImage.Format.RGBA) {
          throw new IllegalArgumentException(String.format(Locale.ROOT, "setPixelRGBA only works on RGBA images; have %s", this.format));
-      } else if (this.isOutsideBounds(p_84989_, p_84990_)) {
-         throw new IllegalArgumentException(String.format(Locale.ROOT, "(%s, %s) outside of image bounds (%s, %s)", p_84989_, p_84990_, this.width, this.height));
+      } else if (this.isOutsideBounds(x, y)) {
+         throw new IllegalArgumentException(String.format(Locale.ROOT, "(%s, %s) outside of image bounds (%s, %s)", x, y, this.width, this.height));
       } else {
          this.checkAllocated();
-         long i = ((long)p_84989_ + (long)p_84990_ * (long)this.width) * 4L;
-         MemoryUtil.memPutInt(this.pixels + i, p_84991_);
+         long i = ((long)x + (long)y * (long)this.width) * 4L;
+         MemoryUtil.memPutInt(this.pixels + i, Color);
       }
    }
 
