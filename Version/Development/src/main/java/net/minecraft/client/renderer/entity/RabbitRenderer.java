@@ -20,7 +20,7 @@ public class RabbitRenderer extends MobRenderer<Rabbit, RabbitModel<Rabbit>> {
    private static final ResourceLocation RABBIT_EVIL_LOCATION = new ResourceLocation("textures/entity/rabbit/caerbannog.png");
 
    public RabbitRenderer(EntityRendererProvider.Context p_174360_) {
-      super(p_174360_, new RabbitModel<>(p_174360_.bakeLayer(ModelLayers.RABBIT)), 0.3F);
+      super(p_174360_, new RabbitModel<>(p_174360_.bakeLayer(ModelLayers.RABBIT)));
    }
 
    public ResourceLocation getTextureLocation(Rabbit p_115803_) {

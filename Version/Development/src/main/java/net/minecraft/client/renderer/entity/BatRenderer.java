@@ -14,7 +14,7 @@ public class BatRenderer extends MobRenderer<Bat, BatModel> {
    private static final ResourceLocation BAT_LOCATION = new ResourceLocation("textures/entity/bat.png");
 
    public BatRenderer(EntityRendererProvider.Context p_173929_) {
-      super(p_173929_, new BatModel(p_173929_.bakeLayer(ModelLayers.BAT)), 0.25F);
+      super(p_173929_, new BatModel(p_173929_.bakeLayer(ModelLayers.BAT)));
    }
 
    public ResourceLocation getTextureLocation(Bat p_113876_) {

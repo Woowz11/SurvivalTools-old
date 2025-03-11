@@ -18,7 +18,7 @@ public class WardenRenderer extends MobRenderer<Warden, WardenModel<Warden>> {
    private static final ResourceLocation PULSATING_SPOTS_TEXTURE_2 = new ResourceLocation("textures/entity/warden/warden_pulsating_spots_2.png");
 
    public WardenRenderer(EntityRendererProvider.Context p_234787_) {
-      super(p_234787_, new WardenModel<>(p_234787_.bakeLayer(ModelLayers.WARDEN)), 0.9F);
+      super(p_234787_, new WardenModel<>(p_234787_.bakeLayer(ModelLayers.WARDEN)));
       this.addLayer(new WardenEmissiveLayer<>(this, BIOLUMINESCENT_LAYER_TEXTURE, (p_234809_, p_234810_, p_234811_) -> {
          return 1.0F;
       }, WardenModel::getBioluminescentLayerModelParts));

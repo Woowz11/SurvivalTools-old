@@ -247,17 +247,9 @@ public class BufferBuilder extends DefaultedVertexConsumer implements BufferVert
       this.indexOnly = false;
    }
 
-   public void putByte(int p_85686_, byte p_85687_) {
-      this.buffer.put(this.nextElementByte + p_85686_, p_85687_);
-   }
-
-   public void putShort(int p_85700_, short p_85701_) {
-      this.buffer.putShort(this.nextElementByte + p_85700_, p_85701_);
-   }
-
-   public void putFloat(int p_85689_, float p_85690_) {
-      this.buffer.putFloat(this.nextElementByte + p_85689_, p_85690_);
-   }
+   public void putByte(int i, byte B) { this.buffer.put(this.nextElementByte + i, B); }
+   public void putShort(int i, short S) { this.buffer.putShort(this.nextElementByte + i, S); }
+   public void putFloat(int i, float F) { this.buffer.putFloat(this.nextElementByte + i, F); }
 
    public void endVertex() {
       if (this.elementIndex != 0) {
@@ -272,7 +264,6 @@ public class BufferBuilder extends DefaultedVertexConsumer implements BufferVert
             this.vertices++;
             this.ensureVertexCapacity();
          }
-
       }
    }
 
@@ -300,37 +291,37 @@ public class BufferBuilder extends DefaultedVertexConsumer implements BufferVert
       }
    }
 
-   public void vertex(float p_85671_, float p_85672_, float p_85673_, float p_85674_, float p_85675_, float p_85676_, float p_85677_, float p_85678_, float p_85679_, int p_85680_, int p_85681_, float p_85682_, float p_85683_, float p_85684_) {
+   public void vertex(float x, float y, float z, float r, float g, float b, float a, float uvx, float uvy, int OverlayCoords, int uv2, float nx, float ny, float nz) {
       if (this.defaultColorSet) {
          throw new IllegalStateException();
       } else if (this.fastFormat) {
-         this.putFloat(0, p_85671_);
-         this.putFloat(4, p_85672_);
-         this.putFloat(8, p_85673_);
-         this.putByte(12, (byte)((int)(p_85674_ * 255.0F)));
-         this.putByte(13, (byte)((int)(p_85675_ * 255.0F)));
-         this.putByte(14, (byte)((int)(p_85676_ * 255.0F)));
-         this.putByte(15, (byte)((int)(p_85677_ * 255.0F)));
-         this.putFloat(16, p_85678_);
-         this.putFloat(20, p_85679_);
+         this.putFloat(0, x);
+         this.putFloat(4, y);
+         this.putFloat(8, z);
+         this.putByte(12, (byte)((int)(r * 255.0F)));
+         this.putByte(13, (byte)((int)(g * 255.0F)));
+         this.putByte(14, (byte)((int)(b * 255.0F)));
+         this.putByte(15, (byte)((int)(a * 255.0F)));
+         this.putFloat(16, uvx);
+         this.putFloat(20, uvy);
          int i;
          if (this.fullFormat) {
-            this.putShort(24, (short)(p_85680_ & '\uffff'));
-            this.putShort(26, (short)(p_85680_ >> 16 & '\uffff'));
+            this.putShort(24, (short)(OverlayCoords & '\uffff'));
+            this.putShort(26, (short)(OverlayCoords >> 16 & '\uffff'));
             i = 28;
          } else {
             i = 24;
          }
 
-         this.putShort(i + 0, (short)(p_85681_ & '\uffff'));
-         this.putShort(i + 2, (short)(p_85681_ >> 16 & '\uffff'));
-         this.putByte(i + 4, BufferVertexConsumer.normalIntValue(p_85682_));
-         this.putByte(i + 5, BufferVertexConsumer.normalIntValue(p_85683_));
-         this.putByte(i + 6, BufferVertexConsumer.normalIntValue(p_85684_));
+         this.putShort(i + 0, (short)(uv2 & '\uffff'));
+         this.putShort(i + 2, (short)(uv2 >> 16 & '\uffff'));
+         this.putByte(i + 4, BufferVertexConsumer.normalIntValue(nx));
+         this.putByte(i + 5, BufferVertexConsumer.normalIntValue(ny));
+         this.putByte(i + 6, BufferVertexConsumer.normalIntValue(nz));
          this.nextElementByte += i + 8;
          this.endVertex();
       } else {
-         super.vertex(p_85671_, p_85672_, p_85673_, p_85674_, p_85675_, p_85676_, p_85677_, p_85678_, p_85679_, p_85680_, p_85681_, p_85682_, p_85683_, p_85684_);
+         super.vertex(x, y, z, r, g, b, a, uvx, uvy, OverlayCoords, uv2, nx, ny, nz);
       }
    }
 

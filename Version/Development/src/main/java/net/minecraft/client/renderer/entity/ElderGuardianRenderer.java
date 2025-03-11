@@ -13,7 +13,7 @@ public class ElderGuardianRenderer extends GuardianRenderer {
    public static final ResourceLocation GUARDIAN_ELDER_LOCATION = new ResourceLocation("textures/entity/guardian_elder.png");
 
    public ElderGuardianRenderer(EntityRendererProvider.Context p_173966_) {
-      super(p_173966_, 1.2F, ModelLayers.ELDER_GUARDIAN);
+      super(p_173966_, ModelLayers.ELDER_GUARDIAN);
    }
 
    protected void scale(Guardian p_114129_, PoseStack p_114130_, float p_114131_) {

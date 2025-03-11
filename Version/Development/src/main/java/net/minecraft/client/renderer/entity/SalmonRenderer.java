@@ -15,7 +15,7 @@ public class SalmonRenderer extends MobRenderer<Salmon, SalmonModel<Salmon>> {
    private static final ResourceLocation SALMON_LOCATION = new ResourceLocation("textures/entity/fish/salmon.png");
 
    public SalmonRenderer(EntityRendererProvider.Context p_174364_) {
-      super(p_174364_, new SalmonModel<>(p_174364_.bakeLayer(ModelLayers.SALMON)), 0.4F);
+      super(p_174364_, new SalmonModel<>(p_174364_.bakeLayer(ModelLayers.SALMON)));
    }
 
    public ResourceLocation getTextureLocation(Salmon p_115826_) {

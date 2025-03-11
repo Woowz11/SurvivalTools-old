@@ -3,6 +3,9 @@ package net.minecraft.client.renderer.blockentity;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import java.util.Map;
+
+import com.mojang.logging.LogUtils;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -17,16 +20,16 @@ public class BlockEntityRenderers {
       PROVIDERS.put(p_173591_, p_173592_);
    }
 
-   public static Map<BlockEntityType<?>, BlockEntityRenderer<?>> createEntityRenderers(BlockEntityRendererProvider.Context p_173599_) {
-      ImmutableMap.Builder<BlockEntityType<?>, BlockEntityRenderer<?>> builder = ImmutableMap.builder();
-      PROVIDERS.forEach((p_258150_, p_258151_) -> {
+   public static Map<BlockEntityType<?>, BlockEntityRenderer<?>> createEntityRenderers(BlockEntityRendererProvider.Context Cont) {
+      ImmutableMap.Builder<BlockEntityType<?>, BlockEntityRenderer<?>> Builder = ImmutableMap.builder();
+      PROVIDERS.forEach((BEEntityType, BERenderProv) -> {
          try {
-            builder.put(p_258150_, p_258151_.create(p_173599_));
+            Builder.put(BEEntityType, BERenderProv.create(Cont));
          } catch (Exception exception) {
-            throw new IllegalStateException("Failed to create model for " + BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(p_258150_), exception);
+            throw new IllegalStateException("Failed to create model for " + BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(BEEntityType), exception);
          }
       });
-      return builder.build();
+      return Builder.build();
    }
 
    static {

@@ -75,13 +75,11 @@ public class PlayerSkinWidget extends AbstractWidget {
    }
 
    @OnlyIn(Dist.CLIENT)
-   static record Model(PlayerModel<?> wideModel, PlayerModel<?> slimModel) {
+   static record Model(PlayerModel<?> wideModel) {
       public static PlayerSkinWidget.Model bake(EntityModelSet p_300414_) {
-         PlayerModel<?> playermodel = new PlayerModel(p_300414_.bakeLayer(ModelLayers.PLAYER), false);
-         PlayerModel<?> playermodel1 = new PlayerModel(p_300414_.bakeLayer(ModelLayers.PLAYER_SLIM), true);
+         PlayerModel<?> playermodel = new PlayerModel(p_300414_.bakeLayer(ModelLayers.PLAYER));
          playermodel.young = false;
-         playermodel1.young = false;
-         return new PlayerSkinWidget.Model(playermodel, playermodel1);
+         return new PlayerSkinWidget.Model(playermodel);
       }
 
       public void render(GuiGraphics p_299673_, PlayerSkin p_297884_) {
@@ -90,7 +88,7 @@ public class PlayerSkinWidget extends AbstractWidget {
          p_299673_.pose().pushPose();
          p_299673_.pose().mulPoseMatrix((new Matrix4f()).scaling(1.0F, 1.0F, -1.0F));
          p_299673_.pose().translate(0.0F, -1.5F, 0.0F);
-         PlayerModel<?> playermodel = p_297884_.model() == PlayerSkin.Model.SLIM ? this.slimModel : this.wideModel;
+         PlayerModel<?> playermodel = this.wideModel;
          RenderType rendertype = playermodel.renderType(p_297884_.texture());
          playermodel.renderToBuffer(p_299673_.pose(), p_299673_.bufferSource().getBuffer(rendertype), 15728880, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
          p_299673_.pose().popPose();

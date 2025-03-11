@@ -21,8 +21,8 @@ import org.joml.Matrix4f;
 public abstract class MobRenderer<T extends Mob, M extends EntityModel<T>> extends LivingEntityRenderer<T, M> {
    public static final int LEASH_RENDER_STEPS = 24;
 
-   public MobRenderer(EntityRendererProvider.Context p_174304_, M p_174305_, float p_174306_) {
-      super(p_174304_, p_174305_, p_174306_);
+   public MobRenderer(EntityRendererProvider.Context p_174304_, M p_174305_) {
+      super(p_174304_, p_174305_);
    }
 
    protected boolean shouldShowName(T p_115506_) {

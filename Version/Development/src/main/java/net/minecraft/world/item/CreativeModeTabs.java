@@ -1142,7 +1142,6 @@ public class CreativeModeTabs {
          p_296890_.accept(Items.SALMON_BUCKET);
          p_296890_.accept(Items.TROPICAL_FISH_BUCKET);
          p_296890_.accept(Items.PUFFERFISH_BUCKET);
-         p_296890_.accept(Items.AXOLOTL_BUCKET);
          p_296890_.accept(Items.TADPOLE_BUCKET);
          p_296890_.accept(Items.LAVA_BUCKET);
          p_296890_.accept(Items.POWDER_SNOW_BUCKET);
@@ -1476,7 +1475,6 @@ public class CreativeModeTabs {
       }).displayItems((p_272538_, p_272539_) -> {
          p_272539_.accept(Items.SPAWNER);
          p_272539_.accept(Items.ALLAY_SPAWN_EGG);
-         p_272539_.accept(Items.AXOLOTL_SPAWN_EGG);
          p_272539_.accept(Items.BAT_SPAWN_EGG);
          p_272539_.accept(Items.BEE_SPAWN_EGG);
          p_272539_.accept(Items.BLAZE_SPAWN_EGG);

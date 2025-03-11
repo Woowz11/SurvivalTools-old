@@ -18,36 +18,35 @@ import oshi.hardware.VirtualMemory;
 
 public class SystemReport {
    public static final long BYTES_PER_MEBIBYTE = 1048576L;
-   private static final long ONE_GIGA = 1000000000L;
    private static final Logger LOGGER = LogUtils.getLogger();
-   private static final String OPERATING_SYSTEM = System.getProperty("os.name") + " (" + System.getProperty("os.arch") + ") version " + System.getProperty("os.version");
+   private static final String OPERATING_SYSTEM = System.getProperty("os.name") + " (" + System.getProperty("os.arch") + ") версия " + System.getProperty("os.version");
    private static final String JAVA_VERSION = System.getProperty("java.version") + ", " + System.getProperty("java.vendor");
    private static final String JAVA_VM_VERSION = System.getProperty("java.vm.name") + " (" + System.getProperty("java.vm.info") + "), " + System.getProperty("java.vm.vendor");
    private final Map<String, String> entries = Maps.newLinkedHashMap();
 
    public SystemReport() {
-      this.setDetail("Minecraft Version", SharedConstants.getCurrentVersion().getName());
-      this.setDetail("Minecraft Version ID", SharedConstants.getCurrentVersion().getId());
-      this.setDetail("Operating System", OPERATING_SYSTEM);
-      this.setDetail("Java Version", JAVA_VERSION);
-      this.setDetail("Java VM Version", JAVA_VM_VERSION);
-      this.setDetail("Memory", () -> {
+      this.setDetail("Версия", SharedConstants.getCurrentVersion().getName());
+      this.setDetail("ID Версии", SharedConstants.getCurrentVersion().getId());
+      this.setDetail("Операционка", OPERATING_SYSTEM);
+      this.setDetail("Версия Java", JAVA_VERSION);
+      this.setDetail("Версия Java VM", JAVA_VM_VERSION);
+      this.setDetail("Память", () -> {
          Runtime runtime = Runtime.getRuntime();
          long i = runtime.maxMemory();
          long j = runtime.totalMemory();
          long k = runtime.freeMemory();
-         long l = i / 1048576L;
-         long i1 = j / 1048576L;
-         long j1 = k / 1048576L;
-         return k + " bytes (" + j1 + " MiB) / " + j + " bytes (" + i1 + " MiB) up to " + i + " bytes (" + l + " MiB)";
+         long l =  i / BYTES_PER_MEBIBYTE;
+         long i1 = j / BYTES_PER_MEBIBYTE;
+         long j1 = k / BYTES_PER_MEBIBYTE;
+         return k + " байтов (" + j1 + " МБ) / " + j + " байтов (" + i1 + " МБ) up to " + i + " байтов (" + l + " МБ)";
       });
-      this.setDetail("CPUs", () -> {
+      this.setDetail("Процессоры", () -> {
          return String.valueOf(Runtime.getRuntime().availableProcessors());
       });
       this.ignoreErrors("hardware", () -> {
          this.putHardware(new SystemInfo());
       });
-      this.setDetail("JVM Flags", () -> {
+      this.setDetail("Аргументы JVM", () -> {
          List<String> list = Util.getVmArguments().collect(Collectors.toList());
          return String.format(Locale.ROOT, "%d total; %s", list.size(), String.join(" ", list));
       });
@@ -106,16 +105,16 @@ public class SystemReport {
    }
 
    private void putVirtualMemory(VirtualMemory p_143550_) {
-      this.setDetail("Virtual memory max (MB)", () -> {
+      this.setDetail("Максимальная вирт.-память (МБ)", () -> {
          return String.format(Locale.ROOT, "%.2f", (float)p_143550_.getVirtualMax() / 1048576.0F);
       });
-      this.setDetail("Virtual memory used (MB)", () -> {
+      this.setDetail("Используемая вирт.-память (МБ)", () -> {
          return String.format(Locale.ROOT, "%.2f", (float)p_143550_.getVirtualInUse() / 1048576.0F);
       });
-      this.setDetail("Swap memory total (MB)", () -> {
+      this.setDetail("Swap memory total (МБ)", () -> {
          return String.format(Locale.ROOT, "%.2f", (float)p_143550_.getSwapTotal() / 1048576.0F);
       });
-      this.setDetail("Swap memory used (MB)", () -> {
+      this.setDetail("Swap memory used (МБ)", () -> {
          return String.format(Locale.ROOT, "%.2f", (float)p_143550_.getSwapUsed() / 1048576.0F);
       });
    }
@@ -148,8 +147,8 @@ public class SystemReport {
    private void putProcessor(CentralProcessor p_143540_) {
       CentralProcessor.ProcessorIdentifier processoridentifier = p_143540_.getProcessorIdentifier();
       this.setDetail("Processor Vendor", processoridentifier::getVendor);
-      this.setDetail("Processor Name", processoridentifier::getName);
-      this.setDetail("Identifier", processoridentifier::getIdentifier);
+      this.setDetail("Процессор", processoridentifier::getName);
+      this.setDetail("Индификатор", processoridentifier::getIdentifier);
       this.setDetail("Microarchitecture", processoridentifier::getMicroarchitecture);
       this.setDetail("Frequency (GHz)", () -> {
          return String.format(Locale.ROOT, "%.2f", (float)processoridentifier.getVendorFreq() / 1.0E9F);
@@ -166,8 +165,8 @@ public class SystemReport {
    }
 
    public void appendToCrashReportString(StringBuilder p_143526_) {
-      p_143526_.append("-- ").append("System Details").append(" --\n");
-      p_143526_.append("Details:");
+      p_143526_.append("-- ").append("Система").append(" --\n");
+      p_143526_.append("Детали:");
       this.entries.forEach((p_143529_, p_143530_) -> {
          p_143526_.append("\n\t");
          p_143526_.append(p_143529_);

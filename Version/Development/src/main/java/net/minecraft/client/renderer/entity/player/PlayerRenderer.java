@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.entity.layers.ArrowLayer;
 import net.minecraft.client.renderer.entity.layers.BeeStingerLayer;
 import net.minecraft.client.renderer.entity.layers.CapeLayer;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
-import net.minecraft.client.renderer.entity.layers.Deadmau5EarsLayer;
 import net.minecraft.client.renderer.entity.layers.ElytraLayer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.layers.ParrotOnShoulderLayer;
@@ -44,12 +43,11 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class PlayerRenderer extends LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
-   public PlayerRenderer(EntityRendererProvider.Context Cont, boolean PlayerSlim) {
-      super(Cont, new PlayerModel<>(Cont.bakeLayer(PlayerSlim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), PlayerSlim), 0.5F);
-      this.addLayer(new HumanoidArmorLayer   <>(this, new HumanoidArmorModel(Cont.bakeLayer(PlayerSlim ? ModelLayers.PLAYER_SLIM_INNER_ARMOR : ModelLayers.PLAYER_INNER_ARMOR)), new HumanoidArmorModel(Cont.bakeLayer(PlayerSlim ? ModelLayers.PLAYER_SLIM_OUTER_ARMOR : ModelLayers.PLAYER_OUTER_ARMOR)), Cont.getModelManager()));
+   public PlayerRenderer(EntityRendererProvider.Context Cont) {
+      super(Cont, new PlayerModel<>(Cont.bakeLayer(ModelLayers.PLAYER)));
+      this.addLayer(new HumanoidArmorLayer   <>(this, new HumanoidArmorModel(Cont.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)), new HumanoidArmorModel(Cont.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), Cont.getModelManager()));
       this.addLayer(new PlayerItemInHandLayer<>(this, Cont.getItemInHandRenderer()));
       this.addLayer(new ArrowLayer           <>(Cont, this));
-      this.addLayer(new Deadmau5EarsLayer      (this));
       this.addLayer(new CapeLayer              (this));
       this.addLayer(new CustomHeadLayer      <>(this, Cont.getModelSet(), Cont.getItemInHandRenderer()));
       this.addLayer(new ElytraLayer          <>(this, Cont.getModelSet()));
@@ -145,9 +143,9 @@ public class PlayerRenderer extends LivingEntityRenderer<AbstractClientPlayer, P
       return p_117783_.getSkin().texture();
    }
 
-   protected void scale(AbstractClientPlayer p_117798_, PoseStack p_117799_, float p_117800_) {
-      float f = 0.9375F;
-      p_117799_.scale(0.9375F, 0.9375F, 0.9375F);
+   protected void scale(AbstractClientPlayer p_117798_, PoseStack Pose, float p_117800_) {
+      //Pose.scale(0.9375F, 0.9375F, 0.9375F);
+      /* Высота игрока */
    }
 
    protected void renderNameTag(AbstractClientPlayer p_117808_, Component p_117809_, PoseStack p_117810_, MultiBufferSource p_117811_, int p_117812_) {

@@ -15,7 +15,7 @@ public class CreeperRenderer extends MobRenderer<Creeper, CreeperModel<Creeper>>
    private static final ResourceLocation CREEPER_LOCATION = new ResourceLocation("textures/entity/creeper/creeper.png");
 
    public CreeperRenderer(EntityRendererProvider.Context p_173958_) {
-      super(p_173958_, new CreeperModel<>(p_173958_.bakeLayer(ModelLayers.CREEPER)), 0.5F);
+      super(p_173958_, new CreeperModel<>(p_173958_.bakeLayer(ModelLayers.CREEPER)));
       this.addLayer(new CreeperPowerLayer(this, p_173958_.getModelSet()));
    }
 

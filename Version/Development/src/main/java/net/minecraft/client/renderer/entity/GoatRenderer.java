@@ -12,7 +12,7 @@ public class GoatRenderer extends MobRenderer<Goat, GoatModel<Goat>> {
    private static final ResourceLocation GOAT_LOCATION = new ResourceLocation("textures/entity/goat/goat.png");
 
    public GoatRenderer(EntityRendererProvider.Context p_174153_) {
-      super(p_174153_, new GoatModel<>(p_174153_.bakeLayer(ModelLayers.GOAT)), 0.7F);
+      super(p_174153_, new GoatModel<>(p_174153_.bakeLayer(ModelLayers.GOAT)));
    }
 
    public ResourceLocation getTextureLocation(Goat p_174157_) {

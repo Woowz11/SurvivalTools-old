@@ -13,7 +13,7 @@ public class PolarBearRenderer extends MobRenderer<PolarBear, PolarBearModel<Pol
    private static final ResourceLocation BEAR_LOCATION = new ResourceLocation("textures/entity/bear/polarbear.png");
 
    public PolarBearRenderer(EntityRendererProvider.Context p_174356_) {
-      super(p_174356_, new PolarBearModel<>(p_174356_.bakeLayer(ModelLayers.POLAR_BEAR)), 0.9F);
+      super(p_174356_, new PolarBearModel<>(p_174356_.bakeLayer(ModelLayers.POLAR_BEAR)));
    }
 
    public ResourceLocation getTextureLocation(PolarBear p_115732_) {

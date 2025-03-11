@@ -47,13 +47,13 @@ public class Screenshot {
 
    private static void _grab(File p_92306_, @Nullable String p_92307_, RenderTarget p_92310_, Consumer<Component> p_92311_) {
       NativeImage nativeimage = takeScreenshot(p_92310_);
-      File file1 = new File(p_92306_, "screenshots");
-      file1.mkdir();
+      File ScreenshotsFolder = new File(p_92306_, SCREENSHOT_DIR);
+      ScreenshotsFolder.mkdir();
       File file2;
       if (p_92307_ == null) {
-         file2 = getFile(file1);
+         file2 = getFile(ScreenshotsFolder);
       } else {
-         file2 = new File(file1, p_92307_);
+         file2 = new File(ScreenshotsFolder, p_92307_);
       }
 
       Util.ioPool().execute(() -> {
@@ -88,34 +88,33 @@ public class Screenshot {
       int i = 1;
 
       while(true) {
-         File file1 = new File(p_92288_, s + (i == 1 ? "" : "_" + i) + ".png");
-         if (!file1.exists()) {
-            return file1;
+         File ScreenshotsFolder = new File(p_92288_, s + (i == 1 ? "" : "_" + i) + ".png");
+         if (!ScreenshotsFolder.exists()) {
+            return ScreenshotsFolder;
          }
 
          ++i;
       }
    }
 
-   public Screenshot(File p_168601_, int p_168602_, int p_168603_, int p_168604_) throws IOException {
-      this.width = p_168602_;
-      this.height = p_168603_;
+   public Screenshot(File p_168601_, int w, int h, int p_168604_) throws IOException {
+      this.width = w;
+      this.height = h;
       this.rowHeight = p_168604_;
-      File file1 = new File(p_168601_, "screenshots");
-      file1.mkdir();
+      File ScreenshotsFolder = new File(p_168601_, SCREENSHOT_DIR);
+      ScreenshotsFolder.mkdir();
       String s = "huge_" + Util.getFilenameFormattedDateTime();
 
-      for(int i = 1; (this.file = new File(file1, s + (i == 1 ? "" : "_" + i) + ".tga")).exists(); ++i) {
-      }
+      for(int i = 1; (this.file = new File(ScreenshotsFolder, s + (i == 1 ? "" : "_" + i) + ".tga")).exists(); ++i) {}
 
       byte[] abyte = new byte[18];
       abyte[2] = 2;
-      abyte[12] = (byte)(p_168602_ % 256);
-      abyte[13] = (byte)(p_168602_ / 256);
-      abyte[14] = (byte)(p_168603_ % 256);
-      abyte[15] = (byte)(p_168603_ / 256);
+      abyte[12] = (byte)(w % 256);
+      abyte[13] = (byte)(w / 256);
+      abyte[14] = (byte)(h % 256);
+      abyte[15] = (byte)(h / 256);
       abyte[16] = 24;
-      this.bytes = new byte[p_168602_ * p_168604_ * 3];
+      this.bytes = new byte[w * p_168604_ * 3];
       this.outputStream = new DataOutputStream(new FileOutputStream(this.file));
       this.outputStream.write(abyte);
    }

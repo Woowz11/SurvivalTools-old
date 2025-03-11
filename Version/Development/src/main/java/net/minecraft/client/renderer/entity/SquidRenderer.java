@@ -14,7 +14,7 @@ public class SquidRenderer<T extends Squid> extends MobRenderer<T, SquidModel<T>
    private static final ResourceLocation SQUID_LOCATION = new ResourceLocation("textures/entity/squid/squid.png");
 
    public SquidRenderer(EntityRendererProvider.Context p_174406_, SquidModel<T> p_174407_) {
-      super(p_174406_, p_174407_, 0.7F);
+      super(p_174406_, p_174407_);
    }
 
    public ResourceLocation getTextureLocation(T p_116030_) {

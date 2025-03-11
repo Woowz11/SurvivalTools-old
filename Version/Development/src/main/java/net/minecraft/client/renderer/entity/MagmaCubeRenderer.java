@@ -16,7 +16,7 @@ public class MagmaCubeRenderer extends MobRenderer<MagmaCube, LavaSlimeModel<Mag
    private static final ResourceLocation MAGMACUBE_LOCATION = new ResourceLocation("textures/entity/slime/magmacube.png");
 
    public MagmaCubeRenderer(EntityRendererProvider.Context p_174298_) {
-      super(p_174298_, new LavaSlimeModel<>(p_174298_.bakeLayer(ModelLayers.MAGMA_CUBE)), 0.25F);
+      super(p_174298_, new LavaSlimeModel<>(p_174298_.bakeLayer(ModelLayers.MAGMA_CUBE)));
    }
 
    protected int getBlockLightLevel(MagmaCube p_115399_, BlockPos p_115400_) {

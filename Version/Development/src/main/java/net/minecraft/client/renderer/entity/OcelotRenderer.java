@@ -12,7 +12,7 @@ public class OcelotRenderer extends MobRenderer<Ocelot, OcelotModel<Ocelot>> {
    private static final ResourceLocation CAT_OCELOT_LOCATION = new ResourceLocation("textures/entity/cat/ocelot.png");
 
    public OcelotRenderer(EntityRendererProvider.Context p_174330_) {
-      super(p_174330_, new OcelotModel<>(p_174330_.bakeLayer(ModelLayers.OCELOT)), 0.4F);
+      super(p_174330_, new OcelotModel<>(p_174330_.bakeLayer(ModelLayers.OCELOT)));
    }
 
    public ResourceLocation getTextureLocation(Ocelot p_115524_) {

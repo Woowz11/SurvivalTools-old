@@ -17,7 +17,7 @@ public class GiantMobRenderer extends MobRenderer<Giant, HumanoidModel<Giant>> {
    private final float scale;
 
    public GiantMobRenderer(EntityRendererProvider.Context p_174131_, float p_174132_) {
-      super(p_174131_, new GiantZombieModel(p_174131_.bakeLayer(ModelLayers.GIANT)), 0.5F * p_174132_);
+      super(p_174131_, new GiantZombieModel(p_174131_.bakeLayer(ModelLayers.GIANT)));
       this.scale = p_174132_;
       this.addLayer(new ItemInHandLayer<>(this, p_174131_.getItemInHandRenderer()));
       this.addLayer(new HumanoidArmorLayer<>(this, new GiantZombieModel(p_174131_.bakeLayer(ModelLayers.GIANT_INNER_ARMOR)), new GiantZombieModel(p_174131_.bakeLayer(ModelLayers.GIANT_OUTER_ARMOR)), p_174131_.getModelManager()));

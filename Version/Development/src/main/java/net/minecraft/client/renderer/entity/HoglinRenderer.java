@@ -12,7 +12,7 @@ public class HoglinRenderer extends MobRenderer<Hoglin, HoglinModel<Hoglin>> {
    private static final ResourceLocation HOGLIN_LOCATION = new ResourceLocation("textures/entity/hoglin/hoglin.png");
 
    public HoglinRenderer(EntityRendererProvider.Context p_174165_) {
-      super(p_174165_, new HoglinModel<>(p_174165_.bakeLayer(ModelLayers.HOGLIN)), 0.7F);
+      super(p_174165_, new HoglinModel<>(p_174165_.bakeLayer(ModelLayers.HOGLIN)));
    }
 
    public ResourceLocation getTextureLocation(Hoglin p_114862_) {

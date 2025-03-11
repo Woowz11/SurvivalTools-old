@@ -13,7 +13,7 @@ public class PillagerRenderer extends IllagerRenderer<Pillager> {
    private static final ResourceLocation PILLAGER = new ResourceLocation("textures/entity/illager/pillager.png");
 
    public PillagerRenderer(EntityRendererProvider.Context p_174354_) {
-      super(p_174354_, new IllagerModel<>(p_174354_.bakeLayer(ModelLayers.PILLAGER)), 0.5F);
+      super(p_174354_, new IllagerModel<>(p_174354_.bakeLayer(ModelLayers.PILLAGER)));
       this.addLayer(new ItemInHandLayer<>(this, p_174354_.getItemInHandRenderer()));
    }
 

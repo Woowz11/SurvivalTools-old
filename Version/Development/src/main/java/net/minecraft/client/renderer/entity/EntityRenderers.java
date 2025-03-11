@@ -22,9 +22,7 @@ public class EntityRenderers {
    private static final Logger LOGGER = LogUtils.getLogger();
    private static final Map<EntityType<?>, EntityRendererProvider<?>> PROVIDERS = new Object2ObjectOpenHashMap<>();
    private static final Map<PlayerSkin.Model, EntityRendererProvider<AbstractClientPlayer>> PLAYER_PROVIDERS = Map.of(PlayerSkin.Model.WIDE, (p_174098_) -> {
-      return new PlayerRenderer(p_174098_, false);
-   }, PlayerSkin.Model.SLIM, (p_174096_) -> {
-      return new PlayerRenderer(p_174096_, true);
+      return new PlayerRenderer(p_174098_);
    });
 
    private static <T extends Entity> void register(EntityType<? extends T> p_174037_, EntityRendererProvider<T> p_174038_) {
@@ -73,7 +71,6 @@ public class EntityRenderers {
       register(EntityType.AREA_EFFECT_CLOUD, NoopRenderer::new);
       register(EntityType.ARMOR_STAND, ArmorStandRenderer::new);
       register(EntityType.ARROW, TippableArrowRenderer::new);
-      register(EntityType.AXOLOTL, AxolotlRenderer::new);
       register(EntityType.BAT, BatRenderer::new);
       register(EntityType.BEE, BeeRenderer::new);
       register(EntityType.BLAZE, BlazeRenderer::new);

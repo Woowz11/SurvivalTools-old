@@ -24,7 +24,6 @@ void RunTestMinecraft() {
 	std::string MaxMemory = "-Xmx4096M";
 	std::string Width = "--width 925";
 	std::string Height = "--height 530";
-	std::string UserType = "--userType legacy";
 	std::string XUID = "--xuid ";
 	std::string ClientID = "--clientId ";
 	std::string UUID_ID = "null";//"e793585150c23b01bc55178a6ad7231d";
@@ -134,7 +133,6 @@ void RunTestMinecraft() {
 	Arguments.push_back(AccessToken);
 	Arguments.push_back(ClientID);
 	Arguments.push_back(XUID);
-	Arguments.push_back(UserType);
 	Arguments.push_back(Width);
 	Arguments.push_back(Height);
 	if (DebugVersion) { Arguments.push_back("--debug"); }

@@ -28,11 +28,11 @@ public class GuardianRenderer extends MobRenderer<Guardian, GuardianModel> {
    private static final RenderType BEAM_RENDER_TYPE = RenderType.entityCutoutNoCull(GUARDIAN_BEAM_LOCATION);
 
    public GuardianRenderer(EntityRendererProvider.Context p_174159_) {
-      this(p_174159_, 0.5F, ModelLayers.GUARDIAN);
+      this(p_174159_, ModelLayers.GUARDIAN);
    }
 
-   protected GuardianRenderer(EntityRendererProvider.Context p_174161_, float p_174162_, ModelLayerLocation p_174163_) {
-      super(p_174161_, new GuardianModel(p_174161_.bakeLayer(p_174163_)), p_174162_);
+   protected GuardianRenderer(EntityRendererProvider.Context p_174161_, ModelLayerLocation p_174163_) {
+      super(p_174161_, new GuardianModel(p_174161_.bakeLayer(p_174163_)));
    }
 
    public boolean shouldRender(Guardian p_114836_, Frustum p_114837_, double p_114838_, double p_114839_, double p_114840_) {

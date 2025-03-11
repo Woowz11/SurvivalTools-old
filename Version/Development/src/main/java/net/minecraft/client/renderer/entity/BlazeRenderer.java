@@ -13,7 +13,7 @@ public class BlazeRenderer extends MobRenderer<Blaze, BlazeModel<Blaze>> {
    private static final ResourceLocation BLAZE_LOCATION = new ResourceLocation("textures/entity/blaze.png");
 
    public BlazeRenderer(EntityRendererProvider.Context p_173933_) {
-      super(p_173933_, new BlazeModel<>(p_173933_.bakeLayer(ModelLayers.BLAZE)), 0.5F);
+      super(p_173933_, new BlazeModel<>(p_173933_.bakeLayer(ModelLayers.BLAZE)));
    }
 
    protected int getBlockLightLevel(Blaze p_113910_, BlockPos p_113911_) {

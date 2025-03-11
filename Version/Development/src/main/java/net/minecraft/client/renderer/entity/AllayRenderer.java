@@ -14,7 +14,7 @@ public class AllayRenderer extends MobRenderer<Allay, AllayModel> {
    private static final ResourceLocation ALLAY_TEXTURE = new ResourceLocation("textures/entity/allay/allay.png");
 
    public AllayRenderer(EntityRendererProvider.Context p_234551_) {
-      super(p_234551_, new AllayModel(p_234551_.bakeLayer(ModelLayers.ALLAY)), 0.4F);
+      super(p_234551_, new AllayModel(p_234551_.bakeLayer(ModelLayers.ALLAY)));
       this.addLayer(new ItemInHandLayer<>(this, p_234551_.getItemInHandRenderer()));
    }
 

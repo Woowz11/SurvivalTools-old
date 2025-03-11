@@ -12,7 +12,7 @@ public class EndermiteRenderer extends MobRenderer<Endermite, EndermiteModel<End
    private static final ResourceLocation ENDERMITE_LOCATION = new ResourceLocation("textures/entity/endermite.png");
 
    public EndermiteRenderer(EntityRendererProvider.Context p_173994_) {
-      super(p_173994_, new EndermiteModel<>(p_173994_.bakeLayer(ModelLayers.ENDERMITE)), 0.3F);
+      super(p_173994_, new EndermiteModel<>(p_173994_.bakeLayer(ModelLayers.ENDERMITE)));
    }
 
    protected float getFlipDegrees(Endermite p_114352_) {

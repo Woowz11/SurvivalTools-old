@@ -27,7 +27,7 @@ public class PandaRenderer extends MobRenderer<Panda, PandaModel<Panda>> {
    });
 
    public PandaRenderer(EntityRendererProvider.Context p_174334_) {
-      super(p_174334_, new PandaModel<>(p_174334_.bakeLayer(ModelLayers.PANDA)), 0.9F);
+      super(p_174334_, new PandaModel<>(p_174334_.bakeLayer(ModelLayers.PANDA)));
       this.addLayer(new PandaHoldsItemLayer(this, p_174334_.getItemInHandRenderer()));
    }
 

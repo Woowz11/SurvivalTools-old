@@ -116,7 +116,6 @@ import org.slf4j.Logger;
 
 public abstract class Player extends LivingEntity {
    private static final Logger LOGGER = LogUtils.getLogger();
-   public static final int MAX_NAME_LENGTH = 16;
    public static final HumanoidArm DEFAULT_MAIN_HAND = HumanoidArm.RIGHT;
    public static final int DEFAULT_MODEL_CUSTOMIZATION = 0;
    public static final int MAX_HEALTH = 20;
@@ -126,9 +125,18 @@ public abstract class Player extends LivingEntity {
    public static final float CROUCH_BB_HEIGHT = 1.5F;
    public static final float SWIMMING_BB_WIDTH = 0.6F;
    public static final float SWIMMING_BB_HEIGHT = 0.6F;
-   public static final float DEFAULT_EYE_HEIGHT = 1.62F;
-   public static final EntityDimensions STANDING_DIMENSIONS = EntityDimensions.scalable(0.6F, 1.8F);
-   private static final Map<Pose, EntityDimensions> POSES = ImmutableMap.<Pose, EntityDimensions>builder().put(Pose.STANDING, STANDING_DIMENSIONS).put(Pose.SLEEPING, SLEEPING_DIMENSIONS).put(Pose.FALL_FLYING, EntityDimensions.scalable(0.6F, 0.6F)).put(Pose.SWIMMING, EntityDimensions.scalable(0.6F, 0.6F)).put(Pose.SPIN_ATTACK, EntityDimensions.scalable(0.6F, 0.6F)).put(Pose.CROUCHING, EntityDimensions.scalable(0.6F, 1.5F)).put(Pose.DYING, EntityDimensions.fixed(0.2F, 0.2F)).build();
+   public static final float DEFAULT_EYE_HEIGHT = 1.75F;
+
+   public static final EntityDimensions STANDING_DIMENSIONS = EntityDimensions.scalable(Entity.DEFAULT_BB_WIDTH, Entity.DEFAULT_BB_HEIGHT);
+   private static final Map<Pose, EntityDimensions> POSES = ImmutableMap.<Pose, EntityDimensions>builder()
+           .put(Pose.STANDING, STANDING_DIMENSIONS)
+           .put(Pose.SLEEPING, SLEEPING_DIMENSIONS)
+           .put(Pose.FALL_FLYING, EntityDimensions.scalable(0.6F, 0.6F))
+           .put(Pose.SWIMMING, EntityDimensions.scalable(SWIMMING_BB_WIDTH , SWIMMING_BB_HEIGHT))
+           .put(Pose.SPIN_ATTACK, EntityDimensions.scalable(0.6F, 0.6F))
+           .put(Pose.CROUCHING, EntityDimensions.scalable(0.6F, CROUCH_BB_HEIGHT))
+           .put(Pose.DYING, EntityDimensions.fixed(0.2F, 0.2F)).build();
+
    private static final int FLY_ACHIEVEMENT_SPEED = 25;
    private static final EntityDataAccessor<Float> DATA_PLAYER_ABSORPTION_ID = SynchedEntityData.defineId(Player.class, EntityDataSerializers.FLOAT);
    private static final EntityDataAccessor<Integer> DATA_SCORE_ID = SynchedEntityData.defineId(Player.class, EntityDataSerializers.INT);
@@ -1818,7 +1826,7 @@ public abstract class Player extends LivingEntity {
          case CROUCHING:
             return 1.27F;
          default:
-            return 1.62F;
+            return DEFAULT_EYE_HEIGHT;
       }
    }
 
@@ -1912,8 +1920,8 @@ public abstract class Player extends LivingEntity {
       return this.getItemBySlot(equipmentslot).isEmpty();
    }
 
-   public EntityDimensions getDimensions(Pose p_36166_) {
-      return POSES.getOrDefault(p_36166_, STANDING_DIMENSIONS);
+   public EntityDimensions getDimensions(Pose SelectedPose) {
+      return POSES.getOrDefault(SelectedPose, STANDING_DIMENSIONS);
    }
 
    public ImmutableList<Pose> getDismountPoses() {

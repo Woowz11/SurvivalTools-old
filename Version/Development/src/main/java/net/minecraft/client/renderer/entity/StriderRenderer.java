@@ -15,7 +15,7 @@ public class StriderRenderer extends MobRenderer<Strider, StriderModel<Strider>>
    private static final ResourceLocation COLD_LOCATION = new ResourceLocation("textures/entity/strider/strider_cold.png");
 
    public StriderRenderer(EntityRendererProvider.Context p_174411_) {
-      super(p_174411_, new StriderModel<>(p_174411_.bakeLayer(ModelLayers.STRIDER)), 0.5F);
+      super(p_174411_, new StriderModel<>(p_174411_.bakeLayer(ModelLayers.STRIDER)));
       this.addLayer(new SaddleLayer<>(this, new StriderModel<>(p_174411_.bakeLayer(ModelLayers.STRIDER_SADDLE)), new ResourceLocation("textures/entity/strider/strider_saddle.png")));
    }
 

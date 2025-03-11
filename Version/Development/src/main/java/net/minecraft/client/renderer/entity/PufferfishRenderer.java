@@ -22,7 +22,7 @@ public class PufferfishRenderer extends MobRenderer<Pufferfish, EntityModel<Puff
    private final EntityModel<Pufferfish> big = this.getModel();
 
    public PufferfishRenderer(EntityRendererProvider.Context p_174358_) {
-      super(p_174358_, new PufferfishBigModel<>(p_174358_.bakeLayer(ModelLayers.PUFFERFISH_BIG)), 0.2F);
+      super(p_174358_, new PufferfishBigModel<>(p_174358_.bakeLayer(ModelLayers.PUFFERFISH_BIG)));
       this.mid = new PufferfishMidModel<>(p_174358_.bakeLayer(ModelLayers.PUFFERFISH_MEDIUM));
       this.small = new PufferfishSmallModel<>(p_174358_.bakeLayer(ModelLayers.PUFFERFISH_SMALL));
    }

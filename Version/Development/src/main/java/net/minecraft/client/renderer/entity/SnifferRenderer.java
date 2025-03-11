@@ -12,7 +12,7 @@ public class SnifferRenderer extends MobRenderer<Sniffer, SnifferModel<Sniffer>>
    private static final ResourceLocation SNIFFER_LOCATION = new ResourceLocation("textures/entity/sniffer/sniffer.png");
 
    public SnifferRenderer(EntityRendererProvider.Context p_272933_) {
-      super(p_272933_, new SnifferModel<>(p_272933_.bakeLayer(ModelLayers.SNIFFER)), 1.1F);
+      super(p_272933_, new SnifferModel<>(p_272933_.bakeLayer(ModelLayers.SNIFFER)));
    }
 
    public ResourceLocation getTextureLocation(Sniffer p_273552_) {

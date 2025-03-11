@@ -26,7 +26,7 @@ public class ShulkerRenderer extends MobRenderer<Shulker, ShulkerModel<Shulker>>
    });
 
    public ShulkerRenderer(EntityRendererProvider.Context p_174370_) {
-      super(p_174370_, new ShulkerModel<>(p_174370_.bakeLayer(ModelLayers.SHULKER)), 0.0F);
+      super(p_174370_, new ShulkerModel<>(p_174370_.bakeLayer(ModelLayers.SHULKER)));
       this.addLayer(new ShulkerHeadLayer(this));
    }
 

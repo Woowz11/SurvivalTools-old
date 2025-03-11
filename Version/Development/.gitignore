@@ -9,7 +9,14 @@ gradle-app.setting
 
 .idea
 *.iml
-run/
+run/assets
+run/crash-reports
+run/logs
+run/resourcepacks
+run/saves
+run/*.txt
+run/*.log
+run/*.json
 runserver/
 
 out/

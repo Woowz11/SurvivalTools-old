@@ -34,7 +34,7 @@ public class Pufferfish extends AbstractFish {
       if (p_296803_ instanceof Player && ((Player)p_296803_).isCreative()) {
          return false;
       } else {
-         return p_296803_.getType() == EntityType.AXOLOTL || p_296803_.getMobType() != MobType.WATER;
+         return p_296803_.getMobType() != MobType.WATER;
       }
    };
    static final TargetingConditions targetingConditions = TargetingConditions.forNonCombat().ignoreInvisibilityTesting().ignoreLineOfSight().selector(SCARY_MOB);

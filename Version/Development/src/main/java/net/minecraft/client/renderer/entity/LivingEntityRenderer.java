@@ -35,7 +35,7 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
    protected M model;
    protected final List<RenderLayer<T, M>> layers = Lists.newArrayList();
 
-   public LivingEntityRenderer(EntityRendererProvider.Context p_174289_, M p_174290_, float ShadowRadius) {
+   public LivingEntityRenderer(EntityRendererProvider.Context p_174289_, M p_174290_) {
       super(p_174289_);
       this.model = p_174290_;
    }

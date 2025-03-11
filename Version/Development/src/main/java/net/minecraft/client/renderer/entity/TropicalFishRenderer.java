@@ -22,7 +22,7 @@ public class TropicalFishRenderer extends MobRenderer<TropicalFish, ColorableHie
    private static final ResourceLocation MODEL_B_TEXTURE = new ResourceLocation("textures/entity/fish/tropical_b.png");
 
    public TropicalFishRenderer(EntityRendererProvider.Context p_174428_) {
-      super(p_174428_, new TropicalFishModelA<>(p_174428_.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL)), 0.15F);
+      super(p_174428_, new TropicalFishModelA<>(p_174428_.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL)));
       this.modelB = new TropicalFishModelB<>(p_174428_.bakeLayer(ModelLayers.TROPICAL_FISH_LARGE));
       this.addLayer(new TropicalFishPatternLayer(this, p_174428_.getModelSet()));
    }

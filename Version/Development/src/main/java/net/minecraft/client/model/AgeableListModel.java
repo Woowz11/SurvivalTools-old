@@ -27,9 +27,9 @@ public abstract class AgeableListModel<E extends Entity> extends EntityModel<E> 
       this(RenderType::entityCutoutNoCull, p_102027_, p_102028_, p_102029_, p_102030_, p_102031_, p_102032_);
    }
 
-   protected AgeableListModel(Function<ResourceLocation, RenderType> p_102015_, boolean p_102016_, float p_102017_, float p_102018_, float p_102019_, float p_102020_, float p_102021_) {
+   protected AgeableListModel(Function<ResourceLocation, RenderType> p_102015_, boolean BabyScaleHead_, float p_102017_, float p_102018_, float p_102019_, float p_102020_, float p_102021_) {
       super(p_102015_);
-      this.scaleHead = p_102016_;
+      this.scaleHead = BabyScaleHead_;
       this.babyYHeadOffset = p_102017_;
       this.babyZHeadOffset = p_102018_;
       this.babyHeadScale = p_102019_;

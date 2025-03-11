@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 import net.minecraft.client.model.AllayModel;
 import net.minecraft.client.model.ArmorStandArmorModel;
 import net.minecraft.client.model.ArmorStandModel;
-import net.minecraft.client.model.AxolotlModel;
 import net.minecraft.client.model.BatModel;
 import net.minecraft.client.model.BeeModel;
 import net.minecraft.client.model.BlazeModel;
@@ -136,7 +135,6 @@ public class LayerDefinitions {
       builder.put(ModelLayers.ARMOR_STAND, ArmorStandModel.createBodyLayer());
       builder.put(ModelLayers.ARMOR_STAND_INNER_ARMOR, ArmorStandArmorModel.createBodyLayer(INNER_ARMOR_DEFORMATION));
       builder.put(ModelLayers.ARMOR_STAND_OUTER_ARMOR, ArmorStandArmorModel.createBodyLayer(OUTER_ARMOR_DEFORMATION));
-      builder.put(ModelLayers.AXOLOTL, AxolotlModel.createBodyLayer());
       builder.put(ModelLayers.BANNER, BannerRenderer.createBodyLayer());
       builder.put(ModelLayers.BAT, BatModel.createBodyLayer());
       builder.put(ModelLayers.BED_FOOT, BedRenderer.createFootLayer());

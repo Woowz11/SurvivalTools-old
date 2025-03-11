@@ -15,7 +15,7 @@ public class CodRenderer extends MobRenderer<Cod, CodModel<Cod>> {
    private static final ResourceLocation COD_LOCATION = new ResourceLocation("textures/entity/fish/cod.png");
 
    public CodRenderer(EntityRendererProvider.Context p_173954_) {
-      super(p_173954_, new CodModel<>(p_173954_.bakeLayer(ModelLayers.COD)), 0.3F);
+      super(p_173954_, new CodModel<>(p_173954_.bakeLayer(ModelLayers.COD)));
    }
 
    public ResourceLocation getTextureLocation(Cod p_114015_) {

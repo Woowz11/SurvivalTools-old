@@ -102,7 +102,7 @@ public class SkinManager {
 
    @Nullable
    static Property getTextureProperty(GameProfile p_300071_) {
-      return Iterables.getFirst(p_300071_.getProperties().get("textures"), (Property)null);
+      return Iterables.getFirst(p_300071_.getProperties().get(PROPERTY_TEXTURES), (Property)null);
    }
 
    @OnlyIn(Dist.CLIENT)

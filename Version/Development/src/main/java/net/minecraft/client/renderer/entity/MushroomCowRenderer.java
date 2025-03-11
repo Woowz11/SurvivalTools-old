@@ -19,7 +19,7 @@ public class MushroomCowRenderer extends MobRenderer<MushroomCow, CowModel<Mushr
    });
 
    public MushroomCowRenderer(EntityRendererProvider.Context p_174324_) {
-      super(p_174324_, new CowModel<>(p_174324_.bakeLayer(ModelLayers.MOOSHROOM)), 0.7F);
+      super(p_174324_, new CowModel<>(p_174324_.bakeLayer(ModelLayers.MOOSHROOM)));
       this.addLayer(new MushroomCowMushroomLayer<>(this, p_174324_.getBlockRenderDispatcher()));
    }
 

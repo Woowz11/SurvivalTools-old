@@ -16,7 +16,7 @@ public class WitherBossRenderer extends MobRenderer<WitherBoss, WitherBossModel<
    private static final ResourceLocation WITHER_LOCATION = new ResourceLocation("textures/entity/wither/wither.png");
 
    public WitherBossRenderer(EntityRendererProvider.Context p_174445_) {
-      super(p_174445_, new WitherBossModel<>(p_174445_.bakeLayer(ModelLayers.WITHER)), 1.0F);
+      super(p_174445_, new WitherBossModel<>(p_174445_.bakeLayer(ModelLayers.WITHER)));
       this.addLayer(new WitherArmorLayer(this, p_174445_.getModelSet()));
    }
 

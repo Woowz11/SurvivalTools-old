@@ -14,7 +14,7 @@ public class TurtleRenderer extends MobRenderer<Turtle, TurtleModel<Turtle>> {
    private static final ResourceLocation TURTLE_LOCATION = new ResourceLocation("textures/entity/turtle/big_sea_turtle.png");
 
    public TurtleRenderer(EntityRendererProvider.Context p_174430_) {
-      super(p_174430_, new TurtleModel<>(p_174430_.bakeLayer(ModelLayers.TURTLE)), 0.7F);
+      super(p_174430_, new TurtleModel<>(p_174430_.bakeLayer(ModelLayers.TURTLE)));
    }
 
    public void render(Turtle p_116261_, float p_116262_, float p_116263_, PoseStack p_116264_, MultiBufferSource p_116265_, int p_116266_) {

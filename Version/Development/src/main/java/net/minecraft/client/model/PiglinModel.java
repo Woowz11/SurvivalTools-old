@@ -25,7 +25,7 @@ public class PiglinModel<T extends Mob> extends PlayerModel<T> {
    private final PartPose rightArmDefault = this.rightArm.storePose();
 
    public PiglinModel(ModelPart p_170810_) {
-      super(p_170810_, false);
+      super(p_170810_);
    }
 
    public static MeshDefinition createMesh(CubeDeformation p_170812_) {

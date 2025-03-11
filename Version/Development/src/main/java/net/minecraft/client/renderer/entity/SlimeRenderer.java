@@ -16,7 +16,7 @@ public class SlimeRenderer extends MobRenderer<Slime, SlimeModel<Slime>> {
    private static final ResourceLocation SLIME_LOCATION = new ResourceLocation("textures/entity/slime/slime.png");
 
    public SlimeRenderer(EntityRendererProvider.Context p_174391_) {
-      super(p_174391_, new SlimeModel<>(p_174391_.bakeLayer(ModelLayers.SLIME)), 0.25F);
+      super(p_174391_, new SlimeModel<>(p_174391_.bakeLayer(ModelLayers.SLIME)));
       this.addLayer(new SlimeOuterLayer<>(this, p_174391_.getModelSet()));
    }
 

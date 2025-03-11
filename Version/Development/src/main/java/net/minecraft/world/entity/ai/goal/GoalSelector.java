@@ -36,8 +36,8 @@ public class GoalSelector {
       this.profiler = p_25351_;
    }
 
-   public void addGoal(int p_25353_, Goal p_25354_) {
-      this.availableGoals.add(new WrappedGoal(p_25353_, p_25354_));
+   public void addGoal(int Priority, Goal p_25354_) {
+      this.availableGoals.add(new WrappedGoal(Priority, p_25354_));
    }
 
    @VisibleForTesting

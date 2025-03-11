@@ -38,7 +38,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.animal.Squid;
-import net.minecraft.world.entity.animal.axolotl.Axolotl;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -424,7 +423,7 @@ public class Guardian extends Monster {
       }
 
       public boolean test(@Nullable LivingEntity p_32881_) {
-         return (p_32881_ instanceof Player || p_32881_ instanceof Squid || p_32881_ instanceof Axolotl) && p_32881_.distanceToSqr(this.guardian) > 9.0D;
+         return (p_32881_ instanceof Player || p_32881_ instanceof Squid) && p_32881_.distanceToSqr(this.guardian) > 9.0D;
       }
    }
 

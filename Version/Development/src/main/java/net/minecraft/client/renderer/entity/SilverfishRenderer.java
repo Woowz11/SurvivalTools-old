@@ -12,7 +12,7 @@ public class SilverfishRenderer extends MobRenderer<Silverfish, SilverfishModel<
    private static final ResourceLocation SILVERFISH_LOCATION = new ResourceLocation("textures/entity/silverfish.png");
 
    public SilverfishRenderer(EntityRendererProvider.Context p_174378_) {
-      super(p_174378_, new SilverfishModel<>(p_174378_.bakeLayer(ModelLayers.SILVERFISH)), 0.3F);
+      super(p_174378_, new SilverfishModel<>(p_174378_.bakeLayer(ModelLayers.SILVERFISH)));
    }
 
    protected float getFlipDegrees(Silverfish p_115927_) {

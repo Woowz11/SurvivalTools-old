@@ -20,7 +20,7 @@ public class EndermanRenderer extends MobRenderer<EnderMan, EndermanModel<EnderM
    private final RandomSource random = RandomSource.create();
 
    public EndermanRenderer(EntityRendererProvider.Context p_173992_) {
-      super(p_173992_, new EndermanModel<>(p_173992_.bakeLayer(ModelLayers.ENDERMAN)), 0.5F);
+      super(p_173992_, new EndermanModel<>(p_173992_.bakeLayer(ModelLayers.ENDERMAN)));
       this.addLayer(new EnderEyesLayer<>(this));
       this.addLayer(new CarriedBlockLayer(this, p_173992_.getBlockRenderDispatcher()));
    }

@@ -12,7 +12,7 @@ public class TadpoleRenderer extends MobRenderer<Tadpole, TadpoleModel<Tadpole>>
    private static final ResourceLocation TADPOLE_TEXTURE = new ResourceLocation("textures/entity/tadpole/tadpole.png");
 
    public TadpoleRenderer(EntityRendererProvider.Context p_234655_) {
-      super(p_234655_, new TadpoleModel<>(p_234655_.bakeLayer(ModelLayers.TADPOLE)), 0.14F);
+      super(p_234655_, new TadpoleModel<>(p_234655_.bakeLayer(ModelLayers.TADPOLE)));
    }
 
    public ResourceLocation getTextureLocation(Tadpole p_234659_) {

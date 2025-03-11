@@ -15,7 +15,7 @@ public class VexRenderer extends MobRenderer<Vex, VexModel> {
    private static final ResourceLocation VEX_CHARGING_LOCATION = new ResourceLocation("textures/entity/illager/vex_charging.png");
 
    public VexRenderer(EntityRendererProvider.Context p_174435_) {
-      super(p_174435_, new VexModel(p_174435_.bakeLayer(ModelLayers.VEX)), 0.3F);
+      super(p_174435_, new VexModel(p_174435_.bakeLayer(ModelLayers.VEX)));
       this.addLayer(new ItemInHandLayer<>(this, p_174435_.getItemInHandRenderer()));
    }
 

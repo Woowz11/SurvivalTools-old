@@ -16,7 +16,7 @@ public class VillagerRenderer extends MobRenderer<Villager, VillagerModel<Villag
    private static final ResourceLocation VILLAGER_BASE_SKIN = new ResourceLocation("textures/entity/villager/villager.png");
 
    public VillagerRenderer(EntityRendererProvider.Context p_174437_) {
-      super(p_174437_, new VillagerModel<>(p_174437_.bakeLayer(ModelLayers.VILLAGER)), 0.5F);
+      super(p_174437_, new VillagerModel<>(p_174437_.bakeLayer(ModelLayers.VILLAGER)));
       this.addLayer(new CustomHeadLayer<>(this, p_174437_.getModelSet(), p_174437_.getItemInHandRenderer()));
       this.addLayer(new VillagerProfessionLayer<>(this, p_174437_.getResourceManager(), "villager"));
       this.addLayer(new CrossedArmsItemLayer<>(this, p_174437_.getItemInHandRenderer()));

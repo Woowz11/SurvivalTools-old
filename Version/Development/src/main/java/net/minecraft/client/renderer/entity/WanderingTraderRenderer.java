@@ -15,7 +15,7 @@ public class WanderingTraderRenderer extends MobRenderer<WanderingTrader, Villag
    private static final ResourceLocation VILLAGER_BASE_SKIN = new ResourceLocation("textures/entity/wandering_trader.png");
 
    public WanderingTraderRenderer(EntityRendererProvider.Context p_174441_) {
-      super(p_174441_, new VillagerModel<>(p_174441_.bakeLayer(ModelLayers.WANDERING_TRADER)), 0.5F);
+      super(p_174441_, new VillagerModel<>(p_174441_.bakeLayer(ModelLayers.WANDERING_TRADER)));
       this.addLayer(new CustomHeadLayer<>(this, p_174441_.getModelSet(), p_174441_.getItemInHandRenderer()));
       this.addLayer(new CrossedArmsItemLayer<>(this, p_174441_.getItemInHandRenderer()));
    }

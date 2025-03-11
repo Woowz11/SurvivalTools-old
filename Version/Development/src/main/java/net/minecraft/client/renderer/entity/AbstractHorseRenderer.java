@@ -11,7 +11,7 @@ public abstract class AbstractHorseRenderer<T extends AbstractHorse, M extends H
    private final float scale;
 
    public AbstractHorseRenderer(EntityRendererProvider.Context p_173906_, M p_173907_, float p_173908_) {
-      super(p_173906_, p_173907_, 0.75F);
+      super(p_173906_, p_173907_);
       this.scale = p_173908_;
    }
 

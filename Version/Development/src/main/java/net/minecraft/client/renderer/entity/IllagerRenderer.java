@@ -9,8 +9,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public abstract class IllagerRenderer<T extends AbstractIllager> extends MobRenderer<T, IllagerModel<T>> {
-   protected IllagerRenderer(EntityRendererProvider.Context p_174182_, IllagerModel<T> p_174183_, float p_174184_) {
-      super(p_174182_, p_174183_, p_174184_);
+   protected IllagerRenderer(EntityRendererProvider.Context p_174182_, IllagerModel<T> p_174183_) {
+      super(p_174182_, p_174183_);
       this.addLayer(new CustomHeadLayer<>(this, p_174182_.getModelSet(), p_174182_.getItemInHandRenderer()));
    }
 

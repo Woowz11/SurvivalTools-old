@@ -15,7 +15,7 @@ public class VindicatorRenderer extends IllagerRenderer<Vindicator> {
    private static final ResourceLocation VINDICATOR = new ResourceLocation("textures/entity/illager/vindicator.png");
 
    public VindicatorRenderer(EntityRendererProvider.Context p_174439_) {
-      super(p_174439_, new IllagerModel<>(p_174439_.bakeLayer(ModelLayers.VINDICATOR)), 0.5F);
+      super(p_174439_, new IllagerModel<>(p_174439_.bakeLayer(ModelLayers.VINDICATOR)));
       this.addLayer(new ItemInHandLayer<Vindicator, IllagerModel<Vindicator>>(this, p_174439_.getItemInHandRenderer()) {
          public void render(PoseStack p_116352_, MultiBufferSource p_116353_, int p_116354_, Vindicator p_116355_, float p_116356_, float p_116357_, float p_116358_, float p_116359_, float p_116360_, float p_116361_) {
             if (p_116355_.isAggressive()) {

@@ -8,10 +8,10 @@ public class EntityDimensions {
    public final float height;
    public final boolean fixed;
 
-   public EntityDimensions(float p_20381_, float p_20382_, boolean p_20383_) {
-      this.width = p_20381_;
-      this.height = p_20382_;
-      this.fixed = p_20383_;
+   public EntityDimensions(float w, float h, boolean Fixed) {
+      this.width = w;
+      this.height = h;
+      this.fixed = Fixed;
    }
 
    public AABB makeBoundingBox(Vec3 p_20394_) {
@@ -32,12 +32,12 @@ public class EntityDimensions {
       return !this.fixed && (p_20391_ != 1.0F || p_20392_ != 1.0F) ? scalable(this.width * p_20391_, this.height * p_20392_) : this;
    }
 
-   public static EntityDimensions scalable(float p_20396_, float p_20397_) {
-      return new EntityDimensions(p_20396_, p_20397_, false);
+   public static EntityDimensions scalable(float w, float h) {
+      return new EntityDimensions(w, h, false);
    }
 
-   public static EntityDimensions fixed(float p_20399_, float p_20400_) {
-      return new EntityDimensions(p_20399_, p_20400_, true);
+   public static EntityDimensions fixed(float w, float h) {
+      return new EntityDimensions(w, h, true);
    }
 
    public String toString() {

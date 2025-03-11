@@ -1662,7 +1662,7 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
             this.cloudBuffer.bind();
             int l = this.prevCloudsType == CloudStatus.FANCY ? 0 : 1;
 
-            for(int i1 = l; i1 < 2; ++i1) {
+            for(int i1 = l; i1 < 2; i1++) {
                if (i1 == 0) {
                   RenderSystem.colorMask(false, false, false, false);
                } else {

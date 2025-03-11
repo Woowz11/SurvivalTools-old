@@ -13,7 +13,6 @@ import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.axolotl.Axolotl;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -117,11 +116,6 @@ public class ThrownPotion extends ThrowableItemProjectile implements ItemSupplie
             }
          }
       }
-
-      for(Axolotl axolotl : this.level().getEntitiesOfClass(Axolotl.class, aabb)) {
-         axolotl.rehydrate();
-      }
-
    }
 
    private void applySplash(List<MobEffectInstance> p_37548_, @Nullable Entity p_37549_) {

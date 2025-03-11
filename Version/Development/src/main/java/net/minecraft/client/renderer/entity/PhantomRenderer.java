@@ -15,7 +15,7 @@ public class PhantomRenderer extends MobRenderer<Phantom, PhantomModel<Phantom>>
    private static final ResourceLocation PHANTOM_LOCATION = new ResourceLocation("textures/entity/phantom.png");
 
    public PhantomRenderer(EntityRendererProvider.Context p_174338_) {
-      super(p_174338_, new PhantomModel<>(p_174338_.bakeLayer(ModelLayers.PHANTOM)), 0.75F);
+      super(p_174338_, new PhantomModel<>(p_174338_.bakeLayer(ModelLayers.PHANTOM)));
       this.addLayer(new PhantomEyesLayer<>(this));
    }
 

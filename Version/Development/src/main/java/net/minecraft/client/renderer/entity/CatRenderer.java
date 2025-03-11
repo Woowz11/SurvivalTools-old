@@ -17,7 +17,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 @OnlyIn(Dist.CLIENT)
 public class CatRenderer extends MobRenderer<Cat, CatModel<Cat>> {
    public CatRenderer(EntityRendererProvider.Context p_173943_) {
-      super(p_173943_, new CatModel<>(p_173943_.bakeLayer(ModelLayers.CAT)), 0.4F);
+      super(p_173943_, new CatModel<>(p_173943_.bakeLayer(ModelLayers.CAT)));
       this.addLayer(new CatCollarLayer(this, p_173943_.getModelSet()));
    }
 

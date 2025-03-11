@@ -8,8 +8,8 @@ public class WrappedGoal extends Goal {
    private final int priority;
    private boolean isRunning;
 
-   public WrappedGoal(int p_25998_, Goal p_25999_) {
-      this.priority = p_25998_;
+   public WrappedGoal(int Priority, Goal p_25999_) {
+      this.priority = Priority;
       this.goal = p_25999_;
    }
 

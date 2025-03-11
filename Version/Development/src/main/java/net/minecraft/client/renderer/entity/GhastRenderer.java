@@ -14,7 +14,7 @@ public class GhastRenderer extends MobRenderer<Ghast, GhastModel<Ghast>> {
    private static final ResourceLocation GHAST_SHOOTING_LOCATION = new ResourceLocation("textures/entity/ghast/ghast_shooting.png");
 
    public GhastRenderer(EntityRendererProvider.Context p_174129_) {
-      super(p_174129_, new GhastModel<>(p_174129_.bakeLayer(ModelLayers.GHAST)), 1.5F);
+      super(p_174129_, new GhastModel<>(p_174129_.bakeLayer(ModelLayers.GHAST)));
    }
 
    public ResourceLocation getTextureLocation(Ghast p_114755_) {

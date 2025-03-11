@@ -15,7 +15,7 @@ public class BeeRenderer extends MobRenderer<Bee, BeeModel<Bee>> {
    private static final ResourceLocation NECTAR_BEE_TEXTURE = new ResourceLocation("textures/entity/bee/bee_nectar.png");
 
    public BeeRenderer(EntityRendererProvider.Context p_173931_) {
-      super(p_173931_, new BeeModel<>(p_173931_.bakeLayer(ModelLayers.BEE)), 0.4F);
+      super(p_173931_, new BeeModel<>(p_173931_.bakeLayer(ModelLayers.BEE)));
    }
 
    public ResourceLocation getTextureLocation(Bee p_113897_) {

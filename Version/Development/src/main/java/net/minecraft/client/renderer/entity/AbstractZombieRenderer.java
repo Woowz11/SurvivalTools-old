@@ -12,7 +12,7 @@ public abstract class AbstractZombieRenderer<T extends Zombie, M extends ZombieM
    private static final ResourceLocation ZOMBIE_LOCATION = new ResourceLocation("textures/entity/zombie/zombie.png");
 
    protected AbstractZombieRenderer(EntityRendererProvider.Context p_173910_, M p_173911_, M p_173912_, M p_173913_) {
-      super(p_173910_, p_173911_, 0.5F);
+      super(p_173910_, p_173911_);
       this.addLayer(new HumanoidArmorLayer<>(this, p_173912_, p_173913_, p_173910_.getModelManager()));
    }
 

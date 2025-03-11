@@ -17,7 +17,7 @@ public class ParrotRenderer extends MobRenderer<Parrot, ParrotModel> {
    private static final ResourceLocation GREY = new ResourceLocation("textures/entity/parrot/parrot_grey.png");
 
    public ParrotRenderer(EntityRendererProvider.Context p_174336_) {
-      super(p_174336_, new ParrotModel(p_174336_.bakeLayer(ModelLayers.PARROT)), 0.3F);
+      super(p_174336_, new ParrotModel(p_174336_.bakeLayer(ModelLayers.PARROT)));
    }
 
    public ResourceLocation getTextureLocation(Parrot p_115658_) {

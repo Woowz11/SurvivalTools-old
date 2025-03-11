@@ -19,7 +19,7 @@ public class FoxRenderer extends MobRenderer<Fox, FoxModel<Fox>> {
    private static final ResourceLocation SNOW_FOX_SLEEP_TEXTURE = new ResourceLocation("textures/entity/fox/snow_fox_sleep.png");
 
    public FoxRenderer(EntityRendererProvider.Context p_174127_) {
-      super(p_174127_, new FoxModel<>(p_174127_.bakeLayer(ModelLayers.FOX)), 0.4F);
+      super(p_174127_, new FoxModel<>(p_174127_.bakeLayer(ModelLayers.FOX)));
       this.addLayer(new FoxHeldItemLayer(this, p_174127_.getItemInHandRenderer()));
    }
 

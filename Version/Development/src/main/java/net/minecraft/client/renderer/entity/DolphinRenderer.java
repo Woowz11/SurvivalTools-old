@@ -13,7 +13,7 @@ public class DolphinRenderer extends MobRenderer<Dolphin, DolphinModel<Dolphin>>
    private static final ResourceLocation DOLPHIN_LOCATION = new ResourceLocation("textures/entity/dolphin.png");
 
    public DolphinRenderer(EntityRendererProvider.Context p_173960_) {
-      super(p_173960_, new DolphinModel<>(p_173960_.bakeLayer(ModelLayers.DOLPHIN)), 0.7F);
+      super(p_173960_, new DolphinModel<>(p_173960_.bakeLayer(ModelLayers.DOLPHIN)));
       this.addLayer(new DolphinCarryingItemLayer(this, p_173960_.getItemInHandRenderer()));
    }
 

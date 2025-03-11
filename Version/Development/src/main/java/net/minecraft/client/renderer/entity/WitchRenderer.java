@@ -15,7 +15,7 @@ public class WitchRenderer extends MobRenderer<Witch, WitchModel<Witch>> {
    private static final ResourceLocation WITCH_LOCATION = new ResourceLocation("textures/entity/witch.png");
 
    public WitchRenderer(EntityRendererProvider.Context p_174443_) {
-      super(p_174443_, new WitchModel<>(p_174443_.bakeLayer(ModelLayers.WITCH)), 0.5F);
+      super(p_174443_, new WitchModel<>(p_174443_.bakeLayer(ModelLayers.WITCH)));
       this.addLayer(new WitchItemLayer<>(this, p_174443_.getItemInHandRenderer()));
    }
 

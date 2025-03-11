@@ -173,7 +173,7 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
    @Nullable
    private Entity.RemovalReason removalReason;
    public static final float DEFAULT_BB_WIDTH = 0.6F;
-   public static final float DEFAULT_BB_HEIGHT = 1.8F;
+   public static final float DEFAULT_BB_HEIGHT = 2F;
    public float walkDistO;
    public float walkDist;
    public float moveDist;
@@ -383,13 +383,13 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
       this.setPos(p_146885_.x(), p_146885_.y(), p_146885_.z());
    }
 
+   protected AABB makeBoundingBox() {
+      return this.dimensions.makeBoundingBox(this.position);
+   }
+
    public void setPos(double p_20210_, double p_20211_, double p_20212_) {
       this.setPosRaw(p_20210_, p_20211_, p_20212_);
       this.setBoundingBox(this.makeBoundingBox());
-   }
-
-   protected AABB makeBoundingBox() {
-      return this.dimensions.makeBoundingBox(this.position);
    }
 
    protected void reapplyPosition() {
@@ -504,7 +504,7 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
 
    protected void processPortalCooldown() {
       if (this.isOnPortalCooldown()) {
-         --this.portalCooldown;
+         this.portalCooldown--;
       }
 
    }
@@ -1833,9 +1833,7 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
       return p_20303_.canBeCollidedWith() && !this.isPassengerOfSameVehicle(p_20303_);
    }
 
-   public boolean canBeCollidedWith() {
-      return false;
-   }
+   public boolean canBeCollidedWith() { return this instanceof LivingEntity; } /* Физический коллайдер */
 
    public void rideTick() {
       this.setDeltaMovement(Vec3.ZERO);

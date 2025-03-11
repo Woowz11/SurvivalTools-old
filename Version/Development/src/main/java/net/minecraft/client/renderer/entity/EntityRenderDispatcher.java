@@ -59,7 +59,6 @@ import woowz.st.SurvivalTools;
 
 @OnlyIn(Dist.CLIENT)
 public class EntityRenderDispatcher implements ResourceManagerReloadListener {
-   private static final RenderType SHADOW_RENDER_TYPE = RenderType.entityShadow(new ResourceLocation("textures/misc/shadow.png"));
    private Map<EntityType<?>, EntityRenderer<?>> renderers = ImmutableMap.of();
    private Map<PlayerSkin.Model, EntityRenderer<? extends Player>> playerRenderers = Map.of();
    public final TextureManager textureManager;
@@ -163,19 +162,17 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
       }
    }
 
-   private static <E extends Entity> void renderString(E Target, Component Text, PoseStack Pose, MultiBufferSource MBuffer, int p_114502_){
+   private static <E extends Entity> void renderString(E Target, PoseStack Pose, MultiBufferSource MBuffer, int p_114502_){
 
 
-      /*double d0 = minecraft.getEntityRenderDispatcher().distanceToSqr(Target);
+      double d0 = minecraft.getEntityRenderDispatcher().distanceToSqr(Target);
       if (!(d0 > 4096.0D)) {
          //EntityRenderer<? super E> TargetRender = minecraft.getEntityRenderDispatcher().getRenderer(Target);
 
          Pose.pushPose();
-         minecraft.font.drawInBatch(Text, 0, 0, -1, false, Pose.last().pose(), MBuffer, Font.DisplayMode.NORMAL, 0, p_114502_);
+         minecraft.font.drawInBatch("popo-gaga", 0, 0, -1, false, Pose.last().pose(), MBuffer, Font.DisplayMode.NORMAL, 0, p_114502_);
          Pose.popPose();
-
-         //Pose.popPose();
-      }*/
+      }
 
       /*double Distance = minecraft.getEntityRenderDispatcher().distanceToSqr(Target);
       if (!(Distance > 4096.0D)) {
@@ -210,23 +207,7 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
       }
       LevelRenderer.renderLineBox(Pose, LinesBuffer, BodyBox, R, G, B, 1.0F);
       
-      renderString(Target,Component.literal("popo-gaga"),Pose, MBuffer, p_114393_);
-
-      if (Target instanceof EnderDragon) {
-         double z_ = -Mth.lerp((double)p_114445_, Target.xOld, Target.getX());
-         double d1 = -Mth.lerp((double)p_114445_, Target.yOld, Target.getY());
-         double x_ = -Mth.lerp((double)p_114445_, Target.zOld, Target.getZ());
-
-         for(EnderDragonPart enderdragonpart : ((EnderDragon)Target).getSubEntities()) {
-            Pose.pushPose();
-            double y_ = z_ + Mth.lerp((double)p_114445_, enderdragonpart.xOld, enderdragonpart.getX());
-            double d4 = d1 + Mth.lerp((double)p_114445_, enderdragonpart.yOld, enderdragonpart.getY());
-            double d5 = x_ + Mth.lerp((double)p_114445_, enderdragonpart.zOld, enderdragonpart.getZ());
-            Pose.translate(y_, d4, d5);
-            LevelRenderer.renderLineBox(Pose, LinesBuffer, enderdragonpart.getBoundingBox().move(-enderdragonpart.getX(), -enderdragonpart.getY(), -enderdragonpart.getZ()), 0.25F, 1.0F, 0.0F, 1.0F);
-            Pose.popPose();
-         }
-      }
+      //renderString(Target,Pose, MBuffer, p_114393_);
 
       if (Target instanceof LivingEntity) {
          float f1 = 0.01F;
@@ -291,88 +272,6 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
 
    private static void fireVertex(PoseStack.Pose p_114415_, VertexConsumer p_114416_, float p_114417_, float p_114418_, float p_114419_, float p_114420_, float p_114421_) {
       p_114416_.vertex(p_114415_.pose(), p_114417_, p_114418_, p_114419_).color(255, 255, 255, 255).uv(p_114420_, p_114421_).overlayCoords(0, 10).uv2(240).normal(p_114415_.normal(), 0.0F, 1.0F, 0.0F).endVertex();
-   }
-
-   private static void renderShadow(PoseStack p_114458_, MultiBufferSource p_114459_, Entity p_114460_, float p_114461_, float p_114462_, LevelReader p_114463_, float p_114464_) {
-      float f = p_114464_;
-      if (p_114460_ instanceof Mob mob) {
-         if (mob.isBaby()) {
-            f = p_114464_ * 0.5F;
-         }
-      }
-
-      double x_ = Mth.lerp((double)p_114462_, p_114460_.xOld, p_114460_.getX());
-      double z_ = Mth.lerp((double)p_114462_, p_114460_.yOld, p_114460_.getY());
-      double d1 = Mth.lerp((double)p_114462_, p_114460_.zOld, p_114460_.getZ());
-      float f1 = Math.min(p_114461_ / 0.5F, f);
-      int i = Mth.floor(x_ - (double)f);
-      int j = Mth.floor(x_ + (double)f);
-      int k = Mth.floor(z_ - (double)f1);
-      int l = Mth.floor(z_);
-      int i1 = Mth.floor(d1 - (double)f);
-      int j1 = Mth.floor(d1 + (double)f);
-      PoseStack.Pose posestack$pose = p_114458_.last();
-      VertexConsumer vertexconsumer = p_114459_.getBuffer(SHADOW_RENDER_TYPE);
-      BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
-
-      for(int k1 = i1; k1 <= j1; ++k1) {
-         for(int l1 = i; l1 <= j; ++l1) {
-            blockpos$mutableblockpos.set(l1, 0, k1);
-            ChunkAccess chunkaccess = p_114463_.getChunk(blockpos$mutableblockpos);
-
-            for(int i2 = k; i2 <= l; ++i2) {
-               blockpos$mutableblockpos.setY(i2);
-               float f2 = p_114461_ - (float)(z_ - (double)blockpos$mutableblockpos.getY()) * 0.5F;
-               renderBlockShadow(posestack$pose, vertexconsumer, chunkaccess, p_114463_, blockpos$mutableblockpos, x_, z_, d1, f, f2);
-            }
-         }
-      }
-
-   }
-
-   private static void renderBlockShadow(PoseStack.Pose p_277956_, VertexConsumer p_277533_, ChunkAccess p_277501_, LevelReader p_277622_, BlockPos p_277911_, double p_277682_, double p_278099_, double p_277806_, float p_277844_, float p_277496_) {
-      BlockPos blockpos = p_277911_.below();
-      BlockState blockstate = p_277501_.getBlockState(blockpos);
-      if (blockstate.getRenderShape() != RenderShape.INVISIBLE && p_277622_.getMaxLocalRawBrightness(p_277911_) > 3) {
-         if (blockstate.isCollisionShapeFullBlock(p_277501_, blockpos)) {
-            VoxelShape voxelshape = blockstate.getShape(p_277501_, blockpos);
-            if (!voxelshape.isEmpty()) {
-               float f = LightTexture.getBrightness(p_277622_.dimensionType(), p_277622_.getMaxLocalRawBrightness(p_277911_));
-               float f1 = p_277496_ * 0.5F * f;
-               if (f1 >= 0.0F) {
-                  if (f1 > 1.0F) {
-                     f1 = 1.0F;
-                  }
-
-                  AABB BodyBox = voxelshape.bounds();
-                  double z_ = (double)p_277911_.getX() + BodyBox.minX;
-                  double d1 = (double)p_277911_.getX() + BodyBox.maxX;
-                  double x_ = (double)p_277911_.getY() + BodyBox.minY;
-                  double y_ = (double)p_277911_.getZ() + BodyBox.minZ;
-                  double d4 = (double)p_277911_.getZ() + BodyBox.maxZ;
-                  float f2 = (float)(z_ - p_277682_);
-                  float f3 = (float)(d1 - p_277682_);
-                  float f4 = (float)(x_ - p_278099_);
-                  float f5 = (float)(y_ - p_277806_);
-                  float f6 = (float)(d4 - p_277806_);
-                  float f7 = -f2 / 2.0F / p_277844_ + 0.5F;
-                  float f8 = -f3 / 2.0F / p_277844_ + 0.5F;
-                  float f9 = -f5 / 2.0F / p_277844_ + 0.5F;
-                  float f10 = -f6 / 2.0F / p_277844_ + 0.5F;
-                  shadowVertex(p_277956_, p_277533_, f1, f2, f4, f5, f7, f9);
-                  shadowVertex(p_277956_, p_277533_, f1, f2, f4, f6, f7, f10);
-                  shadowVertex(p_277956_, p_277533_, f1, f3, f4, f6, f8, f10);
-                  shadowVertex(p_277956_, p_277533_, f1, f3, f4, f5, f8, f9);
-               }
-
-            }
-         }
-      }
-   }
-
-   private static void shadowVertex(PoseStack.Pose p_114423_, VertexConsumer p_114424_, float p_114425_, float p_114426_, float p_114427_, float p_114428_, float p_114429_, float p_114430_) {
-      Vector3f vector3f = p_114423_.pose().transformPosition(p_114426_, p_114427_, p_114428_, new Vector3f());
-      p_114424_.vertex(vector3f.x(), vector3f.y(), vector3f.z(), 1.0F, 1.0F, 1.0F, p_114425_, p_114429_, p_114430_, OverlayTexture.NO_OVERLAY, 15728880, 0.0F, 1.0F, 0.0F);
    }
 
    public void setLevel(@Nullable Level p_114407_) {

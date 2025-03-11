@@ -34,13 +34,9 @@ public class PlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
    public final ModelPart rightPants;
    public final ModelPart jacket;
    private final ModelPart cloak;
-   private final ModelPart ear;
-   private final boolean slim;
 
-   public PlayerModel(ModelPart Model, boolean PlayerSlim) {
+   public PlayerModel(ModelPart Model) {
       super(Model, RenderType::entityTranslucent);
-      this.slim        = PlayerSlim;
-      this.ear         = Model.getChild("ear");
       this.cloak       = Model.getChild("cloak");
       this.leftSleeve  = Model.getChild("left_sleeve");
       this.rightSleeve = Model.getChild("right_sleeve");
@@ -55,9 +51,7 @@ public class PlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
    public static MeshDefinition createMesh(CubeDeformation p_170826_, boolean p_170827_) {
       MeshDefinition meshdefinition = HumanoidModel.createMesh(p_170826_, 0.0F);
       PartDefinition partdefinition = meshdefinition.getRoot();
-      partdefinition.addOrReplaceChild("ear", CubeListBuilder.create().texOffs(24, 0).addBox(-3.0F, -6.0F, -1.0F, 6.0F, 6.0F, 1.0F, p_170826_), PartPose.ZERO);
       partdefinition.addOrReplaceChild("cloak", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, 0.0F, -1.0F, 10.0F, 16.0F, 1.0F, p_170826_, 1.0F, 0.5F), PartPose.offset(0.0F, 0.0F, 0.0F));
-      float f = 0.25F;
       if (p_170827_) {
          partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, p_170826_), PartPose.offset(5.0F, 2.5F, 0.0F));
          partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-2.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, p_170826_), PartPose.offset(-5.0F, 2.5F, 0.0F));
@@ -78,13 +72,6 @@ public class PlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
 
    protected Iterable<ModelPart> bodyParts() {
       return Iterables.concat(super.bodyParts(), ImmutableList.of(this.leftPants, this.rightPants, this.leftSleeve, this.rightSleeve, this.jacket));
-   }
-
-   public void renderEars(PoseStack p_103402_, VertexConsumer p_103403_, int p_103404_, int p_103405_) {
-      this.ear.copyFrom(this.head);
-      this.ear.x = 0.0F;
-      this.ear.y = 0.0F;
-      this.ear.render(p_103402_, p_103403_, p_103404_, p_103405_);
    }
 
    public void renderCloak(PoseStack p_103412_, VertexConsumer p_103413_, int p_103414_, int p_103415_) {
@@ -124,19 +111,11 @@ public class PlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
       this.rightPants.visible = p_103419_;
       this.jacket.visible = p_103419_;
       this.cloak.visible = p_103419_;
-      this.ear.visible = p_103419_;
    }
 
    public void translateToHand(HumanoidArm p_103392_, PoseStack p_103393_) {
       ModelPart modelpart = this.getArm(p_103392_);
-      if (this.slim) {
-         float f = 0.5F * (float)(p_103392_ == HumanoidArm.RIGHT ? 1 : -1);
-         modelpart.x += f;
-         modelpart.translateAndRotate(p_103393_);
-         modelpart.x -= f;
-      } else {
-         modelpart.translateAndRotate(p_103393_);
-      }
+      modelpart.translateAndRotate(p_103393_);
 
    }
 

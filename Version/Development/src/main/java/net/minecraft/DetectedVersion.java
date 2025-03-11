@@ -13,6 +13,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.storage.DataVersion;
 import org.slf4j.Logger;
+import woowz.st.SurvivalTools;
 
 public class DetectedVersion implements WorldVersion {
    private static final Logger LOGGER = LogUtils.getLogger();
@@ -28,8 +29,8 @@ public class DetectedVersion implements WorldVersion {
 
    private DetectedVersion() {
       this.id = UUID.randomUUID().toString().replaceAll("-", "");
-      this.name = "1.20.2";
-      this.stable = true;
+      this.name = "SurvivalTools";
+      this.stable = !SurvivalTools.Dev;
       this.worldVersion = new DataVersion(3578, "main");
       this.protocolVersion = SharedConstants.getProtocolVersion();
       this.resourcePackVersion = 18;
@@ -52,7 +53,7 @@ public class DetectedVersion implements WorldVersion {
    public static WorldVersion tryDetectVersion() {
       try (InputStream inputstream = DetectedVersion.class.getResourceAsStream("/version.json")) {
          if (inputstream == null) {
-            LOGGER.warn("Missing version information!");
+            LOGGER.warn("Не найдена информация об версии!");
             return BUILT_IN;
          } else {
             try (InputStreamReader inputstreamreader = new InputStreamReader(inputstream)) {
@@ -60,35 +61,15 @@ public class DetectedVersion implements WorldVersion {
             }
          }
       } catch (JsonParseException | IOException ioexception) {
-         throw new IllegalStateException("Game version information is corrupt", ioexception);
+         throw new IllegalStateException("Информация версии сломана!", ioexception);
       }
    }
 
-   public String getId() {
-      return this.id;
-   }
-
-   public String getName() {
-      return this.name;
-   }
-
-   public DataVersion getDataVersion() {
-      return this.worldVersion;
-   }
-
-   public int getProtocolVersion() {
-      return this.protocolVersion;
-   }
-
-   public int getPackVersion(PackType p_265454_) {
-      return p_265454_ == PackType.SERVER_DATA ? this.dataPackVersion : this.resourcePackVersion;
-   }
-
-   public Date getBuildTime() {
-      return this.buildTime;
-   }
-
-   public boolean isStable() {
-      return this.stable;
-   }
+   public String getId()                  { return this.id; }
+   public String getName()                { return this.name; }
+   public DataVersion getDataVersion()    { return this.worldVersion; }
+   public int getProtocolVersion()        { return this.protocolVersion; }
+   public int getPackVersion(PackType PT) { return PT == PackType.SERVER_DATA ? this.dataPackVersion : this.resourcePackVersion; }
+   public Date getBuildTime()             { return this.buildTime; }
+   public boolean isStable()              { return this.stable; }
 }

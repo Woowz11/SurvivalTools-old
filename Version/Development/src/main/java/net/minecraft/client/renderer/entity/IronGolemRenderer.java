@@ -16,7 +16,7 @@ public class IronGolemRenderer extends MobRenderer<IronGolem, IronGolemModel<Iro
    private static final ResourceLocation GOLEM_LOCATION = new ResourceLocation("textures/entity/iron_golem/iron_golem.png");
 
    public IronGolemRenderer(EntityRendererProvider.Context p_174188_) {
-      super(p_174188_, new IronGolemModel<>(p_174188_.bakeLayer(ModelLayers.IRON_GOLEM)), 0.7F);
+      super(p_174188_, new IronGolemModel<>(p_174188_.bakeLayer(ModelLayers.IRON_GOLEM)));
       this.addLayer(new IronGolemCrackinessLayer(this));
       this.addLayer(new IronGolemFlowerLayer(this, p_174188_.getBlockRenderDispatcher()));
    }

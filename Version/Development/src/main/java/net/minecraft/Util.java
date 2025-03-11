@@ -113,7 +113,7 @@ public class Util {
    }
 
    public static long getMillis() {
-      return getNanos() / 1000000L;
+      return getNanos() / NANOS_PER_MILLI;
    }
 
    public static long getNanos() {
@@ -155,21 +155,21 @@ public class Util {
    }
 
    private static int getMaxThreads() {
-      String s = System.getProperty("max.bg.threads");
+      String s = System.getProperty(MAX_THREADS_SYSTEM_PROPERTY);
       if (s != null) {
          try {
             int i = Integer.parseInt(s);
-            if (i >= 1 && i <= 255) {
+            if (i >= 1 && i <= DEFAULT_MAX_THREADS) {
                return i;
             }
 
-            LOGGER.error("Wrong {} property value '{}'. Should be an integer value between 1 and {}.", "max.bg.threads", s, 255);
+            LOGGER.error("Wrong {} property value '{}'. Should be an integer value between 1 and {}.", MAX_THREADS_SYSTEM_PROPERTY, s, DEFAULT_MAX_THREADS);
          } catch (NumberFormatException numberformatexception) {
-            LOGGER.error("Could not parse {} property value '{}'. Should be an integer value between 1 and {}.", "max.bg.threads", s, 255);
+            LOGGER.error("Could not parse {} property value '{}'. Should be an integer value between 1 and {}.", MAX_THREADS_SYSTEM_PROPERTY, s, DEFAULT_MAX_THREADS);
          }
       }
 
-      return 255;
+      return DEFAULT_MAX_THREADS;
    }
 
    public static ExecutorService backgroundExecutor() {

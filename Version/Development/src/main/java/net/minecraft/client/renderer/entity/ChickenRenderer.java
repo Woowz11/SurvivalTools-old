@@ -13,7 +13,7 @@ public class ChickenRenderer extends MobRenderer<Chicken, ChickenModel<Chicken>>
    private static final ResourceLocation CHICKEN_LOCATION = new ResourceLocation("textures/entity/chicken.png");
 
    public ChickenRenderer(EntityRendererProvider.Context p_173952_) {
-      super(p_173952_, new ChickenModel<>(p_173952_.bakeLayer(ModelLayers.CHICKEN)), 0.3F);
+      super(p_173952_, new ChickenModel<>(p_173952_.bakeLayer(ModelLayers.CHICKEN)));
    }
 
    public ResourceLocation getTextureLocation(Chicken p_113998_) {
