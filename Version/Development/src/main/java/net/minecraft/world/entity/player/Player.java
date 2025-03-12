@@ -1819,7 +1819,7 @@ public abstract class Player extends LivingEntity {
             Result = PlayerDimensions.EH_STANDING;
             break;
       }
-      return Result * (this.getAttributes()!=null? this.getScale() : 1 );
+      return Result * (this.getAttributes()!=null ? this.getScale() : 1 );
    }
 
    protected void internalSetAbsorptionAmount(float p_301235_) {

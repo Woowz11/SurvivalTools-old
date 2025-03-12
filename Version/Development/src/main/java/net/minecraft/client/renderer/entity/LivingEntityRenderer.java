@@ -44,23 +44,21 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
       return this.layers.add(p_115327_);
    }
 
-   public M getModel() {
-      return this.model;
-   }
+   public M getModel() { return this.model; }
 
-   public void render(T Target, float p_115309_, float Scale, PoseStack pose, MultiBufferSource p_115312_, int p_115313_) {
+   public void render(T Target, float p_115309_, float dt, PoseStack pose, MultiBufferSource p_115312_, int p_115313_) {
       pose.pushPose();
-      this.model.attackTime = this.getAttackAnim(Target, Scale);
+      this.model.attackTime = this.getAttackAnim(Target, dt);
       this.model.riding = Target.isPassenger();
       this.model.young = Target.isBaby();
-      float f = Mth.rotLerp(Scale, Target.yBodyRotO, Target.yBodyRot);
-      float f1 = Mth.rotLerp(Scale, Target.yHeadRotO, Target.yHeadRot);
+      float f = Mth.rotLerp(dt, Target.yBodyRotO, Target.yBodyRot);
+      float f1 = Mth.rotLerp(dt, Target.yHeadRotO, Target.yHeadRot);
       float f2 = f1 - f;
       if (Target.isPassenger()) {
          Entity $$14 = Target.getVehicle();
          if ($$14 instanceof LivingEntity) {
             LivingEntity livingentity = (LivingEntity)$$14;
-            f = Mth.rotLerp(Scale, livingentity.yBodyRotO, livingentity.yBodyRot);
+            f = Mth.rotLerp(dt, livingentity.yBodyRotO, livingentity.yBodyRot);
             f2 = f1 - f;
             float f6 = Mth.wrapDegrees(f2);
             if (f6 < -85.0F) {
@@ -80,7 +78,7 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
          }
       }
 
-      float f5 = Mth.lerp(Scale, Target.xRotO, Target.getXRot());
+      float f5 = Mth.lerp(dt, Target.xRotO, Target.getXRot());
       if (isEntityUpsideDown(Target)) {
          f5 *= -1.0F;
          f2 *= -1.0F;
@@ -94,16 +92,16 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
          }
       }
 
-      float f7 = this.getBob(Target, Scale);
-      this.setupRotations(Target, pose, f7, f, Scale);
+      float f7 = this.getBob(Target, dt);
+      this.setupRotations(Target, pose, f7, f, dt);
       pose.scale(-1.0F, -1.0F, 1.0F);
-      this.scale(Target, pose, Scale);
+      this.scale(Target, pose, Target.getScale());
       pose.translate(0.0F, -1.501F, 0.0F);
       float f8 = 0.0F;
       float f4 = 0.0F;
       if (!Target.isPassenger() && Target.isAlive()) {
-         f8 = Target.walkAnimation.speed(Scale);
-         f4 = Target.walkAnimation.position(Scale);
+         f8 = Target.walkAnimation.speed(dt);
+         f4 = Target.walkAnimation.position(dt);
          if (Target.isBaby()) {
             f4 *= 3.0F;
          }
@@ -113,7 +111,7 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
          }
       }
 
-      this.model.prepareMobModel(Target, f4, f8, Scale);
+      this.model.prepareMobModel(Target, f4, f8, dt);
       this.model.setupAnim(Target, f4, f8, f7, f2, f5);
       Minecraft minecraft = Minecraft.getInstance();
       boolean flag = this.isBodyVisible(Target);
@@ -122,18 +120,18 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
       RenderType rendertype = this.getRenderType(Target, flag, flag1, flag2);
       if (rendertype != null) {
          VertexConsumer vertexconsumer = p_115312_.getBuffer(rendertype);
-         int i = getOverlayCoords(Target, this.getWhiteOverlayProgress(Target, Scale));
+         int i = getOverlayCoords(Target, this.getWhiteOverlayProgress(Target, dt));
          this.model.renderToBuffer(pose, vertexconsumer, p_115313_, i, 1.0F, 1.0F, 1.0F, flag1 ? 0.15F : 1.0F);
       }
 
       if (!Target.isSpectator()) {
          for(RenderLayer<T, M> renderlayer : this.layers) {
-            renderlayer.render(pose, p_115312_, p_115313_, Target, f4, f8, Scale, f7, f2, f5);
+            renderlayer.render(pose, p_115312_, p_115313_, Target, f4, f8, dt, f7, f2, f5);
          }
       }
 
       pose.popPose();
-      super.render(Target, p_115309_, Scale, pose, p_115312_, p_115313_);
+      super.render(Target, p_115309_, dt, pose, p_115312_, p_115313_);
    }
 
    @Nullable
@@ -224,10 +222,7 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
       return 0.0F;
    }
 
-   protected void scale(T Target, PoseStack Pose, float ScaleValue) {
-      float Scale = Target.getScale() * ScaleValue;
-      Pose.scale(Scale);
-   }
+   protected void scale(T Target, PoseStack Pose, float Scale) { Pose.scale(Scale); }
 
    protected boolean shouldShowName(T p_115333_) {
       double d0 = this.entityRenderDispatcher.distanceToSqr(p_115333_);

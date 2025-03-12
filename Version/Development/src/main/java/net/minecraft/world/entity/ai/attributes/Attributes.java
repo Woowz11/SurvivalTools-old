@@ -18,7 +18,7 @@ public class Attributes {
    public static final Attribute MAX_ABSORPTION = register("generic.max_absorption", new RangedAttribute("attribute.name.generic.max_absorption", 0.0D, 0.0D, 2048.0D)).setSyncable(true);
    public static final Attribute SPAWN_REINFORCEMENTS_CHANCE = register("zombie.spawn_reinforcements", new RangedAttribute("attribute.name.zombie.spawn_reinforcements", 0.0D, 0.0D, 1.0D));
    public static final Attribute JUMP_STRENGTH = register("horse.jump_strength", (new RangedAttribute("attribute.name.horse.jump_strength", 0.7D, 0.0D, 2.0D)).setSyncable(true));
-   public static final Attribute SCALE = register("generic.scale", (new RangedAttribute("sex.pro.online.ia.hz", 1, 0.1, 10)).setSyncable(true));
+   public static final Attribute SCALE = register("generic.scale", (new RangedAttribute("attribute.name.generic.scale", 1, 0.1, 10)).setSyncable(true));
 
    private static Attribute register(String p_22291_, Attribute p_22292_) {
       return Registry.register(BuiltInRegistries.ATTRIBUTE, p_22291_, p_22292_);

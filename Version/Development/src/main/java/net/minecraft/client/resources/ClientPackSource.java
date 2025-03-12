@@ -35,9 +35,9 @@ public class ClientPackSource extends BuiltInPackSource {
    @Nullable
    private final Path externalAssetDir;
 
-   public ClientPackSource(Path p_249324_, DirectoryValidator p_299963_) {
-      super(PackType.CLIENT_RESOURCES, createVanillaPackSource(p_249324_), PACKS_DIR, p_299963_);
-      this.externalAssetDir = this.findExplodedAssetPacks(p_249324_);
+   public ClientPackSource(Path AssetsPath, DirectoryValidator p_299963_) {
+      super(PackType.CLIENT_RESOURCES, createVanillaPackSource(AssetsPath), PACKS_DIR, p_299963_);
+      this.externalAssetDir = this.findExplodedAssetPacks(AssetsPath);
    }
 
    @Nullable
@@ -52,9 +52,9 @@ public class ClientPackSource extends BuiltInPackSource {
       return null;
    }
 
-   private static VanillaPackResources createVanillaPackSource(Path p_250749_) {
-      VanillaPackResourcesBuilder vanillapackresourcesbuilder = (new VanillaPackResourcesBuilder()).setMetadata(BUILT_IN_METADATA).exposeNamespace("minecraft", "realms");
-      return vanillapackresourcesbuilder.applyDevelopmentConfig().pushJarResources().pushAssetPath(PackType.CLIENT_RESOURCES, p_250749_).build();
+   private static VanillaPackResources createVanillaPackSource(Path AssetsPath) {
+      VanillaPackResourcesBuilder VanillaResourcePackBuilder = (new VanillaPackResourcesBuilder()).setMetadata(BUILT_IN_METADATA).exposeNamespace("minecraft");
+      return VanillaResourcePackBuilder.applyDevelopmentConfig().pushJarResources().pushAssetPath(PackType.CLIENT_RESOURCES, AssetsPath).build();
    }
 
    protected Component getPackTitle(String p_250421_) {

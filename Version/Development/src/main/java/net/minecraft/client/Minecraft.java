@@ -406,11 +406,11 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.versionType = Config.game.versionType;
       Path path = this.gameDirectory.toPath();
       this.directoryValidator = LevelStorageSource.parseValidator(path.resolve("allowed_symlinks.txt"));
-      ClientPackSource clientpacksource = new ClientPackSource(Config.location.getExternalAssetSource(), this.directoryValidator);
+      ClientPackSource AssetsPath = new ClientPackSource(Config.location.getExternalAssetSource(), this.directoryValidator);
       this.downloadedPackSource = new DownloadedPackSource(new File(this.gameDirectory, "server-resource-packs"));
       RepositorySource repositorysource = new FolderRepositorySource(this.resourcePackDirectory, PackType.CLIENT_RESOURCES, PackSource.DEFAULT, this.directoryValidator);
-      this.resourcePackRepository = new PackRepository(clientpacksource, this.downloadedPackSource, repositorysource);
-      this.vanillaPackResources = clientpacksource.getVanillaPack();
+      this.resourcePackRepository = new PackRepository(AssetsPath, this.downloadedPackSource, repositorysource);
+      this.vanillaPackResources = AssetsPath.getVanillaPack();
       this.proxy = Config.user.proxy;
       this.authenticationService = new YggdrasilAuthenticationService(this.proxy);
       this.minecraftSessionService = this.authenticationService.createMinecraftSessionService();

@@ -152,7 +152,6 @@ public abstract class LivingEntity extends Entity implements Attackable {
    private static final EntityDataAccessor<Integer> DATA_ARROW_COUNT_ID = SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> DATA_STINGER_COUNT_ID = SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Optional<BlockPos>> SLEEPING_POS_ID = SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
-   protected static final float DEFAULT_EYE_HEIGHT = 1.74F;
    protected static final EntityDimensions SLEEPING_DIMENSIONS = EntityDimensions.fixed(PlayerDimensions.BB_SLEEPING.x, PlayerDimensions.BB_SLEEPING.y);
    public static final float EXTRA_RENDER_CULLING_SIZE_WITH_BIG_HAT = 0.5F;
    private static final int MAX_HEAD_ROTATION_RELATIVE_TO_BODY = 50;
@@ -3225,8 +3224,14 @@ public abstract class LivingEntity extends Entity implements Attackable {
       return !this.isSleeping() && super.isInWall();
    }
 
-   protected final float getEyeHeight(Pose p_21049_, EntityDimensions p_21050_) {
+   protected float getEyeHeight(Pose p_21049_, EntityDimensions p_21050_) {
       return p_21049_ == Pose.SLEEPING ? 0.2F : this.getStandingEyeHeight(p_21049_, p_21050_);
+   }
+   public float getEyeHeight(Pose p_21049_){
+      return this.getEyeHeight(p_21049_, this.getDimensions(p_21049_));
+   }
+   public float getEyeHeight(){
+      return super.getEyeHeight();
    }
 
    protected float getStandingEyeHeight(Pose p_21131_, EntityDimensions p_21132_) {

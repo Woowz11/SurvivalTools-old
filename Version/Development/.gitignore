@@ -9,7 +9,6 @@ gradle-app.setting
 
 .idea
 *.iml
-run/assets
 run/crash-reports
 run/logs
 run/resourcepacks

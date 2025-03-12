@@ -27,9 +27,9 @@ public abstract class BuiltInPackSource implements RepositorySource {
    private final ResourceLocation packDir;
    private final DirectoryValidator validator;
 
-   public BuiltInPackSource(PackType p_249137_, VanillaPackResources p_250453_, ResourceLocation p_251151_, DirectoryValidator p_300643_) {
+   public BuiltInPackSource(PackType p_249137_, VanillaPackResources VanillaResourcePack, ResourceLocation p_251151_, DirectoryValidator p_300643_) {
       this.packType = p_249137_;
-      this.vanillaPack = p_250453_;
+      this.vanillaPack = VanillaResourcePack;
       this.packDir = p_251151_;
       this.validator = p_300643_;
    }

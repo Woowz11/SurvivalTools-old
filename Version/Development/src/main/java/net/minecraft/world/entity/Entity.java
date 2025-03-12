@@ -2765,7 +2765,7 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
       return this.getEyeHeight(p_20237_, this.getDimensions(p_20237_));
    }
 
-   public final float getEyeHeight() {
+   public float getEyeHeight() {
       return this.eyeHeight;
    }
 
