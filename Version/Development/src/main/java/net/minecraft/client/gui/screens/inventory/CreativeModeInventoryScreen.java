@@ -2,7 +2,7 @@ package net.minecraft.client.gui.screens.inventory;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
-import com.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.platform.InputConstants;
 import com.mojang.datafixers.util.Pair;
 import java.util.Collection;
 import java.util.HashSet;

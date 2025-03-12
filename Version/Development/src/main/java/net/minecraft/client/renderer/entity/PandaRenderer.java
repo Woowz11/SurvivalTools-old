@@ -1,8 +1,8 @@
 package net.minecraft.client.renderer.entity;
 
 import com.google.common.collect.Maps;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import net.mojang.blaze3d.vertex.PoseStack;
+import net.math.Axis;
 import java.util.Map;
 import net.minecraft.Util;
 import net.minecraft.client.model.PandaModel;

@@ -1,6 +1,6 @@
 package net.minecraft.client.renderer;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import net.mojang.blaze3d.vertex.BufferBuilder;
 import java.util.Map;
 import java.util.stream.Collectors;
 import net.minecraftforge.api.distmarker.Dist;

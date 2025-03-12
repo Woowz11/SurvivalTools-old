@@ -1,11 +1,11 @@
 package net.minecraft.client.gui.font.providers;
 
 import com.google.common.annotations.VisibleForTesting;
-import com.mojang.blaze3d.font.GlyphInfo;
-import com.mojang.blaze3d.font.GlyphProvider;
-import com.mojang.blaze3d.font.SheetGlyphInfo;
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.NativeImage;
+import net.mojang.blaze3d.font.GlyphInfo;
+import net.mojang.blaze3d.font.GlyphProvider;
+import net.mojang.blaze3d.font.SheetGlyphInfo;
+import net.mojang.blaze3d.platform.GlStateManager;
+import net.mojang.blaze3d.platform.NativeImage;
 import com.mojang.datafixers.util.Either;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;

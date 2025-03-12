@@ -1,8 +1,8 @@
 package net.minecraft.client.sounds;
 
 import com.google.common.collect.Maps;
-import com.mojang.blaze3d.audio.OggAudioStream;
-import com.mojang.blaze3d.audio.SoundBuffer;
+import net.mojang.blaze3d.audio.OggAudioStream;
+import net.mojang.blaze3d.audio.SoundBuffer;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;

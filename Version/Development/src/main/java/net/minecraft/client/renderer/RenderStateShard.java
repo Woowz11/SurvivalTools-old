@@ -1,9 +1,9 @@
 package net.minecraft.client.renderer;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.mojang.blaze3d.platform.GlStateManager;
+import net.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.vertex.PoseStack;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;

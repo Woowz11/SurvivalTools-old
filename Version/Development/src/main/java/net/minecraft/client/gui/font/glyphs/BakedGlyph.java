@@ -1,6 +1,6 @@
 package net.minecraft.client.gui.font.glyphs;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.font.GlyphRenderTypes;
 import net.minecraft.client.renderer.RenderType;

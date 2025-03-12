@@ -1,13 +1,13 @@
 package net.minecraft.client.renderer;
 
 import com.google.common.collect.Lists;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import net.mojang.blaze3d.pipeline.RenderTarget;
+import net.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.vertex.BufferBuilder;
+import net.mojang.blaze3d.vertex.BufferUploader;
+import net.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.mojang.blaze3d.vertex.Tesselator;
+import net.mojang.blaze3d.vertex.VertexFormat;
 import java.io.IOException;
 import java.util.List;
 import java.util.function.IntSupplier;

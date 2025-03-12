@@ -1,10 +1,10 @@
 package net.minecraft.client;
 
 import com.google.common.base.MoreObjects;
-import com.mojang.blaze3d.Blaze3D;
-import com.mojang.blaze3d.platform.ClipboardManager;
-import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.TextureUtil;
+import net.mojang.blaze3d.Blaze3D;
+import net.mojang.blaze3d.platform.ClipboardManager;
+import net.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.platform.TextureUtil;
 import java.nio.file.Path;
 import java.text.MessageFormat;
 import java.util.Locale;

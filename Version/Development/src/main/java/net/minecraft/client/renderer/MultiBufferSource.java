@@ -2,9 +2,9 @@ package net.minecraft.client.renderer;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Sets;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.vertex.BufferBuilder;
+import net.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;

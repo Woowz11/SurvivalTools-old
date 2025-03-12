@@ -1,6 +1,6 @@
 package net.minecraft.client.gui.components.spectator;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.systems.RenderSystem;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;

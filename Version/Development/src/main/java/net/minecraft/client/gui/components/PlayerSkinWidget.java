@@ -1,7 +1,7 @@
 package net.minecraft.client.gui.components;
 
-import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.math.Axis;
+import net.mojang.blaze3d.platform.Lighting;
+import net.math.Axis;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.ComponentPath;

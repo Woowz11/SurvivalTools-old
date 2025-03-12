@@ -199,7 +199,7 @@ public abstract class Player extends LivingEntity {
    }
 
    public static AttributeSupplier.Builder createAttributes() {
-      return LivingEntity.createLivingAttributes().add(Attributes.ATTACK_DAMAGE, 1.0D).add(Attributes.MOVEMENT_SPEED, (double)0.1F).add(Attributes.SCALE, 1).add(Attributes.ATTACK_SPEED).add(Attributes.LUCK);
+      return LivingEntity.createLivingAttributes().add(Attributes.ATTACK_DAMAGE, 1.0D).add(Attributes.MOVEMENT_SPEED, (double)0.1F).add(Attributes.ATTACK_SPEED).add(Attributes.LUCK);
    }
 
    protected void defineSynchedData() {
@@ -492,7 +492,6 @@ public abstract class Player extends LivingEntity {
       this.oBob = this.bob;
       super.aiStep();
       this.setSpeed((float)this.getAttributeValue(Attributes.MOVEMENT_SPEED));
-      this.setScale((float)this.getAttributeValue(Attributes.SCALE));
       float f;
       if (this.onGround() && !this.isDeadOrDying() && !this.isSwimming()) {
          f = Math.min(0.1F, (float)this.getDeltaMovement().horizontalDistance());
@@ -730,7 +729,6 @@ public abstract class Player extends LivingEntity {
       this.foodData.readAdditionalSaveData(p_36215_);
       this.abilities.loadSaveData(p_36215_);
       this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((double)this.abilities.getWalkingSpeed());
-      this.getAttribute(Attributes.SCALE).setBaseValue(this.abilities.scale);
       if (p_36215_.contains("EnderItems", 9)) {
          this.enderChestInventory.fromTag(p_36215_.getList("EnderItems", 10));
       }
@@ -1409,10 +1407,6 @@ public abstract class Player extends LivingEntity {
    public float getSpeed() {
       return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED);
    }
-   public float getScale() {
-      LogUtils.getLogger().info(this.getName().toString() + " -> " + (float)this.getAttributeValue(Attributes.SCALE));
-      return (float)this.getAttributeValue(Attributes.SCALE);
-   }
 
    public void checkMovementStatistics(double p_36379_, double p_36380_, double p_36381_) {
       if (!this.isPassenger()) {
@@ -1825,7 +1819,7 @@ public abstract class Player extends LivingEntity {
             Result = PlayerDimensions.EH_STANDING;
             break;
       }
-      return Result * this.getScale();
+      return Result * (this.getAttributes()!=null? this.getScale() : 1 );
    }
 
    protected void internalSetAbsorptionAmount(float p_301235_) {

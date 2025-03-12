@@ -1,6 +1,6 @@
 package net.minecraft.client.renderer.texture;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mojang.blaze3d.vertex.VertexConsumer;
 import javax.annotation.Nullable;
 import net.minecraft.client.renderer.SpriteCoordinateExpander;
 import net.minecraft.resources.ResourceLocation;

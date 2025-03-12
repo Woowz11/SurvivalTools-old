@@ -1,7 +1,7 @@
 package net.minecraft.client.renderer.debug;
 
 import com.google.common.collect.Lists;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.mojang.blaze3d.vertex.PoseStack;
 import java.util.Collection;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;

@@ -1,9 +1,9 @@
 package net.minecraft.client.renderer;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultedVertexConsumer;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexMultiConsumer;
+import net.mojang.blaze3d.vertex.BufferBuilder;
+import net.mojang.blaze3d.vertex.DefaultedVertexConsumer;
+import net.mojang.blaze3d.vertex.VertexConsumer;
+import net.mojang.blaze3d.vertex.VertexMultiConsumer;
 import java.util.Optional;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;

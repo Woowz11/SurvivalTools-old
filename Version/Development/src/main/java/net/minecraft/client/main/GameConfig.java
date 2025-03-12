@@ -1,7 +1,7 @@
 package net.minecraft.client.main;
 
 import com.mojang.authlib.properties.PropertyMap;
-import com.mojang.blaze3d.platform.DisplayData;
+import net.mojang.blaze3d.platform.DisplayData;
 import java.io.File;
 import java.net.Proxy;
 import java.nio.file.Path;

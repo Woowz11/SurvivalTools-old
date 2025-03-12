@@ -5,9 +5,9 @@ import com.google.common.base.Ticker;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.mojang.authlib.properties.PropertyMap;
-import com.mojang.blaze3d.platform.DisplayData;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferUploader;
+import net.mojang.blaze3d.platform.DisplayData;
+import net.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.logging.LogUtils;
 import com.mojang.util.UndashedUuid;
 import java.io.File;
@@ -48,7 +48,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.StringEscapeUtils;
 import org.slf4j.Logger;
-import woowz.st.SurvivalTools;
+import net.st.SurvivalTools;
 
 @OnlyIn(Dist.CLIENT)
 public class Main {

@@ -1,6 +1,6 @@
 package net.minecraft.client.renderer.block;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.LevelRenderer;

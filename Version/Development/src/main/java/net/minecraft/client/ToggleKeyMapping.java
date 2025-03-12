@@ -1,6 +1,6 @@
 package net.minecraft.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.platform.InputConstants;
 import java.util.function.BooleanSupplier;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;

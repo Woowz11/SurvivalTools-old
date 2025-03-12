@@ -1,8 +1,8 @@
 package net.minecraft.client.gui.screens.debug;
 
 import com.google.common.collect.Lists;
-import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.systems.RenderSystem;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.GameNarrator;

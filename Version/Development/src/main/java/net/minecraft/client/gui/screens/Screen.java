@@ -3,7 +3,7 @@ package net.minecraft.client.gui.screens;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
-import com.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.platform.InputConstants;
 import com.mojang.logging.LogUtils;
 import java.io.File;
 import java.net.URI;

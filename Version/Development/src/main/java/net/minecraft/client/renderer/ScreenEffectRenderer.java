@@ -1,13 +1,13 @@
 package net.minecraft.client.renderer;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.math.Axis;
+import net.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.vertex.BufferBuilder;
+import net.mojang.blaze3d.vertex.BufferUploader;
+import net.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.mojang.blaze3d.vertex.PoseStack;
+import net.mojang.blaze3d.vertex.Tesselator;
+import net.mojang.blaze3d.vertex.VertexFormat;
+import net.math.Axis;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;

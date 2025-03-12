@@ -1,7 +1,7 @@
 package net.minecraft.client.renderer.entity.player;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import net.mojang.blaze3d.vertex.PoseStack;
+import net.math.Axis;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -140,11 +140,6 @@ public class PlayerRenderer extends LivingEntityRenderer<AbstractClientPlayer, P
    }
 
    public ResourceLocation getTextureLocation(AbstractClientPlayer p_117783_) { return p_117783_.getSkin().texture(); }
-
-   protected void scale(AbstractClientPlayer ACPlayer, PoseStack Pose, float ScaleValue) {
-      //float scale = ACPlayer.getScale();
-      //Pose.scale(scale,scale,scale);
-   }
 
    protected void renderNameTag(AbstractClientPlayer p_117808_, Component p_117809_, PoseStack p_117810_, MultiBufferSource p_117811_, int p_117812_) {
       double d0 = this.entityRenderDispatcher.distanceToSqr(p_117808_);

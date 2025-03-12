@@ -1,7 +1,7 @@
 package net.minecraft.client;
 
-import com.mojang.blaze3d.Blaze3D;
-import com.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.Blaze3D;
+import net.mojang.blaze3d.platform.InputConstants;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;

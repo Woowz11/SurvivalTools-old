@@ -1,9 +1,9 @@
 package net.minecraft.client.renderer.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
-import com.mojang.math.Transformation;
+import net.mojang.blaze3d.vertex.PoseStack;
+import net.mojang.blaze3d.vertex.VertexConsumer;
+import net.math.Axis;
+import net.math.Transformation;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;

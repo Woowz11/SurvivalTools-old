@@ -6,7 +6,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.mojang.blaze3d.vertex.PoseStack;
 import java.lang.reflect.Type;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.Mth;

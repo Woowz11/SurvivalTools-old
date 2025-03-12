@@ -1,11 +1,11 @@
 package net.minecraft.client.renderer;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.vertex.VertexSorting;
+import net.mojang.blaze3d.vertex.BufferBuilder;
+import net.mojang.blaze3d.vertex.BufferUploader;
+import net.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.mojang.blaze3d.vertex.VertexFormat;
+import net.mojang.blaze3d.vertex.VertexSorting;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;

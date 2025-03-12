@@ -1,9 +1,9 @@
 package net.minecraft.client.renderer;
 
-import com.mojang.blaze3d.platform.DisplayData;
-import com.mojang.blaze3d.platform.Monitor;
-import com.mojang.blaze3d.platform.ScreenManager;
-import com.mojang.blaze3d.platform.Window;
+import net.mojang.blaze3d.platform.DisplayData;
+import net.mojang.blaze3d.platform.Monitor;
+import net.mojang.blaze3d.platform.ScreenManager;
+import net.mojang.blaze3d.platform.Window;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;

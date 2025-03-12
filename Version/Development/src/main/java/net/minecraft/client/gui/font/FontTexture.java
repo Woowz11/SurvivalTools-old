@@ -1,8 +1,8 @@
 package net.minecraft.client.gui.font;
 
-import com.mojang.blaze3d.font.SheetGlyphInfo;
-import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.platform.TextureUtil;
+import net.mojang.blaze3d.font.SheetGlyphInfo;
+import net.mojang.blaze3d.platform.NativeImage;
+import net.mojang.blaze3d.platform.TextureUtil;
 import java.nio.file.Path;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;

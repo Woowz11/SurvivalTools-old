@@ -1,7 +1,7 @@
 package net.minecraft.client.renderer.texture.atlas.sources;
 
 import com.google.common.base.Suppliers;
-import com.mojang.blaze3d.platform.NativeImage;
+import net.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

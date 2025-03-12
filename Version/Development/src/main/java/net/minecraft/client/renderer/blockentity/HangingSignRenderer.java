@@ -1,9 +1,9 @@
 package net.minecraft.client.renderer.blockentity;
 
 import com.google.common.collect.ImmutableMap;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
+import net.mojang.blaze3d.vertex.PoseStack;
+import net.mojang.blaze3d.vertex.VertexConsumer;
+import net.math.Axis;
 import java.util.Map;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayers;

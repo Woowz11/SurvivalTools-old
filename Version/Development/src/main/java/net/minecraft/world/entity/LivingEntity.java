@@ -275,7 +275,7 @@ public abstract class LivingEntity extends Entity implements Attackable {
    }
 
    public static AttributeSupplier.Builder createLivingAttributes() {
-      return AttributeSupplier.builder().add(Attributes.MAX_HEALTH).add(Attributes.KNOCKBACK_RESISTANCE).add(Attributes.MOVEMENT_SPEED).add(Attributes.SCALE).add(Attributes.ARMOR).add(Attributes.ARMOR_TOUGHNESS).add(Attributes.MAX_ABSORPTION);
+      return AttributeSupplier.builder().add(Attributes.MAX_HEALTH).add(Attributes.KNOCKBACK_RESISTANCE).add(Attributes.MOVEMENT_SPEED).add(Attributes.ARMOR).add(Attributes.ARMOR_TOUGHNESS).add(Attributes.MAX_ABSORPTION).add(Attributes.SCALE);
    }
 
    protected void checkFallDamage(double p_20990_, boolean p_20991_, BlockState p_20992_, BlockPos p_20993_) {
@@ -530,8 +530,8 @@ public abstract class LivingEntity extends Entity implements Attackable {
    public float getSpeed() { return this.speed; }
    public void setSpeed(float NewSpeed) { this.speed = NewSpeed; }
 
-   public float getScale() { return this.scale; }
-   public void setScale(float NewScale) { this.scale = NewScale; this.refreshDimensions(); }
+   public float getScale() { return (float)this.getAttributeValue(Attributes.SCALE); }
+   public void setScale(float NewScale) { this.attributes.getInstance(Attributes.SCALE).setBaseValue(NewScale); }
 
    protected boolean isAffectedByFluids() {
       return true;
@@ -1039,6 +1039,8 @@ public abstract class LivingEntity extends Entity implements Attackable {
          if (this.getAbsorptionAmount() > f1) {
             this.setAbsorptionAmount(f1);
          }
+      } else if (p_298194_ == Attributes.SCALE){
+         this.refreshDimensions();
       }
 
    }
@@ -1829,11 +1831,7 @@ public abstract class LivingEntity extends Entity implements Attackable {
    }
 
    public double getAttributeValue(Attribute p_21134_) {
-      if (this.getAttributes() != null) {
-         return this.getAttributes().getValue(p_21134_);
-      }else{
-         return 1;
-      }
+       return this.getAttributes().getValue(p_21134_);
    }
 
    public double getAttributeBaseValue(Holder<Attribute> p_248605_) {

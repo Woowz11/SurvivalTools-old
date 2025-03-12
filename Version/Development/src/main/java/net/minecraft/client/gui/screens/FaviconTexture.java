@@ -1,7 +1,7 @@
 package net.minecraft.client.gui.screens;
 
 import com.google.common.hash.Hashing;
-import com.mojang.blaze3d.platform.NativeImage;
+import net.mojang.blaze3d.platform.NativeImage;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.client.renderer.texture.DynamicTexture;

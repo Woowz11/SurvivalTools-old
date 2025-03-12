@@ -1,6 +1,6 @@
 package net.minecraft.client.renderer.texture.atlas;
 
-import com.mojang.blaze3d.platform.NativeImage;
+import net.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.io.InputStream;

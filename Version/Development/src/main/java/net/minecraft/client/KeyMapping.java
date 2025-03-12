@@ -2,7 +2,7 @@ package net.minecraft.client;
 
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
-import com.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.platform.InputConstants;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;

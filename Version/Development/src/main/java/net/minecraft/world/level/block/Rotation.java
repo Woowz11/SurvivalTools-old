@@ -1,6 +1,6 @@
 package net.minecraft.world.level.block;
 
-import com.mojang.math.OctahedralGroup;
+import net.math.OctahedralGroup;
 import com.mojang.serialization.Codec;
 import java.util.List;
 import net.minecraft.Util;

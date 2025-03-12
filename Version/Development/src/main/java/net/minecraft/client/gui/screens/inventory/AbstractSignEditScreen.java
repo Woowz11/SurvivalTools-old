@@ -1,6 +1,6 @@
 package net.minecraft.client.gui.screens.inventory;
 
-import com.mojang.blaze3d.platform.Lighting;
+import net.mojang.blaze3d.platform.Lighting;
 import java.util.stream.IntStream;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;

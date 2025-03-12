@@ -1,6 +1,6 @@
 package net.minecraft.client.gui.components;
 
-import com.mojang.math.Axis;
+import net.math.Axis;
 import net.minecraft.Util;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;

@@ -1,6 +1,6 @@
 package net.minecraft.client.gui.screens.controls;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.platform.InputConstants;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;

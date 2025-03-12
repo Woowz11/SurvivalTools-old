@@ -1,7 +1,7 @@
 package net.minecraft.client.gui.screens;
 
 import com.mojang.authlib.minecraft.BanDetails;
-import com.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -32,7 +32,7 @@ import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.slf4j.Logger;
-import woowz.st.SurvivalTools;
+import net.st.SurvivalTools;
 
 @OnlyIn(Dist.CLIENT)
 public class TitleScreen extends Screen {

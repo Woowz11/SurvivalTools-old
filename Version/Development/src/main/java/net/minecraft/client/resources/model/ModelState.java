@@ -1,6 +1,6 @@
 package net.minecraft.client.resources.model;
 
-import com.mojang.math.Transformation;
+import net.math.Transformation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 

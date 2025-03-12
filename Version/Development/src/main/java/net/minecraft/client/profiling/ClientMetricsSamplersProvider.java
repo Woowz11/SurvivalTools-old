@@ -1,6 +1,6 @@
 package net.minecraft.client.profiling;
 
-import com.mojang.blaze3d.systems.TimerQuery;
+import net.mojang.blaze3d.systems.TimerQuery;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.Set;
 import java.util.function.LongSupplier;

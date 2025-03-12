@@ -1,7 +1,7 @@
 package net.minecraft.client.resources.model;
 
-import com.mojang.math.OctahedralGroup;
-import com.mojang.math.Transformation;
+import net.math.OctahedralGroup;
+import net.math.Transformation;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;

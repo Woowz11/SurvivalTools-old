@@ -6,7 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
-import com.mojang.blaze3d.platform.GlUtil;
+import net.mojang.blaze3d.platform.GlUtil;
 import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.io.Reader;

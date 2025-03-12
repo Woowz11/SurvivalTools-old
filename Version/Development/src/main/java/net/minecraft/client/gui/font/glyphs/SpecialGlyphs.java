@@ -1,8 +1,8 @@
 package net.minecraft.client.gui.font.glyphs;
 
-import com.mojang.blaze3d.font.GlyphInfo;
-import com.mojang.blaze3d.font.SheetGlyphInfo;
-import com.mojang.blaze3d.platform.NativeImage;
+import net.mojang.blaze3d.font.GlyphInfo;
+import net.mojang.blaze3d.font.SheetGlyphInfo;
+import net.mojang.blaze3d.platform.NativeImage;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraftforge.api.distmarker.Dist;

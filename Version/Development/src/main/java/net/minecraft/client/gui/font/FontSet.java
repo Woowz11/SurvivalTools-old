@@ -2,9 +2,9 @@ package net.minecraft.client.gui.font;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
-import com.mojang.blaze3d.font.GlyphInfo;
-import com.mojang.blaze3d.font.GlyphProvider;
-import com.mojang.blaze3d.font.SheetGlyphInfo;
+import net.mojang.blaze3d.font.GlyphInfo;
+import net.mojang.blaze3d.font.GlyphProvider;
+import net.mojang.blaze3d.font.SheetGlyphInfo;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.ints.IntArrayList;

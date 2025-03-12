@@ -1,8 +1,8 @@
 package net.minecraft.client;
 
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.pipeline.RenderTarget;
+import net.mojang.blaze3d.platform.NativeImage;
+import net.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
 import java.io.DataOutputStream;
 import java.io.File;

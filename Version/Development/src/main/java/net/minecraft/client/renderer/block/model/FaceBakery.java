@@ -1,6 +1,6 @@
 package net.minecraft.client.renderer.block.model;
 
-import com.mojang.math.Transformation;
+import net.math.Transformation;
 import javax.annotation.Nullable;
 import net.minecraft.client.renderer.FaceInfo;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;

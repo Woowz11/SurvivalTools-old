@@ -1,7 +1,7 @@
 package net.minecraft.client.gui.font;
 
-import com.mojang.blaze3d.font.GlyphInfo;
-import com.mojang.blaze3d.font.GlyphProvider;
+import net.mojang.blaze3d.font.GlyphInfo;
+import net.mojang.blaze3d.font.GlyphProvider;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import it.unimi.dsi.fastutil.ints.IntSets;
 import javax.annotation.Nullable;

@@ -6,7 +6,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import com.mojang.math.Transformation;
+import net.math.Transformation;
 import java.lang.reflect.Type;
 import java.util.Objects;
 import net.minecraft.client.resources.model.BlockModelRotation;

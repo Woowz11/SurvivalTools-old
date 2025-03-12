@@ -1,6 +1,6 @@
 package net.minecraft.client.particle;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.Optional;
 import java.util.function.Consumer;
 import net.minecraft.client.Camera;

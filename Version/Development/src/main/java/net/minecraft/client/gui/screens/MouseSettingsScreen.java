@@ -1,6 +1,6 @@
 package net.minecraft.client.gui.screens;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import net.mojang.blaze3d.platform.InputConstants;
 import java.util.Arrays;
 import java.util.stream.Stream;
 import net.minecraft.client.OptionInstance;

@@ -1,8 +1,8 @@
 package net.minecraft.client.renderer;
 
 import com.google.common.collect.Lists;
-import com.mojang.blaze3d.shaders.FogShape;
-import com.mojang.blaze3d.systems.RenderSystem;
+import net.mojang.blaze3d.shaders.FogShape;
+import net.mojang.blaze3d.systems.RenderSystem;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
