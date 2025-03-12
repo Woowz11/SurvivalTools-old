@@ -29,7 +29,7 @@ public class PiglinModel<T extends Mob> extends PlayerModel<T> {
    }
 
    public static MeshDefinition createMesh(CubeDeformation p_170812_) {
-      MeshDefinition meshdefinition = PlayerModel.createMesh(p_170812_, false);
+      MeshDefinition meshdefinition = PlayerModel.createMesh(p_170812_);
       PartDefinition partdefinition = meshdefinition.getRoot();
       partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, p_170812_), PartPose.ZERO);
       addHead(p_170812_, meshdefinition);

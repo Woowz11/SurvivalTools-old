@@ -71,6 +71,7 @@ public class PlayerRenderer extends LivingEntityRenderer<AbstractClientPlayer, P
          playermodel.setAllVisible(false);
          playermodel.head.visible = true;
          playermodel.hat.visible = true;
+         playermodel.nose.visible = true;
       } else {
          playermodel.setAllVisible(true);
          playermodel.hat.visible = p_117819_.isModelPartShown(PlayerModelPart.HAT);

@@ -25,8 +25,9 @@ import org.slf4j.Logger;
 @OnlyIn(Dist.CLIENT)
 public class LanguageManager implements ResourceManagerReloadListener {
    private static final Logger LOGGER = LogUtils.getLogger();
+   public static final String DefaultLanguageCode = "ru_ru";
    private static final LanguageInfo DEFAULT_LANGUAGE = new LanguageInfo("Россия", "Русский", false);
-   private Map<String, LanguageInfo> languages = ImmutableMap.of("ru_ru", DEFAULT_LANGUAGE);
+   private Map<String, LanguageInfo> languages = ImmutableMap.of(DefaultLanguageCode, DEFAULT_LANGUAGE);
    private String currentCode;
 
    public LanguageManager(String p_118971_) {

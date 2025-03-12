@@ -220,13 +220,10 @@ public class LayerDefinitions {
       builder.put(ModelLayers.PIGLIN_BRUTE_OUTER_ARMOR, layerdefinition2);
       builder.put(ModelLayers.PIGLIN_HEAD, layerdefinition11);
       builder.put(ModelLayers.PILLAGER, layerdefinition7);
-      builder.put(ModelLayers.PLAYER, LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, false), 64, 64));
+      builder.put(ModelLayers.PLAYER, LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE), 64, 64));
       builder.put(ModelLayers.PLAYER_HEAD, layerdefinition12);
       builder.put(ModelLayers.PLAYER_INNER_ARMOR, layerdefinition3);
       builder.put(ModelLayers.PLAYER_OUTER_ARMOR, layerdefinition1);
-      builder.put(ModelLayers.PLAYER_SLIM, LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, true), 64, 64));
-      builder.put(ModelLayers.PLAYER_SLIM_INNER_ARMOR, layerdefinition3);
-      builder.put(ModelLayers.PLAYER_SLIM_OUTER_ARMOR, layerdefinition1);
       builder.put(ModelLayers.PLAYER_SPIN_ATTACK, SpinAttackEffectLayer.createLayer());
       builder.put(ModelLayers.POLAR_BEAR, PolarBearModel.createBodyLayer());
       builder.put(ModelLayers.PUFFERFISH_BIG, PufferfishBigModel.createBodyLayer());

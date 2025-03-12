@@ -60,10 +60,10 @@ public class SimpleReloadInstance<S> implements ReloadInstance {
                this.doneTaskCounter.incrementAndGet();
             });
          }, (p_10836_) -> {
-            ++this.startedReloads;
+            this.startedReloads++;
             p_10809_.execute(() -> {
                p_10836_.run();
-               ++this.finishedReloads;
+               this.finishedReloads++;
             });
          });
          list.add(completablefuture2);

@@ -106,9 +106,6 @@ public class ModelLayers {
    public static final ModelLayerLocation PLAYER_HEAD = register("player_head");
    public static final ModelLayerLocation PLAYER_INNER_ARMOR = registerInnerArmor("player");
    public static final ModelLayerLocation PLAYER_OUTER_ARMOR = registerOuterArmor("player");
-   public static final ModelLayerLocation PLAYER_SLIM = register("player_slim");
-   public static final ModelLayerLocation PLAYER_SLIM_INNER_ARMOR = registerInnerArmor("player_slim");
-   public static final ModelLayerLocation PLAYER_SLIM_OUTER_ARMOR = registerOuterArmor("player_slim");
    public static final ModelLayerLocation PLAYER_SPIN_ATTACK = register("spin_attack");
    public static final ModelLayerLocation POLAR_BEAR = register("polar_bear");
    public static final ModelLayerLocation PUFFERFISH_BIG = register("pufferfish_big");

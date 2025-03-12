@@ -57,28 +57,28 @@ public final class ModelPart {
       this.loadPose(this.initialPose);
    }
 
-   public void loadPose(PartPose p_171323_) {
-      this.x = p_171323_.x;
-      this.y = p_171323_.y;
-      this.z = p_171323_.z;
-      this.xRot = p_171323_.xRot;
-      this.yRot = p_171323_.yRot;
-      this.zRot = p_171323_.zRot;
+   public void loadPose(PartPose PP) {
+      this.x = PP.x;
+      this.y = PP.y;
+      this.z = PP.z;
+      this.xRot = PP.xRot;
+      this.yRot = PP.yRot;
+      this.zRot = PP.zRot;
       this.xScale = 1.0F;
       this.yScale = 1.0F;
       this.zScale = 1.0F;
    }
 
-   public void copyFrom(ModelPart p_104316_) {
-      this.xScale = p_104316_.xScale;
-      this.yScale = p_104316_.yScale;
-      this.zScale = p_104316_.zScale;
-      this.xRot = p_104316_.xRot;
-      this.yRot = p_104316_.yRot;
-      this.zRot = p_104316_.zRot;
-      this.x = p_104316_.x;
-      this.y = p_104316_.y;
-      this.z = p_104316_.z;
+   public void copyFrom(ModelPart pp) {
+      this.xScale = pp.xScale;
+      this.yScale = pp.yScale;
+      this.zScale = pp.zScale;
+      this.xRot = pp.xRot;
+      this.yRot = pp.yRot;
+      this.zRot = pp.zRot;
+      this.x = pp.x;
+      this.y = pp.y;
+      this.z = pp.z;
    }
 
    public boolean hasChild(String Name) { return this.children.containsKey(Name); }

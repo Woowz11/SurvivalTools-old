@@ -21,57 +21,58 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class PlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
-   private static final String EAR = "ear";
    private static final String CLOAK = "cloak";
    private static final String LEFT_SLEEVE = "left_sleeve";
    private static final String RIGHT_SLEEVE = "right_sleeve";
    private static final String LEFT_PANTS = "left_pants";
    private static final String RIGHT_PANTS = "right_pants";
+   private static final String JACKET = "jacket";
+   private static final String Nose = "nose";
    private final List<ModelPart> parts;
    public final ModelPart leftSleeve;
    public final ModelPart rightSleeve;
    public final ModelPart leftPants;
    public final ModelPart rightPants;
    public final ModelPart jacket;
-   private final ModelPart cloak;
+   public final ModelPart cloak;
+
+   public final ModelPart nose;
 
    public PlayerModel(ModelPart Model) {
       super(Model, RenderType::entityTranslucent);
-      this.cloak       = Model.getChild("cloak");
-      this.leftSleeve  = Model.getChild("left_sleeve");
-      this.rightSleeve = Model.getChild("right_sleeve");
-      this.leftPants   = Model.getChild("left_pants");
-      this.rightPants  = Model.getChild("right_pants");
-      this.jacket      = Model.getChild("jacket");
+      this.cloak       = Model.getChild(CLOAK);
+      this.leftSleeve  = Model.getChild(LEFT_SLEEVE);
+      this.rightSleeve = Model.getChild(RIGHT_SLEEVE);
+      this.leftPants   = Model.getChild(LEFT_PANTS);
+      this.rightPants  = Model.getChild(RIGHT_PANTS);
+      this.jacket      = Model.getChild(JACKET);
+      this.nose        = Model.getChild(Nose);
       this.parts       = Model.getAllParts().filter((M) -> {
          return !M.isEmpty();
       }).collect(ImmutableList.toImmutableList());
    }
 
-   public static MeshDefinition createMesh(CubeDeformation p_170826_, boolean p_170827_) {
-      MeshDefinition meshdefinition = HumanoidModel.createMesh(p_170826_, 0.0F);
-      PartDefinition partdefinition = meshdefinition.getRoot();
-      partdefinition.addOrReplaceChild("cloak", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, 0.0F, -1.0F, 10.0F, 16.0F, 1.0F, p_170826_, 1.0F, 0.5F), PartPose.offset(0.0F, 0.0F, 0.0F));
-      if (p_170827_) {
-         partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, p_170826_), PartPose.offset(5.0F, 2.5F, 0.0F));
-         partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-2.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, p_170826_), PartPose.offset(-5.0F, 2.5F, 0.0F));
-         partdefinition.addOrReplaceChild("left_sleeve", CubeListBuilder.create().texOffs(48, 48).addBox(-1.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, p_170826_.extend(0.25F)), PartPose.offset(5.0F, 2.5F, 0.0F));
-         partdefinition.addOrReplaceChild("right_sleeve", CubeListBuilder.create().texOffs(40, 32).addBox(-2.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, p_170826_.extend(0.25F)), PartPose.offset(-5.0F, 2.5F, 0.0F));
-      } else {
-         partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, p_170826_), PartPose.offset(5.0F, 2.0F, 0.0F));
-         partdefinition.addOrReplaceChild("left_sleeve", CubeListBuilder.create().texOffs(48, 48).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, p_170826_.extend(0.25F)), PartPose.offset(5.0F, 2.0F, 0.0F));
-         partdefinition.addOrReplaceChild("right_sleeve", CubeListBuilder.create().texOffs(40, 32).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, p_170826_.extend(0.25F)), PartPose.offset(-5.0F, 2.0F, 0.0F));
-      }
+   public static MeshDefinition createMesh(CubeDeformation CubeDef) {
+      MeshDefinition meshdefinition = HumanoidModel.createMesh(CubeDef, 0.0F);
+      PartDefinition Base = meshdefinition.getRoot();
+      Base.addOrReplaceChild(CLOAK, CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, 0.0F, -1.0F, 10.0F, 16.0F, 1.0F, CubeDef, 1.0F, 0.5F), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-      partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, p_170826_), PartPose.offset(1.9F, 12.0F, 0.0F));
-      partdefinition.addOrReplaceChild("left_pants", CubeListBuilder.create().texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, p_170826_.extend(0.25F)), PartPose.offset(1.9F, 12.0F, 0.0F));
-      partdefinition.addOrReplaceChild("right_pants", CubeListBuilder.create().texOffs(0, 32).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, p_170826_.extend(0.25F)), PartPose.offset(-1.9F, 12.0F, 0.0F));
-      partdefinition.addOrReplaceChild("jacket", CubeListBuilder.create().texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, p_170826_.extend(0.25F)), PartPose.ZERO);
+      Base.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(5.0F, 2.0F, 0.0F));
+      Base.addOrReplaceChild(LEFT_SLEEVE, CubeListBuilder.create().texOffs(48, 48).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef.extend(0.25F)), PartPose.offset(5.0F, 2.0F, 0.0F));
+      Base.addOrReplaceChild(RIGHT_SLEEVE, CubeListBuilder.create().texOffs(40, 32).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef.extend(0.25F)), PartPose.offset(-5.0F, 2.0F, 0.0F));
+
+      Base.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(1.9F, 12.0F, 0.0F));
+      Base.addOrReplaceChild(LEFT_PANTS, CubeListBuilder.create().texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef.extend(0.25F)), PartPose.offset(1.9F, 12.0F, 0.0F));
+      Base.addOrReplaceChild(RIGHT_PANTS, CubeListBuilder.create().texOffs(0, 32).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef.extend(0.25F)), PartPose.offset(-1.9F, 12.0F, 0.0F));
+      Base.addOrReplaceChild(JACKET, CubeListBuilder.create().texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, CubeDef.extend(0.25F)), PartPose.ZERO);
+      
+      Base.addOrReplaceChild(Nose, CubeListBuilder.create().texOffs(0, 0).addBox(-0.5F, -2.545F, -5.545F, 1.0F, 2.5F, 2.5F, CubeDef), PartPose.offsetAndRotation(0.0F, -8.0F, -8.0F, 0.9599F, 0.0F, 0.0F));
+
       return meshdefinition;
    }
 
    protected Iterable<ModelPart> bodyParts() {
-      return Iterables.concat(super.bodyParts(), ImmutableList.of(this.leftPants, this.rightPants, this.leftSleeve, this.rightSleeve, this.jacket));
+      return Iterables.concat(super.bodyParts(), ImmutableList.of(this.leftPants, this.rightPants, this.leftSleeve, this.rightSleeve, this.jacket, this.nose));
    }
 
    public void renderCloak(PoseStack p_103412_, VertexConsumer p_103413_, int p_103414_, int p_103415_) {
@@ -85,6 +86,8 @@ public class PlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
       this.leftSleeve.copyFrom(this.leftArm);
       this.rightSleeve.copyFrom(this.rightArm);
       this.jacket.copyFrom(this.body);
+      this.nose.copyFrom(this.head);
+      this.nose.xRot = this.head.xRot + (float)Math.toRadians(-25.5);
       if (p_103395_.getItemBySlot(EquipmentSlot.CHEST).isEmpty()) {
          if (p_103395_.isCrouching()) {
             this.cloak.z = 1.4F;
@@ -103,14 +106,15 @@ public class PlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
 
    }
 
-   public void setAllVisible(boolean p_103419_) {
-      super.setAllVisible(p_103419_);
-      this.leftSleeve.visible = p_103419_;
-      this.rightSleeve.visible = p_103419_;
-      this.leftPants.visible = p_103419_;
-      this.rightPants.visible = p_103419_;
-      this.jacket.visible = p_103419_;
-      this.cloak.visible = p_103419_;
+   public void setAllVisible(boolean Visible) {
+      super.setAllVisible(Visible);
+      this.leftSleeve.visible = Visible;
+      this.rightSleeve.visible = Visible;
+      this.leftPants.visible = Visible;
+      this.rightPants.visible = Visible;
+      this.jacket.visible = Visible;
+      this.cloak.visible = Visible;
+      this.nose.visible = Visible;
    }
 
    public void translateToHand(HumanoidArm p_103392_, PoseStack p_103393_) {

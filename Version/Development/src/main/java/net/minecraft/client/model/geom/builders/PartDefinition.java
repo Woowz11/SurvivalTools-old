@@ -22,9 +22,9 @@ public class PartDefinition {
       this.partPose = p_171582_;
    }
 
-   public PartDefinition addOrReplaceChild(String p_171600_, CubeListBuilder p_171601_, PartPose p_171602_) {
-      PartDefinition partdefinition = new PartDefinition(p_171601_.getCubes(), p_171602_);
-      PartDefinition partdefinition1 = this.children.put(p_171600_, partdefinition);
+   public PartDefinition addOrReplaceChild(String PartName, CubeListBuilder NewPart, PartPose PartPose_) {
+      PartDefinition partdefinition = new PartDefinition(NewPart.getCubes(), PartPose_);
+      PartDefinition partdefinition1 = this.children.put(PartName, partdefinition);
       if (partdefinition1 != null) {
          partdefinition.children.putAll(partdefinition1.children);
       }

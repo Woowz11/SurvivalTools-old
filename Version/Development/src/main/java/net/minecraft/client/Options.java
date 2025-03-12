@@ -12,6 +12,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
+import net.minecraft.client.resources.language.LanguageManager;
 import net.mojang.blaze3d.pipeline.RenderTarget;
 import net.mojang.blaze3d.platform.InputConstants;
 import net.mojang.blaze3d.platform.Window;
@@ -504,7 +505,7 @@ public class Options {
    }, new OptionInstance.Enum<>(Arrays.asList(NarratorStatus.values()), Codec.INT.xmap(NarratorStatus::byId, NarratorStatus::getId)), NarratorStatus.OFF, (p_231860_) -> {
       this.minecraft.getNarrator().updateNarratorStatus(p_231860_);
    });
-   public String languageCode = "en_us";
+   public String languageCode = LanguageManager.DefaultLanguageCode;
    private final OptionInstance<String> soundDevice = new OptionInstance<>("options.audioDevice", OptionInstance.noTooltip(), (p_231919_, p_231920_) -> {
       if ("".equals(p_231920_)) {
          return Component.translatable("options.audioDevice.default");

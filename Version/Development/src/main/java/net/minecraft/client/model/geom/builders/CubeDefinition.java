@@ -20,11 +20,11 @@ public final class CubeDefinition {
    private final UVPair texScale;
    private final Set<Direction> visibleFaces;
 
-   protected CubeDefinition(@Nullable String p_273024_, float p_273620_, float p_273436_, float p_273139_, float p_273013_, float p_272874_, float p_273100_, float p_273756_, float p_273105_, CubeDeformation p_272818_, boolean p_273585_, float p_272829_, float p_273119_, Set<Direction> p_273201_) {
-      this.comment = p_273024_;
-      this.texCoord = new UVPair(p_273620_, p_273436_);
-      this.origin = new Vector3f(p_273139_, p_273013_, p_272874_);
-      this.dimensions = new Vector3f(p_273100_, p_273756_, p_273105_);
+   protected CubeDefinition(@Nullable String CubeName, float TexCoords_x, float TexCoords_y, float Position_x, float Position_y, float Position_z, float Size_x, float Size_y, float Size_z, CubeDeformation p_272818_, boolean p_273585_, float p_272829_, float p_273119_, Set<Direction> p_273201_) {
+      this.comment = CubeName;
+      this.texCoord = new UVPair(TexCoords_x, TexCoords_y);
+      this.origin = new Vector3f(Position_x, Position_y, Position_z);
+      this.dimensions = new Vector3f(Size_x, Size_y, Size_z);
       this.grow = p_272818_;
       this.mirror = p_273585_;
       this.texScale = new UVPair(p_272829_, p_273119_);
