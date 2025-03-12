@@ -6,9 +6,9 @@ public class Attribute {
    private boolean syncable;
    private final String descriptionId;
 
-   protected Attribute(String p_22080_, double p_22081_) {
-      this.defaultValue = p_22081_;
-      this.descriptionId = p_22080_;
+   protected Attribute(String Description, double Value) {
+      this.defaultValue = Value;
+      this.descriptionId = Description;
    }
 
    public double getDefaultValue() {

@@ -139,13 +139,11 @@ public class PlayerRenderer extends LivingEntityRenderer<AbstractClientPlayer, P
       }
    }
 
-   public ResourceLocation getTextureLocation(AbstractClientPlayer p_117783_) {
-      return p_117783_.getSkin().texture();
-   }
+   public ResourceLocation getTextureLocation(AbstractClientPlayer p_117783_) { return p_117783_.getSkin().texture(); }
 
-   protected void scale(AbstractClientPlayer p_117798_, PoseStack Pose, float p_117800_) {
-      //Pose.scale(0.9375F, 0.9375F, 0.9375F);
-      /* Высота игрока */
+   protected void scale(AbstractClientPlayer ACPlayer, PoseStack Pose, float ScaleValue) {
+      //float scale = ACPlayer.getScale();
+      //Pose.scale(scale,scale,scale);
    }
 
    protected void renderNameTag(AbstractClientPlayer p_117808_, Component p_117809_, PoseStack p_117810_, MultiBufferSource p_117811_, int p_117812_) {

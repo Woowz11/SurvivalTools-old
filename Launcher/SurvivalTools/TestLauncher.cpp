@@ -1,10 +1,64 @@
 ﻿#include <iostream>
 #include <sstream>
+#include <fstream>
+#include <thread>
+#include <atomic>
+#include <chrono>
 #include <vector>
 #include <string>
 #include <windows.h>
 
 #include "Tools.h";
+
+void ConnectMinecraftLog(std::atomic<bool>& Work) {
+	std::cout << ":======================: Log :======================:" << std::endl;
+	std::string LogPath = "W:\\Other\\SurvivalTools\\Launcher\\SurvivalTools\\x64\\Debug\\logs\\latest.log";
+	bool LogExsist = false;
+	std::ifstream LogFile;
+
+	while (!LogExsist && Work) {
+		LogFile.open(LogPath);
+		if (LogFile.is_open()) {
+			LogExsist = true;
+			LogFile.seekg(0, std::ios::end);
+		}
+		std::this_thread::sleep_for(std::chrono::milliseconds(100));
+	}
+
+	std::streampos endPos = LogFile.tellg();
+
+	while (Work) {
+		// Проверяем, изменился ли размер файла
+		LogFile.clear(); // Сбрасываем флаги ошибок
+		LogFile.seekg(0, std::ios::end);
+		std::streampos currentPos = LogFile.tellg();
+
+		if (currentPos < endPos) {
+			// Если файл уменьшился, значит, он был очищен или перезаписан
+			endPos = 0;
+			LogFile.clear();
+			LogFile.seekg(0, std::ios::beg);
+		}
+
+		if (currentPos > endPos) {
+			// Если файл увеличился, читаем новые строки
+			LogFile.seekg(endPos);
+			std::string line;
+			while (std::getline(LogFile, line)) {
+				std::cout << line << std::endl;
+			}
+			endPos = currentPos; // Обновляем позицию конца
+		}
+
+		std::this_thread::sleep_for(std::chrono::milliseconds(100));
+	}
+
+	if (LogFile.is_open()) {
+		LogFile.close();
+	}
+
+	std::cout << ":====================: End Log :====================:" << std::endl;
+}
 
 void RunTestMinecraft() {
 	std::string Nickname = "STDev";
@@ -149,7 +203,14 @@ void RunTestMinecraft() {
 	std::string ResultRunCommand = oss.str();
 	std::cout << "Result command:" << std::endl;
 	std::cout << ResultRunCommand << std::endl;
+	std::atomic<bool> MinecraftRunning(true);
+	std::thread MinecraftLogThread(ConnectMinecraftLog, std::ref(MinecraftRunning));
 	system(ResultRunCommand.c_str());
+	MinecraftRunning = false;
+
+	if (MinecraftLogThread.joinable()) {
+		MinecraftLogThread.join();
+	}
 }
 
 void TestLaunch(int argc, char* argv[]) {

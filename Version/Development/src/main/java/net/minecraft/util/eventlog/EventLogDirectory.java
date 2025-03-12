@@ -36,14 +36,14 @@ public class EventLogDirectory {
    private final Path root;
    private final String extension;
 
-   private EventLogDirectory(Path p_261546_, String p_261467_) {
-      this.root = p_261546_;
-      this.extension = p_261467_;
+   private EventLogDirectory(Path RootPath, String Extension) {
+      this.root = RootPath;
+      this.extension = Extension;
    }
 
-   public static EventLogDirectory open(Path p_261743_, String p_261659_) throws IOException {
-      Files.createDirectories(p_261743_);
-      return new EventLogDirectory(p_261743_, p_261659_);
+   public static EventLogDirectory open(Path RootPath, String Extension) throws IOException {
+      Files.createDirectories(RootPath);
+      return new EventLogDirectory(RootPath, Extension);
    }
 
    public EventLogDirectory.FileList listFiles() throws IOException {
@@ -68,7 +68,7 @@ public class EventLogDirectory {
                return new EventLogDirectory.RawFile(p_261985_, eventlogdirectory$fileid);
             }
 
-            if (s1.equals(this.extension + ".gz")) {
+            if (s1.equals(this.extension + COMPRESSED_EXTENSION)) {
                return new EventLogDirectory.CompressedFile(p_261985_, eventlogdirectory$fileid);
             }
          }
@@ -97,7 +97,7 @@ public class EventLogDirectory {
 
    private static void writeCompressed(ReadableByteChannel p_262066_, Path p_262054_) throws IOException {
       try (OutputStream outputstream = new GZIPOutputStream(Files.newOutputStream(p_262054_))) {
-         byte[] abyte = new byte[4096];
+         byte[] abyte = new byte[COMPRESS_BUFFER_SIZE];
          ByteBuffer bytebuffer = ByteBuffer.wrap(abyte);
 
          while(p_262066_.read(bytebuffer) >= 0) {
@@ -173,13 +173,8 @@ public class EventLogDirectory {
          }
       }
 
-      public String toString() {
-         return DATE_FORMATTER.format(this.date) + "-" + this.index;
-      }
-
-      public String toFileName(String p_261982_) {
-         return this + p_261982_;
-      }
+      public String toString() { return DATE_FORMATTER.format(this.date) + "-" + this.index; }
+      public String toFileName(String p_261982_) { return this + p_261982_; }
    }
 
    public static class FileList implements Iterable<EventLogDirectory.File> {
@@ -247,7 +242,7 @@ public class EventLogDirectory {
       }
 
       public EventLogDirectory.CompressedFile compress() throws IOException {
-         Path path = this.path.resolveSibling(this.path.getFileName().toString() + ".gz");
+         Path path = this.path.resolveSibling(this.path.getFileName().toString() + COMPRESSED_EXTENSION);
          EventLogDirectory.tryCompress(this.path, path);
          return new EventLogDirectory.CompressedFile(path, this.id);
       }

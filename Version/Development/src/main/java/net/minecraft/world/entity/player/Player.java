@@ -28,6 +28,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.protocol.game.ClientboundPlayerCrawl;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -66,6 +67,7 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Parrot;
@@ -118,23 +120,17 @@ public abstract class Player extends LivingEntity {
    private static final Logger LOGGER = LogUtils.getLogger();
    public static final HumanoidArm DEFAULT_MAIN_HAND = HumanoidArm.RIGHT;
    public static final int DEFAULT_MODEL_CUSTOMIZATION = 0;
-   public static final int MAX_HEALTH = 20;
-   public static final int SLEEP_DURATION = 100;
-   public static final int WAKE_UP_DURATION = 10;
-   public static final int ENDER_SLOT_OFFSET = 200;
-   public static final float CROUCH_BB_HEIGHT = 1.5F;
-   public static final float SWIMMING_BB_WIDTH = 0.6F;
-   public static final float SWIMMING_BB_HEIGHT = 0.6F;
-   public static final float DEFAULT_EYE_HEIGHT = 1.75F;
+   public static final int MAX_HEALTH           = 20;
+   public static final int SLEEP_DURATION       = 100;
+   public static final int WAKE_UP_DURATION     = 10;
+   public static final int ENDER_SLOT_OFFSET    = 200;
 
-   public static final EntityDimensions STANDING_DIMENSIONS = EntityDimensions.scalable(Entity.DEFAULT_BB_WIDTH, Entity.DEFAULT_BB_HEIGHT);
+   public static final EntityDimensions STANDING_DIMENSIONS = EntityDimensions.scalable(PlayerDimensions.BB_STANDING.x, PlayerDimensions.BB_STANDING.y);
    private static final Map<Pose, EntityDimensions> POSES = ImmutableMap.<Pose, EntityDimensions>builder()
            .put(Pose.STANDING, STANDING_DIMENSIONS)
            .put(Pose.SLEEPING, SLEEPING_DIMENSIONS)
-           .put(Pose.FALL_FLYING, EntityDimensions.scalable(0.6F, 0.6F))
-           .put(Pose.SWIMMING, EntityDimensions.scalable(SWIMMING_BB_WIDTH , SWIMMING_BB_HEIGHT))
-           .put(Pose.SPIN_ATTACK, EntityDimensions.scalable(0.6F, 0.6F))
-           .put(Pose.CROUCHING, EntityDimensions.scalable(0.6F, CROUCH_BB_HEIGHT))
+           .put(Pose.SWIMMING, EntityDimensions.scalable(PlayerDimensions.BB_SWIMMING.x, PlayerDimensions.BB_SWIMMING.y))
+           .put(Pose.CROUCHING, EntityDimensions.scalable(PlayerDimensions.BB_CROUCHING.x, PlayerDimensions.BB_CROUCHING.y))
            .put(Pose.DYING, EntityDimensions.fixed(0.2F, 0.2F)).build();
 
    private static final int FLY_ACHIEVEMENT_SPEED = 25;
@@ -174,6 +170,7 @@ public abstract class Player extends LivingEntity {
    private ItemStack lastItemInMainHand = ItemStack.EMPTY;
    private final ItemCooldowns cooldowns = this.createItemCooldowns();
    private Optional<GlobalPos> lastDeathLocation = Optional.empty();
+   public boolean crawl;
    @Nullable
    public FishingHook fishing;
    protected float hurtDir;
@@ -202,7 +199,7 @@ public abstract class Player extends LivingEntity {
    }
 
    public static AttributeSupplier.Builder createAttributes() {
-      return LivingEntity.createLivingAttributes().add(Attributes.ATTACK_DAMAGE, 1.0D).add(Attributes.MOVEMENT_SPEED, (double)0.1F).add(Attributes.ATTACK_SPEED).add(Attributes.LUCK);
+      return LivingEntity.createLivingAttributes().add(Attributes.ATTACK_DAMAGE, 1.0D).add(Attributes.MOVEMENT_SPEED, (double)0.1F).add(Attributes.SCALE, 1).add(Attributes.ATTACK_SPEED).add(Attributes.LUCK);
    }
 
    protected void defineSynchedData() {
@@ -222,11 +219,11 @@ public abstract class Player extends LivingEntity {
       }
 
       if (this.takeXpDelay > 0) {
-         --this.takeXpDelay;
+         this.takeXpDelay--;
       }
 
       if (this.isSleeping()) {
-         ++this.sleepCounter;
+         this.sleepCounter++;
          if (this.sleepCounter > 100) {
             this.sleepCounter = 100;
          }
@@ -235,7 +232,7 @@ public abstract class Player extends LivingEntity {
             this.stopSleepInBed(false, true);
          }
       } else if (this.sleepCounter > 0) {
-         ++this.sleepCounter;
+         this.sleepCounter++;
          if (this.sleepCounter >= 110) {
             this.sleepCounter = 0;
          }
@@ -272,8 +269,7 @@ public abstract class Player extends LivingEntity {
       if (d0 != this.getX() || d1 != this.getZ()) {
          this.setPos(d0, this.getY(), d1);
       }
-
-      ++this.attackStrengthTicker;
+      this.attackStrengthTicker++;
       ItemStack itemstack = this.getMainHandItem();
       if (!ItemStack.matches(this.lastItemInMainHand, itemstack)) {
          if (!ItemStack.isSameItem(this.lastItemInMainHand, itemstack)) {
@@ -283,7 +279,6 @@ public abstract class Player extends LivingEntity {
          this.lastItemInMainHand = itemstack.copy();
       }
 
-      this.turtleHelmetTick();
       this.cooldowns.tick();
       this.updatePlayerPose();
    }
@@ -305,14 +300,6 @@ public abstract class Player extends LivingEntity {
       return this.wasUnderwater;
    }
 
-   private void turtleHelmetTick() {
-      ItemStack itemstack = this.getItemBySlot(EquipmentSlot.HEAD);
-      if (itemstack.is(Items.TURTLE_HELMET) && !this.isEyeInFluid(FluidTags.WATER)) {
-         this.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 200, 0, false, false, true));
-      }
-
-   }
-
    protected ItemCooldowns createItemCooldowns() {
       return new ItemCooldowns();
    }
@@ -325,32 +312,32 @@ public abstract class Player extends LivingEntity {
       double d1 = this.getY() - this.yCloak;
       double d2 = this.getZ() - this.zCloak;
       double d3 = 10.0D;
-      if (d0 > 10.0D) {
+      if (d0 > d3) {
          this.xCloak = this.getX();
          this.xCloakO = this.xCloak;
       }
 
-      if (d2 > 10.0D) {
+      if (d2 > d3) {
          this.zCloak = this.getZ();
          this.zCloakO = this.zCloak;
       }
 
-      if (d1 > 10.0D) {
+      if (d1 > d3) {
          this.yCloak = this.getY();
          this.yCloakO = this.yCloak;
       }
 
-      if (d0 < -10.0D) {
+      if (d0 < -d3) {
          this.xCloak = this.getX();
          this.xCloakO = this.xCloak;
       }
 
-      if (d2 < -10.0D) {
+      if (d2 < -d3) {
          this.zCloak = this.getZ();
          this.zCloakO = this.zCloak;
       }
 
-      if (d1 < -10.0D) {
+      if (d1 < -d3) {
          this.yCloak = this.getY();
          this.yCloakO = this.yCloak;
       }
@@ -360,17 +347,24 @@ public abstract class Player extends LivingEntity {
       this.yCloak += d1 * 0.25D;
    }
 
+   public void setCrawl(boolean DoCrawl){
+      this.crawl = DoCrawl;
+      if (this instanceof ServerPlayer) {
+         ((ServerPlayer)this).connection.send(new ClientboundPlayerCrawl(DoCrawl));
+      }
+   }
+
+   public void doCrawl(){
+      this.setCrawl(!this.crawl);
+   }
+
    protected void updatePlayerPose() {
       if (this.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.SWIMMING)) {
          Pose pose;
-         if (this.isFallFlying()) {
-            pose = Pose.FALL_FLYING;
-         } else if (this.isSleeping()) {
+         if (this.isSleeping()) {
             pose = Pose.SLEEPING;
-         } else if (this.isSwimming()) {
+         } else if (this.crawl || this.isSwimming()) {
             pose = Pose.SWIMMING;
-         } else if (this.isAutoSpinAttack()) {
-            pose = Pose.SPIN_ATTACK;
          } else if (this.isShiftKeyDown() && !this.abilities.flying) {
             pose = Pose.CROUCHING;
          } else {
@@ -396,10 +390,6 @@ public abstract class Player extends LivingEntity {
       return this.level().noCollision(this, this.getDimensions(p_297636_).makeBoundingBox(this.position()).deflate(1.0E-7D));
    }
 
-   public int getPortalWaitTime() {
-      return this.abilities.invulnerable ? 1 : 80;
-   }
-
    protected SoundEvent getSwimSound() {
       return SoundEvents.PLAYER_SWIM;
    }
@@ -420,8 +410,7 @@ public abstract class Player extends LivingEntity {
       this.level().playSound(this, this.getX(), this.getY(), this.getZ(), p_36137_, this.getSoundSource(), p_36138_, p_36139_);
    }
 
-   public void playNotifySound(SoundEvent p_36140_, SoundSource p_36141_, float p_36142_, float p_36143_) {
-   }
+   public void playNotifySound(SoundEvent p_36140_, SoundSource p_36141_, float p_36142_, float p_36143_) {}
 
    public SoundSource getSoundSource() {
       return SoundSource.PLAYERS;
@@ -486,7 +475,7 @@ public abstract class Player extends LivingEntity {
 
    public void aiStep() {
       if (this.jumpTriggerTime > 0) {
-         --this.jumpTriggerTime;
+         this.jumpTriggerTime--;
       }
 
       if (this.level().getDifficulty() == Difficulty.PEACEFUL && this.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)) {
@@ -503,6 +492,7 @@ public abstract class Player extends LivingEntity {
       this.oBob = this.bob;
       super.aiStep();
       this.setSpeed((float)this.getAttributeValue(Attributes.MOVEMENT_SPEED));
+      this.setScale((float)this.getAttributeValue(Attributes.SCALE));
       float f;
       if (this.onGround() && !this.isDeadOrDying() && !this.isSwimming()) {
          f = Math.min(0.1F, (float)this.getDeltaMovement().horizontalDistance());
@@ -740,6 +730,7 @@ public abstract class Player extends LivingEntity {
       this.foodData.readAdditionalSaveData(p_36215_);
       this.abilities.loadSaveData(p_36215_);
       this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((double)this.abilities.getWalkingSpeed());
+      this.getAttribute(Attributes.SCALE).setBaseValue(this.abilities.scale);
       if (p_36215_.contains("EnderItems", 9)) {
          this.enderChestInventory.fromTag(p_36215_.getList("EnderItems", 10));
       }
@@ -1418,6 +1409,10 @@ public abstract class Player extends LivingEntity {
    public float getSpeed() {
       return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED);
    }
+   public float getScale() {
+      LogUtils.getLogger().info(this.getName().toString() + " -> " + (float)this.getAttributeValue(Attributes.SCALE));
+      return (float)this.getAttributeValue(Attributes.SCALE);
+   }
 
    public void checkMovementStatistics(double p_36379_, double p_36380_, double p_36381_) {
       if (!this.isPassenger()) {
@@ -1817,17 +1812,20 @@ public abstract class Player extends LivingEntity {
       return this.getGameProfile().getName();
    }
 
-   public float getStandingEyeHeight(Pose p_36259_, EntityDimensions p_36260_) {
-      switch (p_36259_) {
+   public float getStandingEyeHeight(Pose PlayerPose, EntityDimensions EDimension) {
+      float Result = PlayerDimensions.EH_STANDING;
+      switch (PlayerPose) {
          case SWIMMING:
-         case FALL_FLYING:
-         case SPIN_ATTACK:
-            return 0.4F;
+            Result = PlayerDimensions.EH_SWIMMING;
+            break;
          case CROUCHING:
-            return 1.27F;
+            Result = PlayerDimensions.EH_CROUCHING;
+            break;
          default:
-            return DEFAULT_EYE_HEIGHT;
+            Result = PlayerDimensions.EH_STANDING;
+            break;
       }
+      return Result * this.getScale();
    }
 
    protected void internalSetAbsorptionAmount(float p_301235_) {
@@ -1921,7 +1919,7 @@ public abstract class Player extends LivingEntity {
    }
 
    public EntityDimensions getDimensions(Pose SelectedPose) {
-      return POSES.getOrDefault(SelectedPose, STANDING_DIMENSIONS);
+      return POSES.getOrDefault(SelectedPose, STANDING_DIMENSIONS).scale(this.getScale());
    }
 
    public ImmutableList<Pose> getDismountPoses() {

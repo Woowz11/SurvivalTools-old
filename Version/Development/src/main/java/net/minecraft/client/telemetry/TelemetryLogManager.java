@@ -27,11 +27,11 @@ public class TelemetryLogManager implements AutoCloseable {
       this.directory = p_261728_;
    }
 
-   public static CompletableFuture<Optional<TelemetryLogManager>> open(Path p_262078_) {
+   public static CompletableFuture<Optional<TelemetryLogManager>> open(Path RootPath) {
       return CompletableFuture.supplyAsync(() -> {
          try {
-            EventLogDirectory eventlogdirectory = EventLogDirectory.open(p_262078_, ".json");
-            eventlogdirectory.listFiles().prune(LocalDate.now(), 7).compressAll();
+            EventLogDirectory eventlogdirectory = EventLogDirectory.open(RootPath, RAW_EXTENSION);
+            eventlogdirectory.listFiles().prune(LocalDate.now(), EXPIRY_DAYS).compressAll();
             return Optional.of(new TelemetryLogManager(eventlogdirectory));
          } catch (Exception exception) {
             LOGGER.error("Failed to create telemetry log manager", (Throwable)exception);

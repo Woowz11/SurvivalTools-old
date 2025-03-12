@@ -25,13 +25,13 @@ public class KeyMapping implements Comparable<KeyMapping> {
    public static final String CATEGORY_INTERFACE = "key.categories.ui";
    public static final String CATEGORY_CREATIVE = "key.categories.creative";
    private static final Map<String, Integer> CATEGORY_SORT_ORDER = Util.make(Maps.newHashMap(), (p_90845_) -> {
-      p_90845_.put("key.categories.movement", 1);
-      p_90845_.put("key.categories.gameplay", 2);
-      p_90845_.put("key.categories.inventory", 3);
-      p_90845_.put("key.categories.creative", 4);
-      p_90845_.put("key.categories.multiplayer", 5);
-      p_90845_.put("key.categories.ui", 6);
-      p_90845_.put("key.categories.misc", 7);
+      p_90845_.put(CATEGORY_MOVEMENT, 1);
+      p_90845_.put(CATEGORY_GAMEPLAY, 2);
+      p_90845_.put(CATEGORY_INVENTORY, 3);
+      p_90845_.put(CATEGORY_CREATIVE, 4);
+      p_90845_.put(CATEGORY_MULTIPLAYER, 5);
+      p_90845_.put(CATEGORY_INTERFACE, 6);
+      p_90845_.put(CATEGORY_MISC, 7);
    });
    private final String name;
    private final InputConstants.Key defaultKey;
@@ -90,13 +90,13 @@ public class KeyMapping implements Comparable<KeyMapping> {
 
    }
 
-   public KeyMapping(String p_90821_, int p_90822_, String p_90823_) {
-      this(p_90821_, InputConstants.Type.KEYSYM, p_90822_, p_90823_);
+   public KeyMapping(String p_90821_, int KeyIndex, String p_90823_) {
+      this(p_90821_, InputConstants.Type.KEYSYM, KeyIndex, p_90823_);
    }
 
-   public KeyMapping(String p_90825_, InputConstants.Type p_90826_, int p_90827_, String p_90828_) {
+   public KeyMapping(String p_90825_, InputConstants.Type p_90826_, int KeyIndex, String p_90828_) {
       this.name = p_90825_;
-      this.key = p_90826_.getOrCreate(p_90827_);
+      this.key = p_90826_.getOrCreate(KeyIndex);
       this.defaultKey = this.key;
       this.category = p_90828_;
       ALL.put(p_90825_, this);

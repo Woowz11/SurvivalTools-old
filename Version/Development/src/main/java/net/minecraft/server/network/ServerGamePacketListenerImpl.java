@@ -1340,6 +1340,9 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
                this.player.stopFallFlying();
             }
             break;
+         case DO_CRAWL:
+            this.player.doCrawl();
+            break;
          default:
             throw new IllegalArgumentException("Invalid client command!");
       }

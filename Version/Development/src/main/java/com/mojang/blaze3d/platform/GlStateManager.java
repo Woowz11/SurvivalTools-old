@@ -41,7 +41,7 @@ public class GlStateManager {
    private static final GlStateManager.StencilState STENCIL = new GlStateManager.StencilState();
    private static final GlStateManager.ScissorState SCISSOR = new GlStateManager.ScissorState();
    private static int activeTexture;
-   private static final GlStateManager.TextureState[] TEXTURES = IntStream.range(0, 12).mapToObj((p_157120_) -> {
+   private static final GlStateManager.TextureState[] TEXTURES = IntStream.range(0, TEXTURE_COUNT).mapToObj((p_157120_) -> {
       return new GlStateManager.TextureState();
    }).toArray((p_157122_) -> {
       return new GlStateManager.TextureState[p_157122_];
@@ -321,9 +321,9 @@ public class GlStateManager {
    public static void _glDeleteBuffers(int p_84497_) {
       RenderSystem.assertOnRenderThread();
       if (ON_LINUX) {
-         GL32C.glBindBuffer(34962, p_84497_);
-         GL32C.glBufferData(34962, 0L, 35048);
-         GL32C.glBindBuffer(34962, 0);
+         GL32C.glBindBuffer(GL20.GL_ARRAY_BUFFER, p_84497_);
+         GL32C.glBufferData(GL20.GL_ARRAY_BUFFER, 0L, GL20.GL_DYNAMIC_DRAW);
+         GL32C.glBindBuffer(GL20.GL_ARRAY_BUFFER, 0);
       }
 
       GL15.glDeleteBuffers(p_84497_);
@@ -396,7 +396,7 @@ public class GlStateManager {
 
    public static int getBoundFramebuffer() {
       RenderSystem.assertOnRenderThread();
-      return _getInteger(36006);
+      return _getInteger(GL30.GL_FRAMEBUFFER_BINDING);
    }
 
    public static void glActiveTexture(int p_84515_) {
@@ -556,7 +556,7 @@ public class GlStateManager {
       RenderSystem.assertOnRenderThreadOrInit();
       if (p_84545_ != TEXTURES[activeTexture].binding) {
          TEXTURES[activeTexture].binding = p_84545_;
-         GL11.glBindTexture(3553, p_84545_);
+         GL11.glBindTexture(GL20.GL_TEXTURE_2D, p_84545_);
       }
 
    }
@@ -589,11 +589,11 @@ public class GlStateManager {
    private static void _upload(int p_287672_, int p_287577_, int p_287618_, int p_287777_, int p_287707_, NativeImage.Format p_287692_, IntBuffer p_287674_, Consumer<IntBuffer> p_287588_) {
       try {
          RenderSystem.assertOnRenderThreadOrInit();
-         _pixelStore(3314, p_287777_);
-         _pixelStore(3316, 0);
-         _pixelStore(3315, 0);
+         _pixelStore(GL20.GL_UNPACK_ROW_LENGTH, p_287777_);
+         _pixelStore(GL20.GL_UNPACK_SKIP_PIXELS, 0);
+         _pixelStore(GL20.GL_UNPACK_SKIP_ROWS, 0);
          p_287692_.setUnpackPixelStoreState();
-         GL11.glTexSubImage2D(3553, p_287672_, p_287577_, p_287618_, p_287777_, p_287707_, p_287692_.glFormat(), 5121, p_287674_);
+         GL11.glTexSubImage2D(GL20.GL_TEXTURE_2D, p_287672_, p_287577_, p_287618_, p_287777_, p_287707_, p_287692_.glFormat(), 5121, p_287674_);
       } finally {
          p_287588_.accept(p_287674_);
       }
@@ -739,6 +739,10 @@ public class GlStateManager {
    public static int _getInteger(int p_84093_) {
       RenderSystem.assertOnRenderThreadOrInit();
       return GL11.glGetInteger(p_84093_);
+   }
+
+   static{
+      GL20.glEnable(GL32C.GL_DEPTH_CLAMP);
    }
 
    @OnlyIn(Dist.CLIENT)

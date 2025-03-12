@@ -10,6 +10,7 @@ public class Abilities {
    public boolean mayBuild = true;
    private float flyingSpeed = 0.05F;
    private float walkingSpeed = 0.1F;
+   public float scale = 1;
 
    public void addSaveData(CompoundTag p_35946_) {
       CompoundTag compoundtag = new CompoundTag();
@@ -20,6 +21,7 @@ public class Abilities {
       compoundtag.putBoolean("mayBuild", this.mayBuild);
       compoundtag.putFloat("flySpeed", this.flyingSpeed);
       compoundtag.putFloat("walkSpeed", this.walkingSpeed);
+      compoundtag.putFloat("scale", this.scale);
       p_35946_.put("abilities", compoundtag);
    }
 
@@ -34,6 +36,8 @@ public class Abilities {
             this.flyingSpeed = compoundtag.getFloat("flySpeed");
             this.walkingSpeed = compoundtag.getFloat("walkSpeed");
          }
+
+         this.scale = compoundtag.getFloat("scale");
 
          if (compoundtag.contains("mayBuild", 1)) {
             this.mayBuild = compoundtag.getBoolean("mayBuild");

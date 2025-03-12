@@ -666,10 +666,10 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    public void updateTitle() {this.window.setTitle(this.createTitle()); }
 
    private String createTitle() {
-      String Result = "SurvivalTools" + (SurvivalTools.Dev ? "-Dev" : "") + (SurvivalTools.DebugVersion ? "-Debug" : "") + " (ALPHA TEST)";
+      String Result = "SurvivalTools" + (SurvivalTools.Dev ? "-Dev" : "") + (SurvivalTools.DebugVersion ? "-Debug" : "") + " " + SurvivalTools.Version;
 
       if(SurvivalTools.DebugVersion){
-         Result += " | fps: " + this.getFps() + " | cpu: " + this.gpuUtilization + "%";
+         Result += " | name: " + this.user.getName() + " | fps: " + this.getFps() + " | cpu: " + this.gpuUtilization + "%";
       }
 
       return Result;
@@ -1965,6 +1965,10 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
 
       if (this.options.keyUse.isDown() && this.rightClickDelay == 0 && !this.player.isUsingItem()) {
          this.startUseItem();
+      }
+
+      if (this.options.keyCrawl.consumeClick()){
+         this.player.sendCrawl();
       }
 
       this.continueAttack(this.screen == null && !flag2 && this.options.keyAttack.isDown() && this.mouseHandler.isMouseGrabbed());

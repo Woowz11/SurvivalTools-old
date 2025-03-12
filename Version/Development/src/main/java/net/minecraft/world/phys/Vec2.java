@@ -14,9 +14,9 @@ public class Vec2 {
    public final float x;
    public final float y;
 
-   public Vec2(float p_82474_, float p_82475_) {
-      this.x = p_82474_;
-      this.y = p_82475_;
+   public Vec2(float x, float y) {
+      this.x = x;
+      this.y = y;
    }
 
    public Vec2 scale(float p_165904_) {

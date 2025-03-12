@@ -172,8 +172,6 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
    protected Vec3 stuckSpeedMultiplier = Vec3.ZERO;
    @Nullable
    private Entity.RemovalReason removalReason;
-   public static final float DEFAULT_BB_WIDTH = 0.6F;
-   public static final float DEFAULT_BB_HEIGHT = 2F;
    public float walkDistO;
    public float walkDist;
    public float moveDist;

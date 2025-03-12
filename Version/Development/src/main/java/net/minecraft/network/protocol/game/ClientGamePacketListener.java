@@ -103,6 +103,8 @@ public interface ClientGamePacketListener extends ClientPongPacketListener, Clie
 
    void handleSetEntityMotion(ClientboundSetEntityMotionPacket p_131434_);
 
+   //void handlePlayerCrawl(ClientboundPlayerCrawl CbPlayerCrawl);
+
    void handleSetEquipment(ClientboundSetEquipmentPacket p_131435_);
 
    void handleSetExperience(ClientboundSetExperiencePacket p_131436_);

@@ -224,8 +224,7 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
       return 0.0F;
    }
 
-   protected void scale(T p_115314_, PoseStack p_115315_, float p_115316_) {
-   }
+   protected void scale(T Target, PoseStack Pose, float ScaleValue) {}
 
    protected boolean shouldShowName(T p_115333_) {
       double d0 = this.entityRenderDispatcher.distanceToSqr(p_115333_);

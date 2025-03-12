@@ -81,6 +81,7 @@ import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.PlayerDimensions;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.AxeItem;
@@ -152,7 +153,7 @@ public abstract class LivingEntity extends Entity implements Attackable {
    private static final EntityDataAccessor<Integer> DATA_STINGER_COUNT_ID = SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Optional<BlockPos>> SLEEPING_POS_ID = SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
    protected static final float DEFAULT_EYE_HEIGHT = 1.74F;
-   protected static final EntityDimensions SLEEPING_DIMENSIONS = EntityDimensions.fixed(0.2F, 0.2F);
+   protected static final EntityDimensions SLEEPING_DIMENSIONS = EntityDimensions.fixed(PlayerDimensions.BB_SLEEPING.x, PlayerDimensions.BB_SLEEPING.y);
    public static final float EXTRA_RENDER_CULLING_SIZE_WITH_BIG_HAT = 0.5F;
    private static final int MAX_HEAD_ROTATION_RELATIVE_TO_BODY = 50;
    private final AttributeMap attributes;
@@ -211,6 +212,7 @@ public abstract class LivingEntity extends Entity implements Attackable {
    private LivingEntity lastHurtMob;
    private int lastHurtMobTimestamp;
    private float speed;
+   private float scale;
    private int noJumpDelay;
    private float absorptionAmount;
    protected ItemStack useItem = ItemStack.EMPTY;
@@ -273,7 +275,7 @@ public abstract class LivingEntity extends Entity implements Attackable {
    }
 
    public static AttributeSupplier.Builder createLivingAttributes() {
-      return AttributeSupplier.builder().add(Attributes.MAX_HEALTH).add(Attributes.KNOCKBACK_RESISTANCE).add(Attributes.MOVEMENT_SPEED).add(Attributes.ARMOR).add(Attributes.ARMOR_TOUGHNESS).add(Attributes.MAX_ABSORPTION);
+      return AttributeSupplier.builder().add(Attributes.MAX_HEALTH).add(Attributes.KNOCKBACK_RESISTANCE).add(Attributes.MOVEMENT_SPEED).add(Attributes.SCALE).add(Attributes.ARMOR).add(Attributes.ARMOR_TOUGHNESS).add(Attributes.MAX_ABSORPTION);
    }
 
    protected void checkFallDamage(double p_20990_, boolean p_20991_, BlockState p_20992_, BlockPos p_20993_) {
@@ -523,20 +525,20 @@ public abstract class LivingEntity extends Entity implements Attackable {
       this.tryAddSoulSpeed();
    }
 
-   public boolean isBaby() {
-      return false;
-   }
+   public boolean isBaby() { return false; }
 
-   public float getScale() {
-      return this.isBaby() ? 0.5F : 1.0F;
-   }
+   public float getSpeed() { return this.speed; }
+   public void setSpeed(float NewSpeed) { this.speed = NewSpeed; }
+
+   public float getScale() { return this.scale; }
+   public void setScale(float NewScale) { this.scale = NewScale; this.refreshDimensions(); }
 
    protected boolean isAffectedByFluids() {
       return true;
    }
 
    protected void tickDeath() {
-      ++this.deathTime;
+      this.deathTime++;
       if (this.deathTime >= 20 && !this.level().isClientSide() && !this.isRemoved()) {
          this.level().broadcastEntityEvent(this, (byte)60);
          this.remove(Entity.RemovalReason.KILLED);
@@ -1827,7 +1829,11 @@ public abstract class LivingEntity extends Entity implements Attackable {
    }
 
    public double getAttributeValue(Attribute p_21134_) {
-      return this.getAttributes().getValue(p_21134_);
+      if (this.getAttributes() != null) {
+         return this.getAttributes().getValue(p_21134_);
+      }else{
+         return 1;
+      }
    }
 
    public double getAttributeBaseValue(Holder<Attribute> p_248605_) {
@@ -2221,14 +2227,6 @@ public abstract class LivingEntity extends Entity implements Attackable {
 
    protected float getFlyingSpeed() {
       return this.getControllingPassenger() instanceof Player ? this.getSpeed() * 0.1F : 0.02F;
-   }
-
-   public float getSpeed() {
-      return this.speed;
-   }
-
-   public void setSpeed(float p_21320_) {
-      this.speed = p_21320_;
    }
 
    public boolean doHurtTarget(Entity p_20970_) {
