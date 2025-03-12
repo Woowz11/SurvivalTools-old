@@ -27,17 +27,17 @@ public class VanillaPackResources implements PackResources {
    private final List<Path> rootPaths;
    private final Map<PackType, List<Path>> pathsForType;
 
-   VanillaPackResources(BuiltInMetadata p_249743_, Set<String> p_250468_, List<Path> p_248798_, Map<PackType, List<Path>> p_251106_) {
-      this.metadata = p_249743_;
-      this.namespaces = p_250468_;
-      this.rootPaths = p_248798_;
-      this.pathsForType = p_251106_;
+   VanillaPackResources(BuiltInMetadata PackMcmeta, Set<String> Namespaces, List<Path> RootPaths, Map<PackType, List<Path>> PackResources) {
+      this.metadata = PackMcmeta;
+      this.namespaces = Namespaces;
+      this.rootPaths = RootPaths;
+      this.pathsForType = PackResources;
    }
 
    @Nullable
-   public IoSupplier<InputStream> getRootResource(String... p_250530_) {
-      FileUtil.validatePath(p_250530_);
-      List<String> list = List.of(p_250530_);
+   public IoSupplier<InputStream> getRootResource(String... Path) {
+      FileUtil.validatePath(Path);
+      List<String> list = List.of(Path);
 
       for(Path path : this.rootPaths) {
          Path path1 = FileUtil.resolvePath(path, list);
@@ -51,10 +51,10 @@ public class VanillaPackResources implements PackResources {
 
    public void listRawPaths(PackType p_252103_, ResourceLocation p_250441_, Consumer<Path> p_251968_) {
       FileUtil.decomposePath(p_250441_.getPath()).get().ifLeft((p_248238_) -> {
-         String s = p_250441_.getNamespace();
+         String Namespace = p_250441_.getNamespace();
 
          for(Path path : this.pathsForType.get(p_252103_)) {
-            Path path1 = path.resolve(s);
+            Path path1 = path.resolve(Namespace);
             p_251968_.accept(FileUtil.resolvePath(path1, p_248238_));
          }
 
@@ -96,20 +96,19 @@ public class VanillaPackResources implements PackResources {
    }
 
    @Nullable
-   public IoSupplier<InputStream> getResource(PackType p_250512_, ResourceLocation p_251554_) {
-      return FileUtil.decomposePath(p_251554_.getPath()).get().map((p_248224_) -> {
-         String s = p_251554_.getNamespace();
+   public IoSupplier<InputStream> getResource(PackType PackType_, ResourceLocation RLocation) {
+      return FileUtil.decomposePath(RLocation.getPath()).get().map((FilePath) -> {
+         String Namespace = RLocation.getNamespace();
 
-         for(Path path : this.pathsForType.get(p_250512_)) {
-            Path path1 = FileUtil.resolvePath(path.resolve(s), p_248224_);
+         for(Path path : this.pathsForType.get(PackType_)) {
+            Path path1 = FileUtil.resolvePath(path.resolve(Namespace), FilePath);
             if (Files.exists(path1) && PathPackResources.validatePath(path1)) {
                return IoSupplier.create(path1);
             }
          }
-
          return null;
       }, (p_248230_) -> {
-         LOGGER.error("Invalid path {}: {}", p_251554_, p_248230_.message());
+         LOGGER.error("Invalid path {}: {}", RLocation, p_248230_.message());
          return null;
       });
    }
@@ -120,9 +119,9 @@ public class VanillaPackResources implements PackResources {
 
    @Nullable
    public <T> T getMetadataSection(MetadataSectionSerializer<T> p_10333_) {
-      IoSupplier<InputStream> iosupplier = this.getRootResource("pack.mcmeta");
-      if (iosupplier != null) {
-         try (InputStream inputstream = iosupplier.get()) {
+      IoSupplier<InputStream> PackMcmeta = this.getRootResource(PackResources.PACK_META);
+      if (PackMcmeta != null) {
+         try (InputStream inputstream = PackMcmeta.get()) {
             T t = AbstractPackResources.getMetadataFromStream(p_10333_, inputstream);
             if (t != null) {
                return t;

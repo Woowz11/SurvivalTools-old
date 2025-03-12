@@ -129,13 +129,13 @@ public final class Window implements AutoCloseable {
 
    }
 
-   public void setIcon(PackResources p_281860_, IconSet p_282155_) throws IOException {
+   public void setIcon(PackResources VanillaResourcePack, IconSet Icons) throws IOException {
       RenderSystem.assertInInitPhase();
       int i = GLFW.glfwGetPlatform();
       switch (i) {
          case 393217:
          case 393220:
-            List<IoSupplier<InputStream>> list = p_282155_.getStandardIcons(p_281860_);
+            List<IoSupplier<InputStream>> list = Icons.getStandardIcons(VanillaResourcePack);
             List<ByteBuffer> list1 = new ArrayList<>(list.size());
 
             try (MemoryStack memorystack = MemoryStack.stackPush()) {
@@ -159,7 +159,7 @@ public final class Window implements AutoCloseable {
                list1.forEach(MemoryUtil::memFree);
             }
          case 393218:
-            MacosUtil.loadIcon(p_282155_.getMacIcon(p_281860_));
+            MacosUtil.loadIcon(Icons.getMacIcon(VanillaResourcePack));
          case 393219:
          case 393221:
             break;

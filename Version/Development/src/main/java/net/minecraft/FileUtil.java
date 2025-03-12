@@ -1,5 +1,6 @@
 package net.minecraft;
 
+import com.mojang.logging.LogUtils;
 import com.mojang.serialization.DataResult;
 import java.io.File;
 import java.io.IOException;
@@ -38,15 +39,15 @@ public class FileUtil {
          j = Integer.parseInt(matcher.group("count"));
       }
 
-      if (p_133732_.length() > 255 - p_133733_.length()) {
-         p_133732_ = p_133732_.substring(0, 255 - p_133733_.length());
+      if (p_133732_.length() > MAX_FILE_NAME - p_133733_.length()) {
+         p_133732_ = p_133732_.substring(0, MAX_FILE_NAME - p_133733_.length());
       }
 
       while(true) {
          String s = p_133732_;
          if (j != 0) {
             String s1 = " (" + j + ")";
-            int i = 255 - s1.length();
+            int i = MAX_FILE_NAME - s1.length();
             if (p_133732_.length() > i) {
                s = p_133732_.substring(0, i);
             }
@@ -156,26 +157,25 @@ public class FileUtil {
       }
    }
 
-   public static Path resolvePath(Path p_251522_, List<String> p_251495_) {
-      int i = p_251495_.size();
+   public static Path resolvePath(Path BasePath, List<String> TargetPath) {
+      int PathCountFolders = TargetPath.size();
       Path path;
-      switch (i) {
+      switch (PathCountFolders) {
          case 0:
-            path = p_251522_;
+            path = BasePath;
             break;
          case 1:
-            path = p_251522_.resolve(p_251495_.get(0));
+            path = BasePath.resolve(TargetPath.get(0));
             break;
          default:
-            String[] astring = new String[i - 1];
+            String[] astring = new String[PathCountFolders - 1];
 
-            for(int j = 1; j < i; ++j) {
-               astring[j - 1] = p_251495_.get(j);
+            for(int j = 1; j < PathCountFolders; ++j) {
+               astring[j - 1] = TargetPath.get(j);
             }
 
-            path = p_251522_.resolve(p_251522_.getFileSystem().getPath(p_251495_.get(0), astring));
+            path = BasePath.resolve(BasePath.getFileSystem().getPath(TargetPath.get(0), astring));
       }
-
       return path;
    }
 

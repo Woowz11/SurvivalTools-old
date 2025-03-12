@@ -11,27 +11,18 @@ import net.minecraft.server.packs.resources.IoSupplier;
 
 public interface PackResources extends AutoCloseable {
    String METADATA_EXTENSION = ".mcmeta";
-   String PACK_META = "pack.mcmeta";
+   String PACK_META = "pack" + METADATA_EXTENSION;
 
    @Nullable
-   IoSupplier<InputStream> getRootResource(String... p_252049_);
-
+   IoSupplier<InputStream> getRootResource(String... Path);
    @Nullable
-   IoSupplier<InputStream> getResource(PackType p_215339_, ResourceLocation p_249034_);
-
+   IoSupplier<InputStream> getResource(PackType PType, ResourceLocation RL);
    void listResources(PackType p_10289_, String p_251379_, String p_251932_, PackResources.ResourceOutput p_249347_);
-
    Set<String> getNamespaces(PackType p_10283_);
-
    @Nullable
    <T> T getMetadataSection(MetadataSectionSerializer<T> p_10291_) throws IOException;
-
    String packId();
-
-   default boolean isBuiltin() {
-      return false;
-   }
-
+   default boolean isBuiltin() { return false; }
    void close();
 
    @FunctionalInterface

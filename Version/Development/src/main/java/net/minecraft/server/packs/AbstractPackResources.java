@@ -25,11 +25,11 @@ public abstract class AbstractPackResources implements PackResources {
 
    @Nullable
    public <T> T getMetadataSection(MetadataSectionSerializer<T> p_10213_) throws IOException {
-      IoSupplier<InputStream> iosupplier = this.getRootResource(new String[]{"pack.mcmeta"});
-      if (iosupplier == null) {
+      IoSupplier<InputStream> PackMcmeta = this.getRootResource(new String[]{PackResources.PACK_META});
+      if (PackMcmeta == null) {
          return (T)null;
       } else {
-         try (InputStream inputstream = iosupplier.get()) {
+         try (InputStream inputstream = PackMcmeta.get()) {
             return getMetadataFromStream(p_10213_, inputstream);
          }
       }

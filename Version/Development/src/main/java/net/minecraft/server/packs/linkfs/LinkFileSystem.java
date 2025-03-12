@@ -100,7 +100,7 @@ public class LinkFileSystem extends FileSystem {
 
          for(String s1 : PATH_SPLITTER.split(s)) {
             if (s1.isEmpty()) {
-               throw new IllegalArgumentException("Empty paths not allowed");
+               throw new IllegalArgumentException("Пустые пути запрещены!");
             }
 
             linkfspath = new LinkFSPath(this, s1, linkfspath, PathContents.RELATIVE);

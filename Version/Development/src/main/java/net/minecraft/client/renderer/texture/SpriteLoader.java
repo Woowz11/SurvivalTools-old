@@ -57,7 +57,8 @@ public class SpriteLoader {
          j = Math.min(j, Math.min(spritecontents.width(), spritecontents.height()));
          int l = Math.min(Integer.lowestOneBit(spritecontents.width()), Integer.lowestOneBit(spritecontents.height()));
          if (l < k) {
-            LOGGER.warn("Texture {} with size {}x{} limits mip level from {} to {}", spritecontents.name(), spritecontents.width(), spritecontents.height(), Mth.log2(k), Mth.log2(l));
+            /* Бесит ошибка, по этому я её снёс нахуй) */
+            //LOGGER.warn("Texture {} with size {}x{} limits mip level from {} to {}", spritecontents.name(), spritecontents.width(), spritecontents.height(), Mth.log2(k), Mth.log2(l));
             k = l;
          }
 

@@ -28,8 +28,7 @@ import org.slf4j.Logger;
 
 public class VanillaPackResourcesBuilder {
    private static final Logger LOGGER = LogUtils.getLogger();
-   public static Consumer<VanillaPackResourcesBuilder> developmentConfig = (p_251787_) -> {
-   };
+   public static Consumer<VanillaPackResourcesBuilder> developmentConfig = (p_251787_) -> {};
    private static final Map<PackType, Path> ROOT_DIR_BY_TYPE = Util.make(() -> {
       synchronized(VanillaPackResources.class) {
          ImmutableMap.Builder<PackType, Path> builder = ImmutableMap.builder();
@@ -79,21 +78,20 @@ public class VanillaPackResourcesBuilder {
       return Paths.get(p_248652_);
    }
 
-   private boolean validateDirPath(Path p_249112_) {
-      if (!Files.exists(p_249112_)) {
+   private boolean validateDirPath(Path DirPath) {
+      if (!Files.exists(DirPath)) {
          return false;
-      } else if (!Files.isDirectory(p_249112_)) {
-         throw new IllegalArgumentException("Path " + p_249112_.toAbsolutePath() + " is not directory");
+      } else if (!Files.isDirectory(DirPath)) {
+         throw new IllegalArgumentException("Path " + DirPath.toAbsolutePath() + " is not directory");
       } else {
          return true;
       }
    }
 
-   private void pushRootPath(Path p_251084_) {
-      if (this.validateDirPath(p_251084_)) {
-         this.rootPaths.add(p_251084_);
+   private void pushRootPath(Path RootPath) {
+      if (this.validateDirPath(RootPath)) {
+         this.rootPaths.add(RootPath);
       }
-
    }
 
    private void pushPathForType(PackType p_250073_, Path p_252259_) {
@@ -102,7 +100,6 @@ public class VanillaPackResourcesBuilder {
             return new LinkedHashSet();
          }).add(p_252259_);
       }
-
    }
 
    public VanillaPackResourcesBuilder pushJarResources() {
@@ -171,14 +168,14 @@ public class VanillaPackResourcesBuilder {
    }
 
    public VanillaPackResources build() {
-      Map<PackType, List<Path>> map = new EnumMap<>(PackType.class);
+      Map<PackType, List<Path>> PackResources = new EnumMap<>(PackType.class);
 
       for(PackType packtype : PackType.values()) {
          List<Path> list = copyAndReverse(this.pathsForType.getOrDefault(packtype, Set.of()));
-         map.put(packtype, list);
+         PackResources.put(packtype, list);
       }
 
-      return new VanillaPackResources(this.metadata, Set.copyOf(this.namespaces), copyAndReverse(this.rootPaths), map);
+      return new VanillaPackResources(this.metadata, Set.copyOf(this.namespaces), copyAndReverse(this.rootPaths), PackResources);
    }
 
    private static List<Path> copyAndReverse(Collection<Path> p_252072_) {

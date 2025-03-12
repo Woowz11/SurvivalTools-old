@@ -1,0 +1,14 @@
+{
+    "language": {
+		"ru_ru": {
+            "name": "Русский",
+            "region": "Россия",
+            "bidirectional": false
+        },
+        "en_us": {
+            "name": "English",
+            "region": "US",
+            "bidirectional": false
+        }
+    }
+}

@@ -13,7 +13,9 @@ import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import net.minecraft.client.resources.metadata.language.LanguageMetadataSection;
 import net.minecraft.locale.Language;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.api.distmarker.Dist;
@@ -23,44 +25,43 @@ import org.slf4j.Logger;
 @OnlyIn(Dist.CLIENT)
 public class LanguageManager implements ResourceManagerReloadListener {
    private static final Logger LOGGER = LogUtils.getLogger();
-   private static final LanguageInfo DEFAULT_LANGUAGE = new LanguageInfo("US", "English", false);
-   private Map<String, LanguageInfo> languages = ImmutableMap.of("en_us", DEFAULT_LANGUAGE);
+   private static final LanguageInfo DEFAULT_LANGUAGE = new LanguageInfo("Россия", "Русский", false);
+   private Map<String, LanguageInfo> languages = ImmutableMap.of("ru_ru", DEFAULT_LANGUAGE);
    private String currentCode;
 
    public LanguageManager(String p_118971_) {
       this.currentCode = p_118971_;
    }
 
-   private static Map<String, LanguageInfo> extractLanguages(Stream<PackResources> p_118982_) {
+   private static Map<String, LanguageInfo> extractLanguages(Stream<PackResources> ResourcePacks) {
       Map<String, LanguageInfo> map = Maps.newHashMap();
-      p_118982_.forEach((p_264712_) -> {
+      ResourcePacks.forEach((ResourcePack) -> {
          try {
-            LanguageMetadataSection languagemetadatasection = p_264712_.getMetadataSection(LanguageMetadataSection.TYPE);
-            if (languagemetadatasection != null) {
-               languagemetadatasection.languages().forEach(map::putIfAbsent);
+            LanguageMetadataSection LanguageMetadataSection_ = ResourcePack.getMetadataSection(LanguageMetadataSection.TYPE);
+            if (LanguageMetadataSection_ != null) {
+               LanguageMetadataSection_.languages().forEach(map::putIfAbsent);
             }
          } catch (IOException | RuntimeException runtimeexception) {
-            LOGGER.warn("Unable to parse language metadata section of resourcepack: {}", p_264712_.packId(), runtimeexception);
+            LOGGER.warn("Не получилось получить информацию о языках в ресурс паке: " + ResourcePack.packId(), runtimeexception);
          }
-
       });
       return ImmutableMap.copyOf(map);
    }
 
-   public void onResourceManagerReload(ResourceManager p_118973_) {
-      this.languages = extractLanguages(p_118973_.listPacks());
+   public void onResourceManagerReload(ResourceManager RM) {
+      this.languages = extractLanguages(RM.listPacks());
       List<String> list = new ArrayList<>(2);
-      boolean flag = DEFAULT_LANGUAGE.bidirectional();
-      list.add("en_us");
-      if (!this.currentCode.equals("en_us")) {
+      boolean Bidirectional = DEFAULT_LANGUAGE.bidirectional();
+      list.add("ru_ru");
+      if (!this.currentCode.equals("ru_ru")) {
          LanguageInfo languageinfo = this.languages.get(this.currentCode);
          if (languageinfo != null) {
             list.add(this.currentCode);
-            flag = languageinfo.bidirectional();
+            Bidirectional = languageinfo.bidirectional();
          }
       }
 
-      ClientLanguage clientlanguage = ClientLanguage.loadFrom(p_118973_, list, flag);
+      ClientLanguage clientlanguage = ClientLanguage.loadFrom(RM, list, Bidirectional);
       I18n.setLanguage(clientlanguage);
       Language.inject(clientlanguage);
    }

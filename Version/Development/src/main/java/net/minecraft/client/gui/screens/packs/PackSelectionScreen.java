@@ -262,14 +262,14 @@ public class PackSelectionScreen extends Screen {
 
    private ResourceLocation loadPackIcon(TextureManager p_100017_, Pack p_100018_) {
       try (PackResources packresources = p_100018_.open()) {
-         IoSupplier<InputStream> iosupplier = packresources.getRootResource("pack.png");
-         if (iosupplier == null) {
+         IoSupplier<InputStream> PackIcon = packresources.getRootResource("pack.png");
+         if (PackIcon == null) {
             return DEFAULT_ICON;
          } else {
             String s = p_100018_.getId();
             ResourceLocation resourcelocation = new ResourceLocation("minecraft", "pack/" + Util.sanitizeName(s, ResourceLocation::validPathChar) + "/" + Hashing.sha1().hashUnencodedChars(s) + "/icon");
 
-            try (InputStream inputstream = iosupplier.get()) {
+            try (InputStream inputstream = PackIcon.get()) {
                NativeImage nativeimage = NativeImage.read(inputstream);
                p_100017_.register(resourcelocation, new DynamicTexture(nativeimage));
                return resourcelocation;
