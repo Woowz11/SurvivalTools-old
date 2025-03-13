@@ -12,6 +12,7 @@ public abstract class EntityModel<T extends Entity> extends Model {
    public float attackTime;
    public boolean riding;
    public boolean young = true;
+   public boolean firstPerson = false;
 
    protected EntityModel() {
       this(RenderType::entityCutoutNoCull);

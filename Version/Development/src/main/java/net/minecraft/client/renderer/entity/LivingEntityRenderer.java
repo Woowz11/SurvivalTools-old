@@ -51,6 +51,7 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
       this.model.attackTime = this.getAttackAnim(Target, dt);
       this.model.riding = Target.isPassenger();
       this.model.young = Target.isBaby();
+      this.model.firstPerson = this.FirstPersonRender;
       float f = Mth.rotLerp(dt, Target.yBodyRotO, Target.yBodyRot);
       float f1 = Mth.rotLerp(dt, Target.yHeadRotO, Target.yHeadRot);
       float f2 = f1 - f;

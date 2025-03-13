@@ -852,20 +852,20 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
       this.cullingFrustum.prepare(d0, d1, d2);
    }
 
-   public void renderLevel(PoseStack p_109600_, float p_109601_, long p_109602_, boolean p_109603_, Camera p_109604_, GameRenderer p_109605_, LightTexture p_109606_, Matrix4f p_254120_) {
-      RenderSystem.setShaderGameTime(this.level.getGameTime(), p_109601_);
-      this.blockEntityRenderDispatcher.prepare(this.level, p_109604_, this.minecraft.hitResult);
-      this.entityRenderDispatcher.prepare(this.level, p_109604_, this.minecraft.crosshairPickEntity);
+   public void renderLevel(PoseStack PoseS, float DeltaTime, long p_109602_, boolean p_109603_, Camera Cam, GameRenderer p_109605_, LightTexture p_109606_, Matrix4f p_254120_) {
+      RenderSystem.setShaderGameTime(this.level.getGameTime(), DeltaTime);
+      this.blockEntityRenderDispatcher.prepare(this.level, Cam, this.minecraft.hitResult);
+      this.entityRenderDispatcher.prepare(this.level, Cam, this.minecraft.crosshairPickEntity);
       ProfilerFiller profilerfiller = this.level.getProfiler();
       profilerfiller.popPush("light_update_queue");
       this.level.pollLightUpdates();
       profilerfiller.popPush("light_updates");
       this.level.getChunkSource().getLightEngine().runLightUpdates();
-      Vec3 vec3 = p_109604_.getPosition();
+      Vec3 vec3 = Cam.getPosition();
       double d0 = vec3.x();
       double d1 = vec3.y();
       double d2 = vec3.z();
-      Matrix4f matrix4f = p_109600_.last().pose();
+      Matrix4f matrix4f = PoseS.last().pose();
       profilerfiller.popPush("culling");
       boolean flag = this.capturedFrustum != null;
       Frustum frustum;
@@ -883,30 +883,30 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
       }
 
       profilerfiller.popPush("clear");
-      FogRenderer.setupColor(p_109604_, p_109601_, this.minecraft.level, this.minecraft.options.getEffectiveRenderDistance(), p_109605_.getDarkenWorldAmount(p_109601_));
+      FogRenderer.setupColor(Cam, DeltaTime, this.minecraft.level, this.minecraft.options.getEffectiveRenderDistance(), p_109605_.getDarkenWorldAmount(DeltaTime));
       FogRenderer.levelFogColor();
       RenderSystem.clear(16640, Minecraft.ON_OSX);
       float fx1 = p_109605_.getRenderDistance();
       boolean flag1 = this.minecraft.level.effects().isFoggyAt(Mth.floor(d0), Mth.floor(d1)) || this.minecraft.gui.getBossOverlay().shouldCreateWorldFog();
       profilerfiller.popPush("sky");
       RenderSystem.setShader(GameRenderer::getPositionShader);
-      this.renderSky(p_109600_, p_254120_, p_109601_, p_109604_, flag1, () -> {
-         FogRenderer.setupFog(p_109604_, FogRenderer.FogMode.FOG_SKY, fx1, flag1, p_109601_);
+      this.renderSky(PoseS, p_254120_, DeltaTime, Cam, flag1, () -> {
+         FogRenderer.setupFog(Cam, FogRenderer.FogMode.FOG_SKY, fx1, flag1, DeltaTime);
       });
       profilerfiller.popPush("fog");
-      FogRenderer.setupFog(p_109604_, FogRenderer.FogMode.FOG_TERRAIN, Math.max(fx1, 32), flag1, p_109601_);
+      FogRenderer.setupFog(Cam, FogRenderer.FogMode.FOG_TERRAIN, Math.max(fx1, 32), flag1, DeltaTime);
       profilerfiller.popPush("terrain_setup");
-      this.setupRender(p_109604_, frustum, flag, this.minecraft.player.isSpectator());
+      this.setupRender(Cam, frustum, flag, this.minecraft.player.isSpectator());
       profilerfiller.popPush("compile_sections");
-      this.compileSections(p_109604_);
+      this.compileSections(Cam);
       profilerfiller.popPush("terrain");
-      this.renderSectionLayer(RenderType.solid(), p_109600_, d0, d1, d2, p_254120_);
-      this.renderSectionLayer(RenderType.cutoutMipped(), p_109600_, d0, d1, d2, p_254120_);
-      this.renderSectionLayer(RenderType.cutout(), p_109600_, d0, d1, d2, p_254120_);
+      this.renderSectionLayer(RenderType.solid(), PoseS, d0, d1, d2, p_254120_);
+      this.renderSectionLayer(RenderType.cutoutMipped(), PoseS, d0, d1, d2, p_254120_);
+      this.renderSectionLayer(RenderType.cutout(), PoseS, d0, d1, d2, p_254120_);
       if (this.level.effects().constantAmbientLight()) {
-         Lighting.setupNetherLevel(p_109600_.last().pose());
+         Lighting.setupNetherLevel(PoseS.last().pose());
       } else {
-         Lighting.setupLevel(p_109600_.last().pose());
+         Lighting.setupLevel(PoseS.last().pose());
       }
 
       profilerfiller.popPush("entities");
@@ -928,41 +928,49 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
       }
 
       boolean flag2 = false;
-      MultiBufferSource.BufferSource multibuffersource$buffersource = this.renderBuffers.bufferSource();
+      MultiBufferSource.BufferSource MultiBuffer = this.renderBuffers.bufferSource();
 
       for(Entity entity : this.level.entitiesForRendering()) {
          if (this.entityRenderDispatcher.shouldRender(entity, frustum, d0, d1, d2) || entity.hasIndirectPassenger(this.minecraft.player)) {
             BlockPos blockpos = entity.blockPosition();
-            if ((this.level.isOutsideBuildHeight(blockpos.getY()) || this.isSectionCompiled(blockpos)) && (entity != p_109604_.getEntity() || p_109604_.isDetached() || p_109604_.getEntity() instanceof LivingEntity && ((LivingEntity)p_109604_.getEntity()).isSleeping()) && (!(entity instanceof LocalPlayer) || p_109604_.getEntity() == entity)) {
-               ++this.renderedEntities;
+            if ((this.level.isOutsideBuildHeight(blockpos.getY()) || this.isSectionCompiled(blockpos)) && (entity != Cam.getEntity() || Cam.isDetached() || Cam.getEntity() instanceof LivingEntity && ((LivingEntity)Cam.getEntity()).isSleeping()) && (!(entity instanceof LocalPlayer) || Cam.getEntity() == entity)) {
+               this.renderedEntities++;
                if (entity.tickCount == 0) {
                   entity.xOld = entity.getX();
                   entity.yOld = entity.getY();
                   entity.zOld = entity.getZ();
                }
 
-               MultiBufferSource multibuffersource;
+               MultiBufferSource MultiBuffer_Entity;
                if (this.shouldShowEntityOutlines() && this.minecraft.shouldEntityAppearGlowing(entity)) {
                   flag2 = true;
                   OutlineBufferSource outlinebuffersource = this.renderBuffers.outlineBufferSource();
-                  multibuffersource = outlinebuffersource;
+                  MultiBuffer_Entity = outlinebuffersource;
                   int i = entity.getTeamColor();
                   outlinebuffersource.setColor(FastColor.ARGB32.red(i), FastColor.ARGB32.green(i), FastColor.ARGB32.blue(i), 255);
                } else {
-                  multibuffersource = multibuffersource$buffersource;
+                  MultiBuffer_Entity = MultiBuffer;
                }
 
-               this.renderEntity(entity, d0, d1, d2, p_109601_, p_109600_, multibuffersource);
+               this.renderEntity(entity, d0, d1, d2, DeltaTime, PoseS, MultiBuffer_Entity, false);
             }
          }
       }
 
-      multibuffersource$buffersource.endLastBatch();
-      this.checkPoseStack(p_109600_);
-      multibuffersource$buffersource.endBatch(RenderType.entitySolid(TextureAtlas.LOCATION_BLOCKS));
-      multibuffersource$buffersource.endBatch(RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS));
-      multibuffersource$buffersource.endBatch(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS));
-      multibuffersource$buffersource.endBatch(RenderType.entitySmoothCutout(TextureAtlas.LOCATION_BLOCKS));
+      if (Minecraft.getInstance().options.getCameraType().isFirstPerson()){
+         Entity CameraEntity = Cam.getEntity();
+         if(CameraEntity != null){
+            Vec3 Pos = Cam.getPosition();
+            this.renderEntity(CameraEntity, Pos.x, Pos.y, Pos.z, DeltaTime, PoseS, MultiBuffer, true);
+         }
+      }
+
+      MultiBuffer.endLastBatch();
+      this.checkPoseStack(PoseS);
+      MultiBuffer.endBatch(RenderType.entitySolid(TextureAtlas.LOCATION_BLOCKS));
+      MultiBuffer.endBatch(RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS));
+      MultiBuffer.endBatch(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS));
+      MultiBuffer.endBatch(RenderType.entitySmoothCutout(TextureAtlas.LOCATION_BLOCKS));
       profilerfiller.popPush("blockentities");
 
       for(SectionRenderDispatcher.RenderSection sectionrenderdispatcher$rendersection : this.visibleSections) {
@@ -970,24 +978,24 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
          if (!list.isEmpty()) {
             for(BlockEntity blockentity1 : list) {
                BlockPos blockpos4 = blockentity1.getBlockPos();
-               MultiBufferSource multibuffersource1 = multibuffersource$buffersource;
-               p_109600_.pushPose();
-               p_109600_.translate((double)blockpos4.getX() - d0, (double)blockpos4.getY() - d1, (double)blockpos4.getZ() - d2);
+               MultiBufferSource multibuffersource1 = MultiBuffer;
+               PoseS.pushPose();
+               PoseS.translate((double)blockpos4.getX() - d0, (double)blockpos4.getY() - d1, (double)blockpos4.getZ() - d2);
                SortedSet<BlockDestructionProgress> sortedset = this.destructionProgress.get(blockpos4.asLong());
                if (sortedset != null && !sortedset.isEmpty()) {
                   int j = sortedset.last().getProgress();
                   if (j >= 0) {
-                     PoseStack.Pose posestack$pose = p_109600_.last();
+                     PoseStack.Pose posestack$pose = PoseS.last();
                      VertexConsumer vertexconsumer = new SheetedDecalTextureGenerator(this.renderBuffers.crumblingBufferSource().getBuffer(ModelBakery.DESTROY_TYPES.get(j)), posestack$pose.pose(), posestack$pose.normal(), 1);
                      multibuffersource1 = (p_234298_) -> {
-                        VertexConsumer vertexconsumer3 = multibuffersource$buffersource.getBuffer(p_234298_);
+                        VertexConsumer vertexconsumer3 = MultiBuffer.getBuffer(p_234298_);
                         return p_234298_.affectsCrumbling() ? VertexMultiConsumer.create(vertexconsumer, vertexconsumer3) : vertexconsumer3;
                      };
                   }
                }
 
-               this.blockEntityRenderDispatcher.render(blockentity1, p_109601_, p_109600_, multibuffersource1);
-               p_109600_.popPose();
+               this.blockEntityRenderDispatcher.render(blockentity1, DeltaTime, PoseS, multibuffersource1);
+               PoseS.popPose();
             }
          }
       }
@@ -995,27 +1003,27 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
       synchronized(this.globalBlockEntities) {
          for(BlockEntity blockentity : this.globalBlockEntities) {
             BlockPos blockpos3 = blockentity.getBlockPos();
-            p_109600_.pushPose();
-            p_109600_.translate((double)blockpos3.getX() - d0, (double)blockpos3.getY() - d1, (double)blockpos3.getZ() - d2);
-            this.blockEntityRenderDispatcher.render(blockentity, p_109601_, p_109600_, multibuffersource$buffersource);
-            p_109600_.popPose();
+            PoseS.pushPose();
+            PoseS.translate((double)blockpos3.getX() - d0, (double)blockpos3.getY() - d1, (double)blockpos3.getZ() - d2);
+            this.blockEntityRenderDispatcher.render(blockentity, DeltaTime, PoseS, MultiBuffer);
+            PoseS.popPose();
          }
       }
 
-      this.checkPoseStack(p_109600_);
-      multibuffersource$buffersource.endBatch(RenderType.solid());
-      multibuffersource$buffersource.endBatch(RenderType.endPortal());
-      multibuffersource$buffersource.endBatch(RenderType.endGateway());
-      multibuffersource$buffersource.endBatch(Sheets.solidBlockSheet());
-      multibuffersource$buffersource.endBatch(Sheets.cutoutBlockSheet());
-      multibuffersource$buffersource.endBatch(Sheets.bedSheet());
-      multibuffersource$buffersource.endBatch(Sheets.shulkerBoxSheet());
-      multibuffersource$buffersource.endBatch(Sheets.signSheet());
-      multibuffersource$buffersource.endBatch(Sheets.hangingSignSheet());
-      multibuffersource$buffersource.endBatch(Sheets.chestSheet());
+      this.checkPoseStack(PoseS);
+      MultiBuffer.endBatch(RenderType.solid());
+      MultiBuffer.endBatch(RenderType.endPortal());
+      MultiBuffer.endBatch(RenderType.endGateway());
+      MultiBuffer.endBatch(Sheets.solidBlockSheet());
+      MultiBuffer.endBatch(Sheets.cutoutBlockSheet());
+      MultiBuffer.endBatch(Sheets.bedSheet());
+      MultiBuffer.endBatch(Sheets.shulkerBoxSheet());
+      MultiBuffer.endBatch(Sheets.signSheet());
+      MultiBuffer.endBatch(Sheets.hangingSignSheet());
+      MultiBuffer.endBatch(Sheets.chestSheet());
       this.renderBuffers.outlineBufferSource().endOutlineBatch();
       if (flag2) {
-         this.entityEffect.process(p_109601_);
+         this.entityEffect.process(DeltaTime);
          this.minecraft.getMainRenderTarget().bindWrite(false);
       }
 
@@ -1030,58 +1038,58 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
             SortedSet<BlockDestructionProgress> sortedset1 = entry.getValue();
             if (sortedset1 != null && !sortedset1.isEmpty()) {
                int k = sortedset1.last().getProgress();
-               p_109600_.pushPose();
-               p_109600_.translate((double)blockpos2.getX() - d0, (double)blockpos2.getY() - d1, (double)blockpos2.getZ() - d2);
-               PoseStack.Pose posestack$pose1 = p_109600_.last();
+               PoseS.pushPose();
+               PoseS.translate((double)blockpos2.getX() - d0, (double)blockpos2.getY() - d1, (double)blockpos2.getZ() - d2);
+               PoseStack.Pose posestack$pose1 = PoseS.last();
                VertexConsumer vertexconsumer1 = new SheetedDecalTextureGenerator(this.renderBuffers.crumblingBufferSource().getBuffer(ModelBakery.DESTROY_TYPES.get(k)), posestack$pose1.pose(), posestack$pose1.normal(), 1);
-               this.minecraft.getBlockRenderer().renderBreakingTexture(this.level.getBlockState(blockpos2), blockpos2, this.level, p_109600_, vertexconsumer1);
-               p_109600_.popPose();
+               this.minecraft.getBlockRenderer().renderBreakingTexture(this.level.getBlockState(blockpos2), blockpos2, this.level, PoseS, vertexconsumer1);
+               PoseS.popPose();
             }
          }
       }
 
-      this.checkPoseStack(p_109600_);
+      this.checkPoseStack(PoseS);
       HitResult hitresult = this.minecraft.hitResult;
       if (p_109603_ && hitresult != null && hitresult.getType() == HitResult.Type.BLOCK) {
          profilerfiller.popPush("outline");
          BlockPos blockpos1 = ((BlockHitResult)hitresult).getBlockPos();
          BlockState blockstate = this.level.getBlockState(blockpos1);
          if (!blockstate.isAir() && this.level.getWorldBorder().isWithinBounds(blockpos1)) {
-            VertexConsumer vertexconsumer2 = multibuffersource$buffersource.getBuffer(RenderType.lines());
-            this.renderHitOutline(p_109600_, vertexconsumer2, p_109604_.getEntity(), d0, d1, d2, blockpos1, blockstate);
+            VertexConsumer vertexconsumer2 = MultiBuffer.getBuffer(RenderType.lines());
+            this.renderHitOutline(PoseS, vertexconsumer2, Cam.getEntity(), d0, d1, d2, blockpos1, blockstate);
          }
       }
 
-      this.minecraft.debugRenderer.render(p_109600_, multibuffersource$buffersource, d0, d1, d2);
-      multibuffersource$buffersource.endLastBatch();
+      this.minecraft.debugRenderer.render(PoseS, MultiBuffer, d0, d1, d2);
+      MultiBuffer.endLastBatch();
       PoseStack posestack = RenderSystem.getModelViewStack();
       RenderSystem.applyModelViewMatrix();
-      multibuffersource$buffersource.endBatch(Sheets.translucentCullBlockSheet());
-      multibuffersource$buffersource.endBatch(Sheets.bannerSheet());
-      multibuffersource$buffersource.endBatch(Sheets.shieldSheet());
-      multibuffersource$buffersource.endBatch(RenderType.armorGlint());
-      multibuffersource$buffersource.endBatch(RenderType.armorEntityGlint());
-      multibuffersource$buffersource.endBatch(RenderType.glint());
-      multibuffersource$buffersource.endBatch(RenderType.glintDirect());
-      multibuffersource$buffersource.endBatch(RenderType.glintTranslucent());
-      multibuffersource$buffersource.endBatch(RenderType.entityGlint());
-      multibuffersource$buffersource.endBatch(RenderType.entityGlintDirect());
-      multibuffersource$buffersource.endBatch(RenderType.waterMask());
+      MultiBuffer.endBatch(Sheets.translucentCullBlockSheet());
+      MultiBuffer.endBatch(Sheets.bannerSheet());
+      MultiBuffer.endBatch(Sheets.shieldSheet());
+      MultiBuffer.endBatch(RenderType.armorGlint());
+      MultiBuffer.endBatch(RenderType.armorEntityGlint());
+      MultiBuffer.endBatch(RenderType.glint());
+      MultiBuffer.endBatch(RenderType.glintDirect());
+      MultiBuffer.endBatch(RenderType.glintTranslucent());
+      MultiBuffer.endBatch(RenderType.entityGlint());
+      MultiBuffer.endBatch(RenderType.entityGlintDirect());
+      MultiBuffer.endBatch(RenderType.waterMask());
       this.renderBuffers.crumblingBufferSource().endBatch();
       if (this.transparencyChain != null) {
-         multibuffersource$buffersource.endBatch(RenderType.lines());
-         multibuffersource$buffersource.endBatch();
+         MultiBuffer.endBatch(RenderType.lines());
+         MultiBuffer.endBatch();
          this.translucentTarget.clear(Minecraft.ON_OSX);
          this.translucentTarget.copyDepthFrom(this.minecraft.getMainRenderTarget());
          profilerfiller.popPush("translucent");
-         this.renderSectionLayer(RenderType.translucent(), p_109600_, d0, d1, d2, p_254120_);
+         this.renderSectionLayer(RenderType.translucent(), PoseS, d0, d1, d2, p_254120_);
          profilerfiller.popPush("string");
-         this.renderSectionLayer(RenderType.tripwire(), p_109600_, d0, d1, d2, p_254120_);
+         this.renderSectionLayer(RenderType.tripwire(), PoseS, d0, d1, d2, p_254120_);
          this.particlesTarget.clear(Minecraft.ON_OSX);
          this.particlesTarget.copyDepthFrom(this.minecraft.getMainRenderTarget());
          RenderStateShard.PARTICLES_TARGET.setupRenderState();
          profilerfiller.popPush("particles");
-         this.minecraft.particleEngine.render(p_109600_, multibuffersource$buffersource, p_109606_, p_109604_, p_109601_);
+         this.minecraft.particleEngine.render(PoseS, MultiBuffer, p_109606_, Cam, DeltaTime);
          RenderStateShard.PARTICLES_TARGET.clearRenderState();
       } else {
          profilerfiller.popPush("translucent");
@@ -1089,52 +1097,52 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
             this.translucentTarget.clear(Minecraft.ON_OSX);
          }
 
-         this.renderSectionLayer(RenderType.translucent(), p_109600_, d0, d1, d2, p_254120_);
-         multibuffersource$buffersource.endBatch(RenderType.lines());
-         multibuffersource$buffersource.endBatch();
+         this.renderSectionLayer(RenderType.translucent(), PoseS, d0, d1, d2, p_254120_);
+         MultiBuffer.endBatch(RenderType.lines());
+         MultiBuffer.endBatch();
          profilerfiller.popPush("string");
-         this.renderSectionLayer(RenderType.tripwire(), p_109600_, d0, d1, d2, p_254120_);
+         this.renderSectionLayer(RenderType.tripwire(), PoseS, d0, d1, d2, p_254120_);
          profilerfiller.popPush("particles");
-         this.minecraft.particleEngine.render(p_109600_, multibuffersource$buffersource, p_109606_, p_109604_, p_109601_);
+         this.minecraft.particleEngine.render(PoseS, MultiBuffer, p_109606_, Cam, DeltaTime);
       }
 
       posestack.pushPose();
-      posestack.mulPoseMatrix(p_109600_.last().pose());
+      posestack.mulPoseMatrix(PoseS.last().pose());
       RenderSystem.applyModelViewMatrix();
       if (this.minecraft.options.getCloudsType() != CloudStatus.OFF) {
          if (this.transparencyChain != null) {
             this.cloudsTarget.clear(Minecraft.ON_OSX);
             RenderStateShard.CLOUDS_TARGET.setupRenderState();
             profilerfiller.popPush("clouds");
-            this.renderClouds(p_109600_, p_254120_, p_109601_, d0, d1, d2);
+            this.renderClouds(PoseS, p_254120_, DeltaTime, d0, d1, d2);
             RenderStateShard.CLOUDS_TARGET.clearRenderState();
          } else {
             profilerfiller.popPush("clouds");
             RenderSystem.setShader(GameRenderer::getPositionTexColorNormalShader);
-            this.renderClouds(p_109600_, p_254120_, p_109601_, d0, d1, d2);
+            this.renderClouds(PoseS, p_254120_, DeltaTime, d0, d1, d2);
          }
       }
 
       if (this.transparencyChain != null) {
          RenderStateShard.WEATHER_TARGET.setupRenderState();
          profilerfiller.popPush("weather");
-         this.renderSnowAndRain(p_109606_, p_109601_, d0, d1, d2);
-         this.renderWorldBorder(p_109604_);
+         this.renderSnowAndRain(p_109606_, DeltaTime, d0, d1, d2);
+         this.renderWorldBorder(Cam);
          RenderStateShard.WEATHER_TARGET.clearRenderState();
-         this.transparencyChain.process(p_109601_);
+         this.transparencyChain.process(DeltaTime);
          this.minecraft.getMainRenderTarget().bindWrite(false);
       } else {
          RenderSystem.depthMask(false);
          profilerfiller.popPush("weather");
-         this.renderSnowAndRain(p_109606_, p_109601_, d0, d1, d2);
-         this.renderWorldBorder(p_109604_);
+         this.renderSnowAndRain(p_109606_, DeltaTime, d0, d1, d2);
+         this.renderWorldBorder(Cam);
          RenderSystem.depthMask(true);
       }
 
       posestack.popPose();
       RenderSystem.applyModelViewMatrix();
-      this.renderDebug(p_109600_, multibuffersource$buffersource, p_109604_);
-      multibuffersource$buffersource.endLastBatch();
+      this.renderDebug(PoseS, MultiBuffer, Cam);
+      MultiBuffer.endLastBatch();
       RenderSystem.depthMask(true);
       RenderSystem.disableBlend();
       FogRenderer.setupNoFog();
@@ -1146,12 +1154,12 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
       }
    }
 
-   private void renderEntity(Entity p_109518_, double p_109519_, double p_109520_, double p_109521_, float p_109522_, PoseStack p_109523_, MultiBufferSource p_109524_) {
-      double d0 = Mth.lerp((double)p_109522_, p_109518_.xOld, p_109518_.getX());
-      double d1 = Mth.lerp((double)p_109522_, p_109518_.yOld, p_109518_.getY());
-      double d2 = Mth.lerp((double)p_109522_, p_109518_.zOld, p_109518_.getZ());
-      float fx1 = Mth.lerp(p_109522_, p_109518_.yRotO, p_109518_.getYRot());
-      this.entityRenderDispatcher.render(p_109518_, d0 - p_109519_, d1 - p_109520_, d2 - p_109521_, fx1, p_109522_, p_109523_, p_109524_, this.entityRenderDispatcher.getPackedLightCoords(p_109518_, p_109522_));
+   private void renderEntity(Entity Target, double x, double y, double z, float dt, PoseStack PS, MultiBufferSource MBS, boolean FirstPerson) {
+      double d0 = Mth.lerp((double)dt, Target.xOld, Target.getX());
+      double d1 = Mth.lerp((double)dt, Target.yOld, Target.getY());
+      double d2 = Mth.lerp((double)dt, Target.zOld, Target.getZ());
+      float fx1 = Mth.lerp(dt, Target.yRotO, Target.getYRot());
+      this.entityRenderDispatcher.render(Target, d0 - x, d1 - y, d2 - z, fx1, dt, PS, MBS, this.entityRenderDispatcher.getPackedLightCoords(Target, dt), FirstPerson);
    }
 
    private void renderSectionLayer(RenderType p_298012_, PoseStack p_298121_, double p_298706_, double p_299730_, double p_298956_, Matrix4f p_297481_) {

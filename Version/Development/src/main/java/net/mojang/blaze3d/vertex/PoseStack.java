@@ -18,13 +18,13 @@ public class PoseStack {
       p_85848_.add(new PoseStack.Pose(matrix4f, matrix3f));
    });
 
-   public void translate(double p_85838_, double p_85839_, double p_85840_) {
-      this.translate((float)p_85838_, (float)p_85839_, (float)p_85840_);
+   public void translate(double x, double y, double z) {
+      this.translate((float)x, (float)y, (float)z);
    }
 
-   public void translate(float p_254202_, float p_253782_, float p_254238_) {
+   public void translate(float x, float y, float z) {
       PoseStack.Pose posestack$pose = this.poseStack.getLast();
-      posestack$pose.pose.translate(p_254202_, p_253782_, p_254238_);
+      posestack$pose.pose.translate(x, y, z);
    }
 
    public void scale(float Scale){

@@ -35,6 +35,7 @@ public class HumanoidModel<T extends LivingEntity> extends AgeableListModel<T> i
    public final ModelPart leftArm;
    public final ModelPart rightLeg;
    public final ModelPart leftLeg;
+   public final ModelPart nose;
    public HumanoidModel.ArmPose leftArmPose = HumanoidModel.ArmPose.EMPTY;
    public HumanoidModel.ArmPose rightArmPose = HumanoidModel.ArmPose.EMPTY;
    public boolean crouching;
@@ -53,28 +54,26 @@ public class HumanoidModel<T extends LivingEntity> extends AgeableListModel<T> i
       this.leftArm = p_170679_.getChild("left_arm");
       this.rightLeg = p_170679_.getChild("right_leg");
       this.leftLeg = p_170679_.getChild("left_leg");
+      this.nose = p_170679_.getChild("nose");
    }
 
    public static MeshDefinition createMesh(CubeDeformation CubeDef, float LegLength) {
       MeshDefinition meshdefinition = new MeshDefinition();
-      PartDefinition partdefinition = meshdefinition.getRoot();
-      partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, CubeDef), PartPose.offset(0.0F, 0.0F + LegLength, 0.0F));
-      partdefinition.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, CubeDef.extend(OVERLAY_SCALE)), PartPose.offset(0.0F, 0.0F + LegLength, 0.0F));
-      partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(0.0F, 0.0F + LegLength, 0.0F));
-      partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(-5.0F, 2.0F + LegLength, 0.0F));
-      partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(5.0F, 2.0F + LegLength, 0.0F));
-      partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(-1.9F, 12.0F + LegLength, 0.0F));
-      partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(1.9F, 12.0F + LegLength, 0.0F));
+      PartDefinition Base = meshdefinition.getRoot();
+      Base.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, CubeDef), PartPose.offset(0.0F, 0.0F + LegLength, 0.0F));
+      Base.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, CubeDef.extend(OVERLAY_SCALE)), PartPose.offset(0.0F, 0.0F + LegLength, 0.0F));
+      Base.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(0.0F, 0.0F + LegLength, 0.0F));
+      Base.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(-5.0F, 2.0F + LegLength, 0.0F));
+      Base.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(5.0F, 2.0F + LegLength, 0.0F));
+      Base.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(-1.9F, 12.0F + LegLength, 0.0F));
+      Base.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, CubeDef), PartPose.offset(1.9F, 12.0F + LegLength, 0.0F));
+
+      Base.addOrReplaceChild("nose", CubeListBuilder.create().texOffs(0, 0).addBox(-0.5F, -2.545F, -5.545F, 1.0F, 2.5F, 2.5F, CubeDef), PartPose.ZERO);
       return meshdefinition;
    }
 
-   protected Iterable<ModelPart> headParts() {
-      return ImmutableList.of(this.head);
-   }
-
-   protected Iterable<ModelPart> bodyParts() {
-      return ImmutableList.of(this.body, this.rightArm, this.leftArm, this.rightLeg, this.leftLeg, this.hat);
-   }
+   protected Iterable<ModelPart> headParts() { return ImmutableList.of(this.head, this.hat, this.nose); }
+   protected Iterable<ModelPart> bodyParts() { return ImmutableList.of(this.body, this.rightArm, this.leftArm, this.rightLeg, this.leftLeg); }
 
    public void prepareMobModel(T p_102861_, float p_102862_, float p_102863_, float p_102864_) {
       this.swimAmount = p_102861_.getSwimAmount(p_102864_);
@@ -227,6 +226,8 @@ public class HumanoidModel<T extends LivingEntity> extends AgeableListModel<T> i
       }
 
       this.hat.copyFrom(this.head);
+      this.nose.copyFrom(this.head);
+      this.nose.xRot = this.head.xRot + (float)Math.toRadians(-25.5);
    }
 
    private void poseRightArm(T p_102876_) {
@@ -377,14 +378,15 @@ public class HumanoidModel<T extends LivingEntity> extends AgeableListModel<T> i
       p_102873_.leftLeg.copyFrom(this.leftLeg);
    }
 
-   public void setAllVisible(boolean p_102880_) {
-      this.head.visible = p_102880_;
-      this.hat.visible = p_102880_;
-      this.body.visible = p_102880_;
-      this.rightArm.visible = p_102880_;
-      this.leftArm.visible = p_102880_;
-      this.rightLeg.visible = p_102880_;
-      this.leftLeg.visible = p_102880_;
+   public void setAllVisible(boolean Visible) {
+      this.head.visible = Visible;
+      this.hat.visible = Visible;
+      this.body.visible = Visible;
+      this.rightArm.visible = Visible;
+      this.leftArm.visible = Visible;
+      this.rightLeg.visible = Visible;
+      this.leftLeg.visible = Visible;
+      this.nose.visible = Visible;
    }
 
    public void translateToHand(HumanoidArm p_102854_, PoseStack p_102855_) {

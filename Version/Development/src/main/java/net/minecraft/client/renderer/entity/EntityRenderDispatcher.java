@@ -91,26 +91,20 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
       this.crosshairPickEntity = p_114411_;
    }
 
-   public void overrideCameraOrientation(Quaternionf p_254264_) {
-      this.cameraOrientation = p_254264_;
-   }
-
-   public void setRenderHitBoxes(boolean p_114474_) {
-      this.renderHitBoxes = p_114474_;
-   }
-
-   public boolean shouldRenderHitBoxes() {
-      return this.renderHitBoxes;
-   }
+   public void overrideCameraOrientation(Quaternionf p_254264_) { this.cameraOrientation = p_254264_; }
+   public void setRenderHitBoxes(boolean p_114474_) { this.renderHitBoxes = p_114474_; }
+   public boolean shouldRenderHitBoxes() { return this.renderHitBoxes; }
 
    public <E extends Entity> boolean shouldRender(E p_114398_, Frustum p_114399_, double p_114400_, double p_114401_, double p_114402_) {
       EntityRenderer<? super E> TargetRender = this.getRenderer(p_114398_);
       return TargetRender.shouldRender(p_114398_, p_114399_, p_114400_, p_114401_, p_114402_);
    }
 
-   public <E extends Entity> void render(E Target, double x, double y, double z, float r, float d, PoseStack Pose, MultiBufferSource MBuffer, int p_114393_) {
+   public <E extends Entity> void render(E Target, double x, double y, double z, float r, float d, PoseStack Pose, MultiBufferSource MBuffer, int p_114393_){
+      this.render(Target,x,y,z,r,d,Pose,MBuffer,p_114393_,false);
+   }
+   public <E extends Entity> void render(E Target, double x, double y, double z, float r, float d, PoseStack Pose, MultiBufferSource MBuffer, int p_114393_, boolean FirstPerson) {
       EntityRenderer<? super E> TargetRender = this.getRenderer(Target);
-
       try {
          Vec3 vec3 = TargetRender.getRenderOffset(Target, d);
          double x_ = x + vec3.x();
@@ -118,6 +112,7 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
          double z_ = z + vec3.z();
          Pose.pushPose();
          Pose.translate(x_, y_, z_);
+         TargetRender.FirstPersonRender = FirstPerson;
          TargetRender.render(Target, r, d, Pose, MBuffer, p_114393_);
          if (Target.displayFireAnimation()) {
             this.renderFlame(Pose, MBuffer, Target);
@@ -142,41 +137,7 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
       }
    }
 
-   private static <E extends Entity> void renderString(E Target, PoseStack Pose, MultiBufferSource MBuffer, int p_114502_){
-
-
-      double d0 = minecraft.getEntityRenderDispatcher().distanceToSqr(Target);
-      if (!(d0 > 4096.0D)) {
-         //EntityRenderer<? super E> TargetRender = minecraft.getEntityRenderDispatcher().getRenderer(Target);
-
-         Pose.pushPose();
-         minecraft.font.drawInBatch("popo-gaga", 0, 0, -1, false, Pose.last().pose(), MBuffer, Font.DisplayMode.NORMAL, 0, p_114502_);
-         Pose.popPose();
-      }
-
-      /*double Distance = minecraft.getEntityRenderDispatcher().distanceToSqr(Target);
-      if (!(Distance > 4096.0D)) {
-         float f = 0;//Target.getNameTagOffsetY();
-         int i = 0;
-         Pose.pushPose();
-         Pose.translate(0.0F, f, 0.0F);
-         Pose.mulPose(minecraft.getEntityRenderDispatcher().cameraOrientation());
-         Pose.scale(-0.025F, -0.025F, 0.025F);
-         Matrix4f matrix4f = Pose.last().pose();
-         float f1 = minecraft.options.getBackgroundOpacity(0.25F);
-         int j = (int)(f1 * 255.0F) << 24;
-         Font font = minecraft.font;
-         float f2 = (float)(-font.width(Text) / 2);
-         //font.drawInBatch(Text, f2, (float)i, 0x000000, false, matrix4f, p_114501_, Font.DisplayMode.NORMAL, j, p_114502_);
-         //font.drawInBatch(Text, f2, (float)i, -1, false, matrix4f, p_114501_, Font.DisplayMode.NORMAL, 0, p_114502_);
-
-         //LevelRenderer.renderLineBox(Pose, p_114501_.getBuffer(RenderType.lines()), Target.getBoundingBox(), 1, 0.5f, 0, 1);
-
-         font.drawInBatch(Text, f2, (float)i, -1, false, matrix4f, p_114501_, Font.DisplayMode.NORMAL, 0, p_114502_);
-
-         Pose.popPose();
-      }*/
-   }
+   private static <E extends Entity> void renderString(E Target, PoseStack Pose, MultiBufferSource MBuffer, int p_114502_){}
    
    private static void renderHitbox(PoseStack Pose, MultiBufferSource MBuffer, Entity Target, float p_114445_, int p_114393_) {
       float Scale = 1;

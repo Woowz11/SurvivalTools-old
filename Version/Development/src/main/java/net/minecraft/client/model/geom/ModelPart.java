@@ -108,17 +108,17 @@ public final class ModelPart {
       this.render(PS, p_104303_, p_104304_, p_104305_, 1.0F, 1.0F, 1.0F, 1.0F);
    }
 
-   public void render(PoseStack PS, VertexConsumer p_104308_, int p_104309_, int p_104310_, float p_104311_, float p_104312_, float p_104313_, float p_104314_) {
+   public void render(PoseStack PS, VertexConsumer p_104308_, int PackedLightCoords, int p_104310_, float p_104311_, float p_104312_, float p_104313_, float p_104314_) {
       if (this.visible) {
          if (!this.cubes.isEmpty() || !this.children.isEmpty()) {
             PS.pushPose();
             this.translateAndRotate(PS);
             if (!this.skipDraw) {
-               this.compile(PS.last(), p_104308_, p_104309_, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
+               this.compile(PS.last(), p_104308_, PackedLightCoords, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
             }
 
             for(ModelPart Model_Child : this.children.values()) {
-               Model_Child.render(PS, p_104308_, p_104309_, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
+               Model_Child.render(PS, p_104308_, PackedLightCoords, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
             }
 
             PS.popPose();
