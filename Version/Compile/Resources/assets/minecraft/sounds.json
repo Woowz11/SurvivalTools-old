@@ -1024,12 +1024,6 @@
     ],
     "subtitle": "subtitles.block.generic.break"
   },
-  "block.anvil.destroy": {
-    "sounds": [
-      "random/anvil_break"
-    ],
-    "subtitle": "subtitles.block.anvil.destroy"
-  },
   "block.anvil.fall": {
     "sounds": [
       "step/stone1",
@@ -1051,18 +1045,6 @@
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
-  "block.anvil.land": {
-    "sounds": [
-      "random/anvil_land"
-    ],
-    "subtitle": "subtitles.block.anvil.land"
-  },
-  "block.anvil.place": {
-    "sounds": [
-      "random/anvil_land"
-    ],
-    "subtitle": "subtitles.block.generic.place"
-  },
   "block.anvil.step": {
     "sounds": [
       "step/stone1",
@@ -1073,12 +1055,6 @@
       "step/stone6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
-  },
-  "block.anvil.use": {
-    "sounds": [
-      "random/anvil_use"
-    ],
-    "subtitle": "subtitles.block.anvil.use"
   },
   "block.azalea.break": {
     "sounds": [
@@ -7107,78 +7083,6 @@
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
-  "block.note_block.banjo": {
-    "sounds": [
-      "note/banjo"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.basedrum": {
-    "sounds": [
-      "note/bd"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.bass": {
-    "sounds": [
-      "note/bassattack"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.bell": {
-    "sounds": [
-      "note/bell"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.bit": {
-    "sounds": [
-      "note/bit"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.chime": {
-    "sounds": [
-      "note/icechime"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.cow_bell": {
-    "sounds": [
-      "note/cow_bell"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.didgeridoo": {
-    "sounds": [
-      "note/didgeridoo"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.flute": {
-    "sounds": [
-      "note/flute"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.guitar": {
-    "sounds": [
-      "note/guitar"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.harp": {
-    "sounds": [
-      "note/harp2"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.hat": {
-    "sounds": [
-      "note/hat"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
   "block.note_block.imitate.creeper": {
     "sounds": [
       {
@@ -7233,30 +7137,6 @@
       }
     ],
     "subtitle": "subtitles.entity.zombie.ambient"
-  },
-  "block.note_block.iron_xylophone": {
-    "sounds": [
-      "note/iron_xylophone"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.pling": {
-    "sounds": [
-      "note/pling"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.snare": {
-    "sounds": [
-      "note/snare"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
-  },
-  "block.note_block.xylophone": {
-    "sounds": [
-      "note/xylobone"
-    ],
-    "subtitle": "subtitles.block.note_block.note"
   },
   "block.nylium.break": {
     "sounds": [
@@ -7825,26 +7705,6 @@
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
-  "block.portal.ambient": {
-    "sounds": [
-      {
-        "attenuation_distance": 10,
-        "name": "portal/portal"
-      }
-    ],
-    "subtitle": "subtitles.block.portal.ambient"
-  },
-  "block.portal.travel": {
-    "sounds": [
-      "portal/travel"
-    ]
-  },
-  "block.portal.trigger": {
-    "sounds": [
-      "portal/trigger"
-    ],
-    "subtitle": "subtitles.block.portal.trigger"
-  },
   "block.powder_snow.break": {
     "sounds": [
       "block/powder_snow/break1",
@@ -8348,76 +8208,6 @@
       "block/sculk/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
-  },
-  "block.sculk_catalyst.bloom": {
-    "sounds": [
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed1",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed2",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed3",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed4",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed5",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed6",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed7",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed8",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed9",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed10",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed11",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed12",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed13",
-        "volume": 0.25
-      }
-    ],
-    "subtitle": "subtitles.block.sculk_catalyst.bloom"
   },
   "block.sculk_catalyst.break": {
     "sounds": [
@@ -10586,15 +10376,6 @@
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
-  "enchant.thorns.hit": {
-    "sounds": [
-      "enchant/thorns/hit1",
-      "enchant/thorns/hit2",
-      "enchant/thorns/hit3",
-      "enchant/thorns/hit4"
-    ],
-    "subtitle": "subtitles.enchant.thorns.hit"
-  },
   "entity.allay.ambient_with_item": {
     "sounds": [
       {
@@ -10780,99 +10561,6 @@
       "random/bow"
     ],
     "subtitle": "subtitles.entity.arrow.shoot"
-  },
-  "entity.axolotl.attack": {
-    "sounds": [
-      {
-        "name": "mob/axolotl/attack1",
-        "volume": 0.5
-      },
-      {
-        "name": "mob/axolotl/attack2",
-        "volume": 0.5
-      },
-      {
-        "name": "mob/axolotl/attack3",
-        "volume": 0.5
-      },
-      {
-        "name": "mob/axolotl/attack4",
-        "volume": 0.5
-      }
-    ],
-    "subtitle": "subtitles.entity.axolotl.attack"
-  },
-  "entity.axolotl.death": {
-    "sounds": [
-      "mob/axolotl/death1",
-      "mob/axolotl/death2"
-    ],
-    "subtitle": "subtitles.entity.axolotl.death"
-  },
-  "entity.axolotl.hurt": {
-    "sounds": [
-      "mob/axolotl/hurt1",
-      "mob/axolotl/hurt2",
-      "mob/axolotl/hurt3",
-      "mob/axolotl/hurt4"
-    ],
-    "subtitle": "subtitles.entity.axolotl.hurt"
-  },
-  "entity.axolotl.idle_air": {
-    "sounds": [
-      "mob/axolotl/idle_air1",
-      "mob/axolotl/idle_air2",
-      {
-        "name": "mob/axolotl/idle_air3",
-        "pitch": 1.2,
-        "volume": 0.8
-      },
-      "mob/axolotl/idle_air4",
-      "mob/axolotl/idle_air5"
-    ],
-    "subtitle": "subtitles.entity.axolotl.idle_air"
-  },
-  "entity.axolotl.idle_water": {
-    "sounds": [
-      "mob/axolotl/idle1",
-      "mob/axolotl/idle2",
-      "mob/axolotl/idle3",
-      "mob/axolotl/idle4",
-      "mob/axolotl/idle5"
-    ],
-    "subtitle": "subtitles.entity.axolotl.idle_water"
-  },
-  "entity.axolotl.splash": {
-    "sounds": [
-      {
-        "name": "mob/dolphin/splash1",
-        "pitch": 1.2,
-        "volume": 0.9
-      },
-      {
-        "name": "mob/dolphin/splash2",
-        "pitch": 1.2,
-        "volume": 0.9
-      },
-      {
-        "name": "mob/dolphin/splash3",
-        "pitch": 1.2,
-        "volume": 0.9
-      }
-    ],
-    "subtitle": "subtitles.entity.axolotl.splash"
-  },
-  "entity.axolotl.swim": {
-    "sounds": [
-      "entity/fish/swim5",
-      "entity/fish/swim6",
-      "entity/fish/swim7",
-      "mob/dolphin/swim1",
-      "mob/dolphin/swim2",
-      "mob/dolphin/swim3",
-      "mob/dolphin/swim4"
-    ],
-    "subtitle": "subtitles.entity.axolotl.swim"
   },
   "entity.bat.ambient": {
     "sounds": [
@@ -12222,53 +11910,11 @@
     ],
     "subtitle": "subtitles.entity.experience_orb.pickup"
   },
-  "entity.firework_rocket.blast": {
-    "sounds": [
-      "fireworks/blast1"
-    ],
-    "subtitle": "subtitles.entity.firework_rocket.blast"
-  },
-  "entity.firework_rocket.blast_far": {
-    "sounds": [
-      "fireworks/blast_far1"
-    ],
-    "subtitle": "subtitles.entity.firework_rocket.blast"
-  },
-  "entity.firework_rocket.large_blast": {
-    "sounds": [
-      "fireworks/largeblast1"
-    ],
-    "subtitle": "subtitles.entity.firework_rocket.blast"
-  },
-  "entity.firework_rocket.large_blast_far": {
-    "sounds": [
-      "fireworks/largeblast_far1"
-    ],
-    "subtitle": "subtitles.entity.firework_rocket.blast"
-  },
-  "entity.firework_rocket.launch": {
-    "sounds": [
-      "fireworks/launch1"
-    ],
-    "subtitle": "subtitles.entity.firework_rocket.launch"
-  },
   "entity.firework_rocket.shoot": {
     "sounds": [
       "random/bow"
     ],
     "subtitle": "subtitles.entity.firework_rocket.launch"
-  },
-  "entity.firework_rocket.twinkle": {
-    "sounds": [
-      "fireworks/twinkle1"
-    ],
-    "subtitle": "subtitles.entity.firework_rocket.twinkle"
-  },
-  "entity.firework_rocket.twinkle_far": {
-    "sounds": [
-      "fireworks/twinkle_far1"
-    ],
-    "subtitle": "subtitles.entity.firework_rocket.twinkle"
   },
   "entity.fish.swim": {
     "sounds": [
@@ -14059,24 +13705,6 @@
       "mob/magmacube/small5"
     ],
     "subtitle": "subtitles.entity.magma_cube.squish"
-  },
-  "entity.minecart.inside": {
-    "sounds": [
-      "minecart/inside"
-    ]
-  },
-  "entity.minecart.inside.underwater": {
-    "sounds": [
-      "minecart/inside_underwater1",
-      "minecart/inside_underwater2",
-      "minecart/inside_underwater3"
-    ]
-  },
-  "entity.minecart.riding": {
-    "sounds": [
-      "minecart/base"
-    ],
-    "subtitle": "subtitles.entity.minecart.riding"
   },
   "entity.mooshroom.convert": {
     "sounds": [
@@ -18707,14 +18335,6 @@
     ],
     "subtitle": "subtitles.item.bucket.empty"
   },
-  "item.bucket.empty_axolotl": {
-    "sounds": [
-      "item/bucket/empty_fish1",
-      "item/bucket/empty_fish2",
-      "item/bucket/empty_fish3"
-    ],
-    "subtitle": "subtitles.item.bucket.empty"
-  },
   "item.bucket.empty_fish": {
     "sounds": [
       "item/bucket/empty_fish1",
@@ -18781,14 +18401,6 @@
       "item/bucket/fill3"
     ],
     "subtitle": "subtitles.item.bucket.fill"
-  },
-  "item.bucket.fill_axolotl": {
-    "sounds": [
-      "item/bucket/fill_axolotl1",
-      "item/bucket/fill_axolotl2",
-      "item/bucket/fill_axolotl3"
-    ],
-    "subtitle": "subtitles.item.bucket.fill_axolotl"
   },
   "item.bucket.fill_fish": {
     "sounds": [
@@ -20884,204 +20496,6 @@
         "volume": 0.4
       }
     ]
-  },
-  "music_disc.11": {
-    "sounds": [
-      {
-        "name": "records/11",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.13": {
-    "sounds": [
-      {
-        "name": "records/13",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.5": {
-    "sounds": [
-      {
-        "name": "records/5",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.blocks": {
-    "sounds": [
-      {
-        "name": "records/blocks",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.cat": {
-    "sounds": [
-      {
-        "name": "records/cat",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.chirp": {
-    "sounds": [
-      {
-        "name": "records/chirp",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.far": {
-    "sounds": [
-      {
-        "name": "records/far",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.mall": {
-    "sounds": [
-      {
-        "name": "records/mall",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.mellohi": {
-    "sounds": [
-      {
-        "name": "records/mellohi",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.otherside": {
-    "sounds": [
-      {
-        "name": "records/otherside",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.pigstep": {
-    "sounds": [
-      {
-        "name": "records/pigstep",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.relic": {
-    "sounds": [
-      {
-        "name": "records/relic",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.stal": {
-    "sounds": [
-      {
-        "name": "records/stal",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.strad": {
-    "sounds": [
-      {
-        "name": "records/strad",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.wait": {
-    "sounds": [
-      {
-        "name": "records/wait",
-        "stream": true
-      }
-    ]
-  },
-  "music_disc.ward": {
-    "sounds": [
-      {
-        "name": "records/ward",
-        "stream": true
-      }
-    ]
-  },
-  "particle.soul_escape": {
-    "sounds": [
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed1",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed2",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed3",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed4",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed5",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed6",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed7",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed8",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed9",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed10",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed11",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed12",
-        "volume": 0.25
-      },
-      {
-        "attenuation_distance": 12,
-        "name": "enchant/soulspeed/soulspeed13",
-        "volume": 0.25
-      }
-    ],
-    "subtitle": "subtitles.particle.soul_escape"
   },
   "ui.button.click": {
     "sounds": [

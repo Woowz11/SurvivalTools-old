@@ -139,7 +139,6 @@ public class VanillaBlockLoot extends BlockLootSubProvider {
       this.dropSelf(Blocks.SANDSTONE);
       this.dropSelf(Blocks.CHISELED_SANDSTONE);
       this.dropSelf(Blocks.CUT_SANDSTONE);
-      this.dropSelf(Blocks.NOTE_BLOCK);
       this.dropSelf(Blocks.POWERED_RAIL);
       this.dropSelf(Blocks.DETECTOR_RAIL);
       this.dropSelf(Blocks.STICKY_PISTON);

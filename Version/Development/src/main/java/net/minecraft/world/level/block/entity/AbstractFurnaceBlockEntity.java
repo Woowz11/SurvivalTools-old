@@ -129,7 +129,6 @@ public abstract class AbstractFurnaceBlockEntity extends BaseContainerBlockEntit
       add(map, ItemTags.WOODEN_PRESSURE_PLATES, 300);
       add(map, ItemTags.WOODEN_FENCES, 300);
       add(map, ItemTags.FENCE_GATES, 300);
-      add(map, Blocks.NOTE_BLOCK, 300);
       add(map, Blocks.BOOKSHELF, 300);
       add(map, Blocks.CHISELED_BOOKSHELF, 300);
       add(map, Blocks.LECTERN, 300);

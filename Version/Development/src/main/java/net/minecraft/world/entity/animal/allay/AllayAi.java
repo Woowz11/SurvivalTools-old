@@ -86,29 +86,12 @@ public class AllayAi {
    }
 
    private static Optional<PositionTracker> getItemDepositPosition(LivingEntity p_218424_) {
-      Brain<?> brain = p_218424_.getBrain();
-      Optional<GlobalPos> optional = brain.getMemory(MemoryModuleType.LIKED_NOTEBLOCK_POSITION);
-      if (optional.isPresent()) {
-         GlobalPos globalpos = optional.get();
-         if (shouldDepositItemsAtLikedNoteblock(p_218424_, brain, globalpos)) {
-            return Optional.of(new BlockPosTracker(globalpos.pos().above()));
-         }
-
-         brain.eraseMemory(MemoryModuleType.LIKED_NOTEBLOCK_POSITION);
-      }
-
       return getLikedPlayerPositionTracker(p_218424_);
    }
 
    private static boolean hasWantedItem(LivingEntity p_273346_) {
       Brain<?> brain = p_273346_.getBrain();
       return brain.hasMemoryValue(MemoryModuleType.NEAREST_VISIBLE_WANTED_ITEM);
-   }
-
-   private static boolean shouldDepositItemsAtLikedNoteblock(LivingEntity p_218413_, Brain<?> p_218414_, GlobalPos p_218415_) {
-      Optional<Integer> optional = p_218414_.getMemory(MemoryModuleType.LIKED_NOTEBLOCK_COOLDOWN_TICKS);
-      Level level = p_218413_.level();
-      return level.dimension() == p_218415_.dimension() && level.getBlockState(p_218415_.pos()).is(Blocks.NOTE_BLOCK) && optional.isPresent();
    }
 
    private static Optional<PositionTracker> getLikedPlayerPositionTracker(LivingEntity p_218430_) {

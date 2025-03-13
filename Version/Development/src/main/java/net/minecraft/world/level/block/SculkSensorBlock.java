@@ -49,11 +49,6 @@ public class SculkSensorBlock extends BaseEntityBlock implements SimpleWaterlogg
    protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D);
    private static final float[] RESONANCE_PITCH_BEND = Util.make(new float[16], (p_277301_) -> {
       int[] aint = new int[]{0, 0, 2, 4, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24};
-
-      for(int i = 0; i < 16; ++i) {
-         p_277301_[i] = NoteBlock.getPitchFromNote(aint[i]);
-      }
-
    });
 
    public SculkSensorBlock(BlockBehaviour.Properties p_277588_) {

@@ -884,7 +884,6 @@ public class CreativeModeTabs {
          p_277298_.accept(Items.CHIPPED_ANVIL);
          p_277298_.accept(Items.DAMAGED_ANVIL);
          p_277298_.accept(Items.COMPOSTER);
-         p_277298_.accept(Items.NOTE_BLOCK);
          p_277298_.accept(Items.JUKEBOX);
          p_277298_.accept(Items.ENCHANTING_TABLE);
          p_277298_.accept(Items.END_CRYSTAL);
@@ -1067,7 +1066,6 @@ public class CreativeModeTabs {
          p_259444_.accept(Items.TRAPPED_CHEST);
          p_259444_.accept(Items.JUKEBOX);
          p_259444_.accept(Items.OBSERVER);
-         p_259444_.accept(Items.NOTE_BLOCK);
          p_259444_.accept(Items.COMPOSTER);
          p_259444_.accept(Items.CAULDRON);
          p_259444_.accept(Items.RAIL);

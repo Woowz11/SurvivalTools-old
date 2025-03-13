@@ -55,7 +55,6 @@ import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -436,7 +435,6 @@ public abstract class BlockBehaviour implements FeatureElement {
       private final BlockBehaviour.StatePredicate emissiveRendering;
       private final Optional<BlockBehaviour.OffsetFunction> offsetFunction;
       private final boolean spawnTerrainParticles;
-      private final NoteBlockInstrument instrument;
       private final boolean replaceable;
       @Nullable
       protected BlockBehaviour.BlockStateBase.Cache cache;
@@ -463,7 +461,6 @@ public abstract class BlockBehaviour implements FeatureElement {
          this.emissiveRendering = blockbehaviour$properties.emissiveRendering;
          this.offsetFunction = blockbehaviour$properties.offsetFunction;
          this.spawnTerrainParticles = blockbehaviour$properties.spawnTerrainParticles;
-         this.instrument = blockbehaviour$properties.instrument;
          this.replaceable = blockbehaviour$properties.replaceable;
       }
 
@@ -873,10 +870,6 @@ public abstract class BlockBehaviour implements FeatureElement {
          return this.spawnTerrainParticles;
       }
 
-      public NoteBlockInstrument instrument() {
-         return this.instrument;
-      }
-
       static final class Cache {
          private static final Direction[] DIRECTIONS = Direction.values();
          private static final int SUPPORT_TYPE_COUNT = SupportType.values().length;
@@ -974,7 +967,6 @@ public abstract class BlockBehaviour implements FeatureElement {
       boolean forceSolidOn;
       PushReaction pushReaction = PushReaction.NORMAL;
       boolean spawnTerrainParticles = true;
-      NoteBlockInstrument instrument = NoteBlockInstrument.HARP;
       boolean replaceable;
       BlockBehaviour.StateArgumentPredicate<EntityType<?>> isValidSpawn = (p_284893_, p_284894_, p_284895_, p_284896_) -> {
          return p_284893_.isFaceSturdy(p_284894_, p_284895_, Direction.UP) && p_284893_.getLightEmission() < 14;
@@ -1027,7 +1019,6 @@ public abstract class BlockBehaviour implements FeatureElement {
          blockbehaviour$properties.spawnTerrainParticles = p_60927_.properties.spawnTerrainParticles;
          blockbehaviour$properties.requiredFeatures = p_60927_.properties.requiredFeatures;
          blockbehaviour$properties.emissiveRendering = p_60927_.properties.emissiveRendering;
-         blockbehaviour$properties.instrument = p_60927_.properties.instrument;
          blockbehaviour$properties.replaceable = p_60927_.properties.replaceable;
          return blockbehaviour$properties;
       }
@@ -1234,11 +1225,6 @@ public abstract class BlockBehaviour implements FeatureElement {
 
       public BlockBehaviour.Properties requiredFeatures(FeatureFlag... p_248792_) {
          this.requiredFeatures = FeatureFlags.REGISTRY.subset(p_248792_);
-         return this;
-      }
-
-      public BlockBehaviour.Properties instrument(NoteBlockInstrument p_282170_) {
-         this.instrument = p_282170_;
          return this;
       }
 

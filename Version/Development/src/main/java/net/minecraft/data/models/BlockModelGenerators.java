@@ -1603,7 +1603,6 @@ public class BlockModelGenerators {
       this.createNonTemplateModelBlock(Blocks.MANGROVE_ROOTS);
       this.createNonTemplateModelBlock(Blocks.POTTED_MANGROVE_PROPAGULE);
       this.createTrivialCube(Blocks.NETHER_WART_BLOCK);
-      this.createTrivialCube(Blocks.NOTE_BLOCK);
       this.createTrivialCube(Blocks.PACKED_ICE);
       this.createTrivialCube(Blocks.OBSIDIAN);
       this.createTrivialCube(Blocks.QUARTZ_BRICKS);

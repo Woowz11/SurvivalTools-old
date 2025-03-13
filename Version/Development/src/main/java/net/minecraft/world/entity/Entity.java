@@ -2712,18 +2712,18 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
    public void refreshDimensions() {
       EntityDimensions entitydimensions = this.dimensions;
       Pose pose = this.getPose();
-      EntityDimensions entitydimensions1 = this.getDimensions(pose);
-      this.dimensions = entitydimensions1;
-      this.eyeHeight = this.getEyeHeight(pose, entitydimensions1);
+      EntityDimensions CurrentDimension = this.getDimensions(pose);
+      this.dimensions = CurrentDimension;
+      this.eyeHeight = this.getEyeHeight(pose, CurrentDimension);
       this.reapplyPosition();
-      boolean flag = (double)entitydimensions1.width <= 4.0D && (double)entitydimensions1.height <= 4.0D;
-      if (!this.level().isClientSide && !this.firstTick && !this.noPhysics && flag && (entitydimensions1.width > entitydimensions.width || entitydimensions1.height > entitydimensions.height) && !(this instanceof Player)) {
+      boolean flag = (double)CurrentDimension.width <= 4 && (double)CurrentDimension.height <= 4;
+      if (!this.level().isClientSide && !this.firstTick && !this.noPhysics && flag && (CurrentDimension.width > entitydimensions.width || CurrentDimension.height > entitydimensions.height) && !(this instanceof Player)) {
          Vec3 vec3 = this.position().add(0.0D, (double)entitydimensions.height / 2.0D, 0.0D);
-         double d0 = (double)Math.max(0.0F, entitydimensions1.width - entitydimensions.width) + 1.0E-6D;
-         double d1 = (double)Math.max(0.0F, entitydimensions1.height - entitydimensions.height) + 1.0E-6D;
+         double d0 = (double)Math.max(0.0F, CurrentDimension.width - entitydimensions.width) + 1.0E-6D;
+         double d1 = (double)Math.max(0.0F, CurrentDimension.height - entitydimensions.height) + 1.0E-6D;
          VoxelShape voxelshape = Shapes.create(AABB.ofSize(vec3, d0, d1, d0));
-         this.level().findFreePosition(this, voxelshape, vec3, (double)entitydimensions1.width, (double)entitydimensions1.height, (double)entitydimensions1.width).ifPresent((p_185956_) -> {
-            this.setPos(p_185956_.add(0.0D, (double)(-entitydimensions1.height) / 2.0D, 0.0D));
+         this.level().findFreePosition(this, voxelshape, vec3, (double)CurrentDimension.width, (double)CurrentDimension.height, (double)CurrentDimension.width).ifPresent((p_185956_) -> {
+            this.setPos(p_185956_.add(0.0D, (double)(-CurrentDimension.height) / 2.0D, 0.0D));
          });
       }
 
