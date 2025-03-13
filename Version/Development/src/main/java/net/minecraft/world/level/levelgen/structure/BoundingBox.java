@@ -13,6 +13,7 @@ import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 public class BoundingBox {
@@ -44,7 +45,7 @@ public class BoundingBox {
       this.maxZ = p_71006_;
       if (p_71004_ < p_71001_ || p_71005_ < p_71002_ || p_71006_ < p_71003_) {
          String s = "Invalid bounding box data, inverted bounds for: " + this;
-         if (SharedConstants.IS_RUNNING_IN_IDE) {
+         if (SurvivalTools.Dev) {
             throw new IllegalStateException(s);
          }
 

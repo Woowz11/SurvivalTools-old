@@ -358,7 +358,8 @@ public class LocalPlayer extends AbstractClientPlayer {
    }
 
    public void sendCrawl() {
-      this.connection.send(new ServerboundPlayerCommandPacket(this, ServerboundPlayerCommandPacket.Action.DO_CRAWL));
+      this.doCrawl();
+      this.connection.send(new ServerboundPlayerCommandPacket(this, ServerboundPlayerCommandPacket.Action.ST_SINGLE_ACTION, 0));
    }
 
    public StatsCounter getStats() {

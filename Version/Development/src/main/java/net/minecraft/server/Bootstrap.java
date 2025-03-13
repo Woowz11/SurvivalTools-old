@@ -28,6 +28,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.FireBlock;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 public class Bootstrap {
@@ -120,7 +121,7 @@ public class Bootstrap {
       checkBootstrapCalled(() -> {
          return "validate";
       });
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          getMissingTranslations().forEach((p_179915_) -> {
             LOGGER.error("Missing translations: {}", (Object)p_179915_);
          });

@@ -28,26 +28,23 @@ void ConnectMinecraftLog(std::atomic<bool>& Work) {
 	std::streampos endPos = LogFile.tellg();
 
 	while (Work) {
-		// Проверяем, изменился ли размер файла
-		LogFile.clear(); // Сбрасываем флаги ошибок
+		LogFile.clear();
 		LogFile.seekg(0, std::ios::end);
 		std::streampos currentPos = LogFile.tellg();
 
 		if (currentPos < endPos) {
-			// Если файл уменьшился, значит, он был очищен или перезаписан
 			endPos = 0;
 			LogFile.clear();
 			LogFile.seekg(0, std::ios::beg);
 		}
 
 		if (currentPos > endPos) {
-			// Если файл увеличился, читаем новые строки
 			LogFile.seekg(endPos);
 			std::string line;
 			while (std::getline(LogFile, line)) {
 				std::cout << line << std::endl;
 			}
-			endPos = currentPos; // Обновляем позицию конца
+			endPos = currentPos;
 		}
 
 		std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -68,7 +65,6 @@ void RunTestMinecraft() {
 	std::string Javaw = "W:\\STLauncher\\S\\j\\bin\\javaw.exe";
 	std::string MinecraftPath = "W:\\STLauncher\\S\\m";
 
-	std::string AssetsPath = MinecraftPath + "\\assets";
 	std::string MinecraftVersionFolder = (DevelopingVersion ? "W:\\Other\\SurvivalTools\\Version" : MinecraftPath + "\\versions\\1.20.2");
 	std::string Natives = MinecraftVersionFolder + "\\natives";
 	std::string LibrariesPath = MinecraftPath + "\\libraries";
@@ -83,8 +79,6 @@ void RunTestMinecraft() {
 	std::string UUID_ID = "null";//"e793585150c23b01bc55178a6ad7231d";
 	//std::string UUID             = "--uuid " + UUID_ID;
 	std::string AccessToken = "--accessToken " + UUID_ID;
-	std::string AssetIndex = "--assetIndex 8";
-	std::string AssetsDir = "--assetsDir " + AssetsPath;
 	std::string GameDir = "--gameDir " + MinecraftPath;
 	std::string UserName = "--username " + Nickname;
 	std::string MainClass = "-Xss2M net.minecraft.client.main.Main";
@@ -181,8 +175,6 @@ void RunTestMinecraft() {
 	Arguments.push_back(MainClass);
 	Arguments.push_back(UserName);
 	Arguments.push_back(GameDir);
-	Arguments.push_back(AssetsDir);
-	Arguments.push_back(AssetIndex);
 	//Arguments.push_back(UUID);
 	Arguments.push_back(AccessToken);
 	Arguments.push_back(ClientID);

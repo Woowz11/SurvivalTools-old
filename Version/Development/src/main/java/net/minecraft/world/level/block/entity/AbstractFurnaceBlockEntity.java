@@ -44,6 +44,7 @@ import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.st.SurvivalTools;
 
 public abstract class AbstractFurnaceBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, RecipeCraftingHolder, StackedContentsCompatible {
    protected static final int SLOT_INPUT = 0;
@@ -189,7 +190,7 @@ public abstract class AbstractFurnaceBlockEntity extends BaseContainerBlockEntit
    private static void add(Map<Item, Integer> p_58375_, ItemLike p_58376_, int p_58377_) {
       Item item = p_58376_.asItem();
       if (isNeverAFurnaceFuel(item)) {
-         if (SharedConstants.IS_RUNNING_IN_IDE) {
+         if (SurvivalTools.Dev) {
             throw (IllegalStateException)Util.pauseInIde(new IllegalStateException("A developer tried to explicitly make fire resistant item " + item.getName((ItemStack)null).getString() + " a furnace fuel. That will not work!"));
          }
       } else {

@@ -57,7 +57,6 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
    private final Font font;
    public final Options options;
    private final EntityModelSet entityModels;
-   private boolean shouldRenderShadow = true;
    private boolean renderHitBoxes;
    private static Minecraft minecraft = Minecraft.getInstance();
 
@@ -94,10 +93,6 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
 
    public void overrideCameraOrientation(Quaternionf p_254264_) {
       this.cameraOrientation = p_254264_;
-   }
-
-   public void setRenderShadow(boolean p_114469_) {
-      this.shouldRenderShadow = p_114469_;
    }
 
    public void setRenderHitBoxes(boolean p_114474_) {
@@ -184,6 +179,11 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
    }
    
    private static void renderHitbox(PoseStack Pose, MultiBufferSource MBuffer, Entity Target, float p_114445_, int p_114393_) {
+      float Scale = 1;
+      if (Target instanceof LivingEntity){
+         Scale = ((LivingEntity)Target).getScale();
+      }
+      
       VertexConsumer LinesBuffer = MBuffer.getBuffer(RenderType.lines());
       AABB BodyBox = Target.getBoundingBox().move(-Target.getX(), -Target.getY(), -Target.getZ());
       float R = 1; float G = 1; float B = 1;
@@ -207,11 +207,11 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
          LevelRenderer.renderLineBox(Pose, LinesBuffer, vec3.x - (double)f, vec3.y, vec3.z - (double)f, vec3.x + (double)f, vec3.y + 0.0625D, vec3.z + (double)f, 1.0F, 1.0F, 0.0F, 1.0F);
       }
 
-      Vec3 vec31 = Target.getViewVector(p_114445_);
+      Vec3 ViewVector = Target.getViewVector(p_114445_).scale(Scale);
       Matrix4f matrix4f = Pose.last().pose();
       Matrix3f matrix3f = Pose.last().normal();
-      LinesBuffer.vertex(matrix4f, 0.0F, Target.getEyeHeight(), 0.0F).color(0, 0, 255, 255).normal(matrix3f, (float)vec31.x, (float)vec31.y, (float)vec31.z).endVertex();
-      LinesBuffer.vertex(matrix4f, (float)(vec31.x * 2.0D), (float)((double)Target.getEyeHeight() + vec31.y * 2.0D), (float)(vec31.z * 2.0D)).color(0, 0, 255, 255).normal(matrix3f, (float)vec31.x, (float)vec31.y, (float)vec31.z).endVertex();
+      LinesBuffer.vertex(matrix4f, 0.0F, Target.getEyeHeight(), 0.0F).color(0, 0, 255, 255).normal(matrix3f, (float)ViewVector.x, (float)ViewVector.y, (float)ViewVector.z).endVertex();
+      LinesBuffer.vertex(matrix4f, (float)(ViewVector.x * 2.0D), (float)((double)Target.getEyeHeight() + ViewVector.y * 2.0D), (float)(ViewVector.z * 2.0D)).color(0, 0, 255, 255).normal(matrix3f, (float)ViewVector.x, (float)ViewVector.y, (float)ViewVector.z).endVertex();
    }
 
    private void renderFlame(PoseStack p_114454_, MultiBufferSource p_114455_, Entity p_114456_) {

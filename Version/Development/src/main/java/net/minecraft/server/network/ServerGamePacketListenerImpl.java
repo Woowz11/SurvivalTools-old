@@ -1340,8 +1340,16 @@ public class ServerGamePacketListenerImpl extends ServerCommonPacketListenerImpl
                this.player.stopFallFlying();
             }
             break;
-         case DO_CRAWL:
-            this.player.doCrawl();
+         case ST_SINGLE_ACTION:
+            int i = p_9891_.getData();
+            switch (i){
+               case 0:
+                  this.player.doCrawl();
+                  break;
+               default:
+                  LogUtils.getLogger().info("Не найдена комманда [" + i + "] для передачи ST_SINGLE_ACTION!");
+                  break;
+            }
             break;
          default:
             throw new IllegalArgumentException("Invalid client command!");

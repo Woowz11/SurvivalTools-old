@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 import net.minecraft.SharedConstants;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 public class Eula {
@@ -16,7 +17,7 @@ public class Eula {
 
    public Eula(Path p_135943_) {
       this.file = p_135943_;
-      this.agreed = SharedConstants.IS_RUNNING_IN_IDE || this.readFile();
+      this.agreed = SurvivalTools.Dev || this.readFile();
    }
 
    private boolean readFile() {
@@ -36,7 +37,7 @@ public class Eula {
    }
 
    private void saveDefaults() {
-      if (!SharedConstants.IS_RUNNING_IN_IDE) {
+      if (!SurvivalTools.Dev) {
          try (OutputStream outputstream = Files.newOutputStream(this.file)) {
             Properties properties = new Properties();
             properties.setProperty("eula", "false");

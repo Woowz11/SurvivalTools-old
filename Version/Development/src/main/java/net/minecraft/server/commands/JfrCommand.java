@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.util.profiling.jfr.Environment;
 import net.minecraft.util.profiling.jfr.JvmProfiler;
+import net.st.SurvivalTools;
 
 public class JfrCommand {
    private static final SimpleCommandExceptionType START_FAILED = new SimpleCommandExceptionType(Component.translatable("commands.jfr.start.failed"));
@@ -50,7 +51,7 @@ public class JfrCommand {
    private static int stopJfr(CommandSourceStack p_183659_) throws CommandSyntaxException {
       try {
          Path path = Paths.get(".").relativize(JvmProfiler.INSTANCE.stop().normalize());
-         Path path1 = p_183659_.getServer().isPublished() && !SharedConstants.IS_RUNNING_IN_IDE ? path : path.toAbsolutePath();
+         Path path1 = p_183659_.getServer().isPublished() && !SurvivalTools.Dev ? path : path.toAbsolutePath();
          Component component = Component.literal(path.toString()).withStyle(ChatFormatting.UNDERLINE).withStyle((p_183655_) -> {
             return p_183655_.withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, path1.toString())).withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("chat.copy.click")));
          });

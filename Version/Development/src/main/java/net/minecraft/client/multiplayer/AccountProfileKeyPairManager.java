@@ -29,6 +29,7 @@ import net.minecraft.world.entity.player.ProfileKeyPair;
 import net.minecraft.world.entity.player.ProfilePublicKey;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 @OnlyIn(Dist.CLIENT)
@@ -64,7 +65,7 @@ public class AccountProfileKeyPairManager implements ProfileKeyPairManager {
    private CompletableFuture<Optional<ProfileKeyPair>> readOrFetchProfileKeyPair(Optional<ProfileKeyPair> p_254074_) {
       return CompletableFuture.supplyAsync(() -> {
          if (p_254074_.isPresent() && !p_254074_.get().dueRefresh()) {
-            if (!SharedConstants.IS_RUNNING_IN_IDE) {
+            if (!SurvivalTools.Dev) {
                this.writeProfileKeyPair((ProfileKeyPair)null);
             }
 
@@ -104,7 +105,7 @@ public class AccountProfileKeyPairManager implements ProfileKeyPairManager {
       }
 
       if (p_254227_ != null) {
-         if (SharedConstants.IS_RUNNING_IN_IDE) {
+         if (SurvivalTools.Dev) {
             ProfileKeyPair.CODEC.encodeStart(JsonOps.INSTANCE, p_254227_).result().ifPresent((p_254406_) -> {
                try {
                   Files.createDirectories(this.profileKeyPairPath.getParent());

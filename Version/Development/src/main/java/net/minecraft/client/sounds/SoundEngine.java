@@ -33,6 +33,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.SurvivalTools;
 import org.joml.Vector3f;
 import org.slf4j.Logger;
 import org.slf4j.Marker;
@@ -371,7 +372,7 @@ public class SoundEngine {
                            CompletableFuture<ChannelAccess.ChannelHandle> completablefuture = this.channelAccess.createHandle(sound.shouldStream() ? Library.Pool.STREAMING : Library.Pool.STATIC);
                            ChannelAccess.ChannelHandle channelaccess$channelhandle = completablefuture.join();
                            if (channelaccess$channelhandle == null) {
-                              if (SharedConstants.IS_RUNNING_IN_IDE) {
+                              if (SurvivalTools.Dev) {
                                  LOGGER.warn("Failed to create new sound handle");
                               }
 

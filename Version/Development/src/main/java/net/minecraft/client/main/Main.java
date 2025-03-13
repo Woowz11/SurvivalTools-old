@@ -73,8 +73,6 @@ public class Main {
       OptionSpec<String>  opt_QuickPlayS    = OP.accepts("quickPlaySingleplayer").withRequiredArg();
       OptionSpec<String>  opt_QuickPlayM    = OP.accepts("quickPlayMultiplayer" ).withRequiredArg();
       OptionSpec<File>    opt_MinecraftDir  = OP.accepts("gameDir"              ).withRequiredArg().ofType(File.class).defaultsTo(new File("."));
-      OptionSpec<File>    opt_AssetsDir     = OP.accepts("assetsDir"            ).withRequiredArg().ofType(File.class);
-      OptionSpec<File>    opt_ResPackDir    = OP.accepts("resourcePackDir"      ).withRequiredArg().ofType(File.class);
       OptionSpec<String>  opt_ProxyHost     = OP.accepts("proxyHost"            ).withRequiredArg();
       OptionSpec<Integer> opt_ProxyPort     = OP.accepts("proxyPort"            ).withRequiredArg().defaultsTo("8080").ofType(Integer.class);
       OptionSpec<String>  opt_ProxyUser     = OP.accepts("proxyUser"            ).withRequiredArg();
@@ -90,7 +88,6 @@ public class Main {
       OptionSpec<Integer> opt_FHeight       = OP.accepts("fullscreenHeight"     ).withRequiredArg().ofType(Integer.class);
       OptionSpec<String>  opt_UserProp      = OP.accepts("userProperties"       ).withRequiredArg().defaultsTo("{}");
       OptionSpec<String>  opt_ProfProp      = OP.accepts("profileProperties"    ).withRequiredArg().defaultsTo("{}");
-      OptionSpec<String>  opt_AssetIndex    = OP.accepts("assetIndex"           ).withRequiredArg();
 
       /* Аргументы SurvivalTools */
       OP.accepts("dev"          ); /* Версия в редакторе? */
@@ -137,12 +134,11 @@ public class Main {
       Gson gson = (new GsonBuilder()).registerTypeAdapter(PropertyMap.class, new PropertyMap.Serializer()).create();
       PropertyMap propertymap = GsonHelper.fromJson(gson, parseArgument(OS, opt_UserProp), PropertyMap.class);
       PropertyMap propertymap1 = GsonHelper.fromJson(gson, parseArgument(OS, opt_ProfProp), PropertyMap.class);
-      String s4 = SurvivalTools.Dev ? "Dev" : "GameReady";
-      File file1 = parseArgument(OS, opt_MinecraftDir);
-      File file2 = OS.has(opt_AssetsDir) ? parseArgument(OS, opt_AssetsDir) : new File(file1, "assets/");
-      File file3 = OS.has(opt_ResPackDir) ? parseArgument(OS, opt_ResPackDir) : new File(file1, "resourcepacks/");
+      String GameVersionType = SurvivalTools.Dev ? "Dev" : "GameReady";
+      File MinecraftDirFile = parseArgument(OS, opt_MinecraftDir);
+      File ResPackDirFile = new File(MinecraftDirFile, "resourcepacks/");
+      File CacheDirFile = new File(MinecraftDirFile, "cache/");
       UUID uuid = OS.has(opt_UUID) ? UndashedUuid.fromStringLenient(opt_UUID.value(OS)) : UUIDUtil.createOfflinePlayerUUID(opt_Username.value(OS));
-      String s5 = OS.has(opt_AssetIndex) ? opt_AssetIndex.value(OS) : null;
       String s6 = OS.valueOf(opt_XUID);
       String s7 = OS.valueOf(opt_ClientID);
       String s8 = parseArgument(OS, opt_QuickPlayPath);
@@ -160,7 +156,7 @@ public class Main {
       User.Type UserType = SurvivalTools.Dev ? User.Type.INDEV : User.Type.REGISTERED; /* Тип пользователя */
 
       User user = new User(opt_Username.value(OS), uuid, opt_AccessToken.value(OS), emptyStringToEmptyOptional(s6), emptyStringToEmptyOptional(s7), UserType);
-      GameConfig gameconfig = new GameConfig(new GameConfig.UserData(user, propertymap, propertymap1, proxy), new DisplayData(WindowWidth, WindowHeight, FullscreenWidth, FullscreenHeight, b_Fullscreen), new GameConfig.FolderData(file1, file3, file2, s5), new GameConfig.GameData(false, "SurvivalTools", s4, b_DisableMultiplayer, b_DisableChat), new GameConfig.QuickPlayData(s8, s9, s10, null));
+      GameConfig gameconfig = new GameConfig(new GameConfig.UserData(user, propertymap, propertymap1, proxy), new DisplayData(WindowWidth, WindowHeight, FullscreenWidth, FullscreenHeight, b_Fullscreen), new GameConfig.FolderData(MinecraftDirFile, ResPackDirFile, CacheDirFile), new GameConfig.GameData(false, "SurvivalTools", GameVersionType, b_DisableMultiplayer, b_DisableChat), new GameConfig.QuickPlayData(s8, s9, s10, null));
       Thread thread = new Thread("Поток (Завершение работы клиента)") {
          public void run() {
             Minecraft minecraft1 = Minecraft.getInstance();

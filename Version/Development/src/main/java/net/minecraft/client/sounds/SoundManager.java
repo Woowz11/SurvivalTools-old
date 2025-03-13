@@ -36,6 +36,7 @@ import net.minecraft.util.valueproviders.ConstantFloat;
 import net.minecraft.util.valueproviders.MultipliedFloats;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 @OnlyIn(Dist.CLIENT)
@@ -99,7 +100,7 @@ public class SoundManager extends SimplePreparableReloadListener<SoundManager.Pr
 
    protected void apply(SoundManager.Preparations p_120377_, ResourceManager p_120378_, ProfilerFiller p_120379_) {
       p_120377_.apply(this.registry, this.soundCache, this.soundEngine);
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          for(ResourceLocation resourcelocation : this.registry.keySet()) {
             WeighedSoundEvents weighedsoundevents = this.registry.get(resourcelocation);
             if (!ComponentUtils.isTranslationResolvable(weighedsoundevents.getSubtitle()) && BuiltInRegistries.SOUND_EVENT.containsKey(resourcelocation)) {

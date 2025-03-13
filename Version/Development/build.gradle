@@ -74,8 +74,6 @@ jar {
     }
 }
 
-var assetsFolder = file('run/assets')
-
 tasks.register('runclient', JavaExec) {
     group = "MCP"
     description = "Runs the client"
@@ -90,8 +88,6 @@ tasks.register('runclient', JavaExec) {
     workingDir runFolder
     args '--checkGlErrors'
     args '--gameDir', runFolder
-    args '--assetsDir', runFolder.relativePath(assetsFolder)
-    args '--assetIndex', versionJson.assetIndex.id
     args '--accessToken', '0'
 
     args '--dev'

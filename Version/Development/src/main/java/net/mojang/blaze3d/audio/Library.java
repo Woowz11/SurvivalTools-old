@@ -14,6 +14,7 @@ import net.minecraft.SharedConstants;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.SurvivalTools;
 import org.lwjgl.openal.AL;
 import org.lwjgl.openal.AL10;
 import org.lwjgl.openal.ALC;
@@ -270,7 +271,7 @@ public class Library {
       @Nullable
       public Channel acquire() {
          if (this.activeChannels.size() >= this.limit) {
-            if (SharedConstants.IS_RUNNING_IN_IDE) {
+            if (SurvivalTools.Dev) {
                Library.LOGGER.warn("Maximum sound pool size {} reached", (int)this.limit);
             }
 

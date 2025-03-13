@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import net.minecraft.SharedConstants;
 import net.minecraft.Util;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 public class Weight {
@@ -33,7 +34,7 @@ public class Weight {
       if (p_146285_ < 0) {
          throw (IllegalArgumentException)Util.pauseInIde(new IllegalArgumentException("Weight should be >= 0"));
       } else {
-         if (p_146285_ == 0 && SharedConstants.IS_RUNNING_IN_IDE) {
+         if (p_146285_ == 0 && SurvivalTools.Dev) {
             LOGGER.warn("Found 0 weight, make sure this is intentional!");
          }
 

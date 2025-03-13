@@ -51,6 +51,7 @@ import net.minecraft.world.level.lighting.ChunkSkyLightSources;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.ticks.SerializableTickContainer;
 import net.minecraft.world.ticks.TickContainerAccess;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 public abstract class ChunkAccess implements BlockGetter, BiomeManager.NoiseBiomeSource, LightChunk, StructureAccess {
@@ -173,7 +174,7 @@ public abstract class ChunkAccess implements BlockGetter, BiomeManager.NoiseBiom
    public int getHeight(Heightmap.Types p_62080_, int p_62081_, int p_62082_) {
       Heightmap heightmap = this.heightmaps.get(p_62080_);
       if (heightmap == null) {
-         if (SharedConstants.IS_RUNNING_IN_IDE && this instanceof LevelChunk) {
+         if (SurvivalTools.Dev && this instanceof LevelChunk) {
             LOGGER.error("Unprimed heightmap: " + p_62080_ + " " + p_62081_ + " " + p_62082_);
          }
 

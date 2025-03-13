@@ -17,6 +17,7 @@ import javax.annotation.Nullable;
 import net.minecraft.SharedConstants;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.SurvivalTools;
 import org.lwjgl.system.MemoryUtil;
 import org.slf4j.Logger;
 
@@ -29,7 +30,7 @@ public class TextureUtil {
 
    public static int generateTextureId() {
       RenderSystem.assertOnRenderThreadOrInit();
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          int[] aint = new int[ThreadLocalRandom.current().nextInt(15) + 1];
          GlStateManager._genTextures(aint);
          int i = GlStateManager._genTexture();

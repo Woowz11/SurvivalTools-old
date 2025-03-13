@@ -23,6 +23,7 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.level.validation.DirectoryValidator;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.SurvivalTools;
 
 @OnlyIn(Dist.CLIENT)
 public class ClientPackSource extends BuiltInPackSource {
@@ -35,15 +36,15 @@ public class ClientPackSource extends BuiltInPackSource {
    @Nullable
    private final Path externalAssetDir;
 
-   public ClientPackSource(Path AssetsPath, DirectoryValidator p_299963_) {
-      super(PackType.CLIENT_RESOURCES, createVanillaPackSource(AssetsPath), PACKS_DIR, p_299963_);
-      this.externalAssetDir = this.findExplodedAssetPacks(AssetsPath);
+   public ClientPackSource(DirectoryValidator DirValidator) {
+      super(PackType.CLIENT_RESOURCES, createVanillaPackSource(), PACKS_DIR, DirValidator);
+      this.externalAssetDir = null;
    }
 
    @Nullable
-   private Path findExplodedAssetPacks(Path p_251339_) {
-      if (SharedConstants.IS_RUNNING_IN_IDE && p_251339_.getFileSystem() == FileSystems.getDefault()) {
-         Path path = p_251339_.getParent().resolve("resourcepacks");
+   private Path findExplodedAssetPacks(Path AssetsPath) {
+      if (SurvivalTools.Dev && AssetsPath.getFileSystem() == FileSystems.getDefault()) {
+         Path path = AssetsPath.getParent().resolve("resourcepacks");
          if (Files.isDirectory(path)) {
             return path;
          }
@@ -52,9 +53,9 @@ public class ClientPackSource extends BuiltInPackSource {
       return null;
    }
 
-   private static VanillaPackResources createVanillaPackSource(Path AssetsPath) {
+   private static VanillaPackResources createVanillaPackSource() {
       VanillaPackResourcesBuilder VanillaResourcePackBuilder = (new VanillaPackResourcesBuilder()).setMetadata(BUILT_IN_METADATA).exposeNamespace("minecraft");
-      return VanillaResourcePackBuilder.applyDevelopmentConfig().pushJarResources().pushAssetPath(PackType.CLIENT_RESOURCES, AssetsPath).build();
+      return VanillaResourcePackBuilder.applyDevelopmentConfig().pushJarResources().build();
    }
 
    protected Component getPackTitle(String p_250421_) {

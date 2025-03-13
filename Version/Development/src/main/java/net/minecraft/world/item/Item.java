@@ -93,14 +93,6 @@ public class Item implements FeatureElement, ItemLike {
       this.isFireResistant       = ItemProp.isFireResistant;
       this.requiredFeatures      = ItemProp.requiredFeatures;
       this.craftingRemainingItem = ItemProp.craftingRemainingItem;
-
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
-         String s = this.getClass().getSimpleName();
-         if (!s.endsWith("Item")) {
-            LOGGER.error("Item classes should end with Item and {} doesn't.", (Object)s);
-         }
-      }
-
    }
 
    /** @deprecated */

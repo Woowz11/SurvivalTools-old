@@ -32,19 +32,12 @@ public class GameConfig {
    public static class FolderData {
       public final File gameDirectory;
       public final File resourcePackDirectory;
-      public final File assetDirectory;
-      @Nullable
-      public final String assetIndex;
+      public final File cacheDirectory;
 
-      public FolderData(File GameDir, File ResPackDir, File AssetsDir, @Nullable String AssetsIndex) {
+      public FolderData(File GameDir, File ResPackDir, File CacheDir) {
          this.gameDirectory         = GameDir;
          this.resourcePackDirectory = ResPackDir;
-         this.assetDirectory        = AssetsDir;
-         this.assetIndex            = AssetsIndex;
-      }
-
-      public Path getExternalAssetSource() {
-         return this.assetIndex == null ? this.assetDirectory.toPath() : IndexedAssetSource.createIndexFs(this.assetDirectory.toPath(), this.assetIndex);
+         this.cacheDirectory        = CacheDir;
       }
    }
 

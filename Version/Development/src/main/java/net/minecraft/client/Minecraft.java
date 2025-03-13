@@ -264,6 +264,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    private static final Component SOCIAL_INTERACTIONS_NOT_AVAILABLE = Component.translatable("multiplayer.socialInteractions.not_available");
    public static final String UPDATE_DRIVERS_ADVICE = "Please make sure you have up-to-date drivers (see aka.ms/mcdriver for instructions).";
    private final Path resourcePackDirectory;
+   private final Path cacheDirectory;
    private final CompletableFuture<ProfileResult> profileFuture;
    private final TextureManager textureManager;
    private final DataFixer fixerUpper;
@@ -400,13 +401,13 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       instance = this;
 
       this.gameDirectory = Config.location.gameDirectory;
-      File file1 = Config.location.assetDirectory;
       this.resourcePackDirectory = Config.location.resourcePackDirectory.toPath();
+      this.cacheDirectory = Config.location.cacheDirectory.toPath();
       this.launchedVersion = Config.game.launchVersion;
       this.versionType = Config.game.versionType;
       Path path = this.gameDirectory.toPath();
       this.directoryValidator = LevelStorageSource.parseValidator(path.resolve("allowed_symlinks.txt"));
-      ClientPackSource AssetsPath = new ClientPackSource(Config.location.getExternalAssetSource(), this.directoryValidator);
+      ClientPackSource AssetsPath = new ClientPackSource(this.directoryValidator);
       this.downloadedPackSource = new DownloadedPackSource(new File(this.gameDirectory, "server-resource-packs"));
       RepositorySource repositorysource = new FolderRepositorySource(this.resourcePackDirectory, PackType.CLIENT_RESOURCES, PackSource.DEFAULT, this.directoryValidator);
       this.resourcePackRepository = new PackRepository(AssetsPath, this.downloadedPackSource, repositorysource);
@@ -471,7 +472,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.resourceManager.registerReloadListener(this.languageManager);
       this.textureManager = new TextureManager(this.resourceManager);
       this.resourceManager.registerReloadListener(this.textureManager);
-      this.skinManager = new SkinManager(this.textureManager, file1.toPath().resolve("skins"), this.minecraftSessionService, this);
+      this.skinManager = new SkinManager(this.textureManager, this.cacheDirectory.resolve("skins"), this.minecraftSessionService, this);
       this.levelSource = new LevelStorageSource(path.resolve("saves"), path.resolve("backups"), this.directoryValidator, this.fixerUpper);
       this.commandHistory = new CommandHistory(path);
       this.soundManager = new SoundManager(this.options);
@@ -565,7 +566,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          Util.ifElse(p_296164_, (p_296162_) -> {
             this.rollbackResourcePacks(p_296162_, minecraft$gameloadcookie);
          }, () -> {
-            if (SharedConstants.IS_RUNNING_IN_IDE) {
+            if (SurvivalTools.Dev) {
                this.selfTest();
             }
 
@@ -993,7 +994,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    }
 
    public void setScreen(@Nullable Screen p_91153_) {
-      if (SharedConstants.IS_RUNNING_IN_IDE && Thread.currentThread() != this.gameThread) {
+      if (SurvivalTools.Dev && Thread.currentThread() != this.gameThread) {
          LOGGER.error("setScreen вызывается из неигрового потока!");
       }
 
@@ -1870,6 +1871,10 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          }
       }
 
+      while(this.options.keyCrawl.consumeClick()){
+         this.player.sendCrawl();
+      }
+
       while(this.options.keySmoothCamera.consumeClick()) {
          this.options.smoothCamera = !this.options.smoothCamera;
       }
@@ -1965,10 +1970,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
 
       if (this.options.keyUse.isDown() && this.rightClickDelay == 0 && !this.player.isUsingItem()) {
          this.startUseItem();
-      }
-
-      if (this.options.keyCrawl.consumeClick()){
-         this.player.sendCrawl();
       }
 
       this.continueAttack(this.screen == null && !flag2 && this.options.keyAttack.isDown() && this.mouseHandler.isMouseGrabbed());

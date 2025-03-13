@@ -104,19 +104,15 @@ public class KeyMapping implements Comparable<KeyMapping> {
       CATEGORIES.add(p_90828_);
    }
 
-   public boolean isDown() {
-      return this.isDown;
-   }
+   public boolean isDown() { return this.isDown; }
 
-   public String getCategory() {
-      return this.category;
-   }
+   public String getCategory() { return this.category; }
 
    public boolean consumeClick() {
       if (this.clickCount == 0) {
          return false;
       } else {
-         --this.clickCount;
+         this.clickCount--;
          return true;
       }
    }
@@ -126,17 +122,11 @@ public class KeyMapping implements Comparable<KeyMapping> {
       this.setDown(false);
    }
 
-   public String getName() {
-      return this.name;
-   }
+   public String getName() { return this.name; }
 
-   public InputConstants.Key getDefaultKey() {
-      return this.defaultKey;
-   }
+   public InputConstants.Key getDefaultKey() { return this.defaultKey; }
 
-   public void setKey(InputConstants.Key p_90849_) {
-      this.key = p_90849_;
-   }
+   public void setKey(InputConstants.Key p_90849_) { this.key = p_90849_; }
 
    public int compareTo(KeyMapping p_90841_) {
       return this.category.equals(p_90841_.category) ? I18n.get(this.name).compareTo(I18n.get(p_90841_.name)) : CATEGORY_SORT_ORDER.get(this.category).compareTo(CATEGORY_SORT_ORDER.get(p_90841_.category));
@@ -149,13 +139,9 @@ public class KeyMapping implements Comparable<KeyMapping> {
       } : keymapping::getTranslatedKeyMessage;
    }
 
-   public boolean same(KeyMapping p_90851_) {
-      return this.key.equals(p_90851_.key);
-   }
+   public boolean same(KeyMapping p_90851_) { return this.key.equals(p_90851_.key); }
 
-   public boolean isUnbound() {
-      return this.key.equals(InputConstants.UNKNOWN);
-   }
+   public boolean isUnbound() { return this.key.equals(InputConstants.UNKNOWN); }
 
    public boolean matches(int p_90833_, int p_90834_) {
       if (p_90833_ == InputConstants.UNKNOWN.getValue()) {
@@ -169,19 +155,11 @@ public class KeyMapping implements Comparable<KeyMapping> {
       return this.key.getType() == InputConstants.Type.MOUSE && this.key.getValue() == p_90831_;
    }
 
-   public Component getTranslatedKeyMessage() {
-      return this.key.getDisplayName();
-   }
+   public Component getTranslatedKeyMessage() { return this.key.getDisplayName(); }
 
-   public boolean isDefault() {
-      return this.key.equals(this.defaultKey);
-   }
+   public boolean isDefault() { return this.key.equals(this.defaultKey); }
 
-   public String saveString() {
-      return this.key.getName();
-   }
+   public String saveString() { return this.key.getName(); }
 
-   public void setDown(boolean p_90846_) {
-      this.isDown = p_90846_;
-   }
+   public void setDown(boolean p_90846_) { this.isDown = p_90846_; }
 }

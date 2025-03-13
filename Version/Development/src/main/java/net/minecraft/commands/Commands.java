@@ -120,6 +120,7 @@ import net.minecraft.server.commands.data.DataCommands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.jfr.JvmProfiler;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 public class Commands {
@@ -196,7 +197,7 @@ public class Commands {
          JfrCommand.register(this.dispatcher);
       }
 
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          TestCommand.register(this.dispatcher);
          SpawnArmorTrimsCommand.register(this.dispatcher);
          if (p_230943_.includeDedicated) {
@@ -287,7 +288,7 @@ public class Commands {
             commandsourcestack.sendFailure(Component.translatable("command.failed").withStyle((p_82137_) -> {
                return p_82137_.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, mutablecomponent));
             }));
-            if (SharedConstants.IS_RUNNING_IN_IDE) {
+            if (SurvivalTools.Dev) {
                commandsourcestack.sendFailure(Component.literal(Util.describeError(exception)));
                LOGGER.error("'/{}' threw an exception", p_242841_, exception);
             }

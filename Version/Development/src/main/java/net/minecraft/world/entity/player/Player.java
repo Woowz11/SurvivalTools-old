@@ -28,7 +28,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.protocol.game.ClientboundPlayerCrawl;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -52,7 +51,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -67,7 +65,6 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Parrot;
@@ -264,8 +261,8 @@ public abstract class Player extends LivingEntity {
       }
 
       int i = 29999999;
-      double d0 = Mth.clamp(this.getX(), -2.9999999E7D, 2.9999999E7D);
-      double d1 = Mth.clamp(this.getZ(), -2.9999999E7D, 2.9999999E7D);
+      double d0 = Mth.clamp(this.getX(), -i, i);
+      double d1 = Mth.clamp(this.getZ(), -i, i);
       if (d0 != this.getX() || d1 != this.getZ()) {
          this.setPos(d0, this.getY(), d1);
       }
@@ -349,9 +346,6 @@ public abstract class Player extends LivingEntity {
 
    public void setCrawl(boolean DoCrawl){
       this.crawl = DoCrawl;
-      if (this instanceof ServerPlayer) {
-         ((ServerPlayer)this).connection.send(new ClientboundPlayerCrawl(DoCrawl));
-      }
    }
 
    public void doCrawl(){

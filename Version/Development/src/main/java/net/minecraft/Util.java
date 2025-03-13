@@ -74,6 +74,7 @@ import net.minecraft.util.SingleKeyCache;
 import net.minecraft.util.TimeSource;
 import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 public class Util {
@@ -241,7 +242,7 @@ public class Util {
          type = DataFixers.getDataFixer().getSchema(DataFixUtils.makeKey(SharedConstants.getCurrentVersion().getDataVersion().getVersion())).getChoiceType(p_137552_, p_137553_);
       } catch (IllegalArgumentException illegalargumentexception) {
          LOGGER.error("No data fixer registered for {}", (Object)p_137553_);
-         if (SharedConstants.IS_RUNNING_IN_IDE) {
+         if (SurvivalTools.Dev) {
             throw illegalargumentexception;
          }
       }
@@ -250,7 +251,7 @@ public class Util {
    }
 
    public static Runnable wrapThreadWithTaskName(String p_143788_, Runnable p_143789_) {
-      return SharedConstants.IS_RUNNING_IN_IDE ? () -> {
+      return SurvivalTools.Dev ? () -> {
          Thread thread = Thread.currentThread();
          String s = thread.getName();
          thread.setName(p_143788_);
@@ -265,7 +266,7 @@ public class Util {
    }
 
    public static <V> Supplier<V> wrapThreadWithTaskName(String p_183947_, Supplier<V> p_183948_) {
-      return SharedConstants.IS_RUNNING_IN_IDE ? () -> {
+      return SurvivalTools.Dev ? () -> {
          Thread thread = Thread.currentThread();
          String s = thread.getName();
          thread.setName(p_183947_);
@@ -430,7 +431,7 @@ public class Util {
 
    public static void logAndPauseIfInIde(String p_143786_) {
       LOGGER.error(p_143786_);
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          doPause(p_143786_);
       }
 
@@ -438,14 +439,14 @@ public class Util {
 
    public static void logAndPauseIfInIde(String p_200891_, Throwable p_200892_) {
       LOGGER.error(p_200891_, p_200892_);
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          doPause(p_200891_);
       }
 
    }
 
    public static <T extends Throwable> T pauseInIde(T p_137571_) {
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          LOGGER.error("Trying to throw a fatal exception, pausing in IDE", p_137571_);
          doPause(p_137571_.getMessage());
       }

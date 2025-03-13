@@ -56,7 +56,7 @@ public class ServerboundPlayerCommandPacket implements Packet<ServerGamePacketLi
       START_RIDING_JUMP,
       STOP_RIDING_JUMP,
       OPEN_INVENTORY,
-      DO_CRAWL,
+      ST_SINGLE_ACTION,
       START_FALL_FLYING;
    }
 }

@@ -40,6 +40,7 @@ import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.LevelStorageSource;
+import net.st.SurvivalTools;
 import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 
@@ -64,7 +65,7 @@ public class StructureTemplateManager {
       this.blockLookup = p_256126_;
       ImmutableList.Builder<StructureTemplateManager.Source> builder = ImmutableList.builder();
       builder.add(new StructureTemplateManager.Source(this::loadFromGenerated, this::listGenerated));
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          builder.add(new StructureTemplateManager.Source(this::loadFromTestStructures, this::listTestStructures));
       }
 

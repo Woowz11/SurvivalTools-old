@@ -20,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.SurvivalTools;
 
 @OnlyIn(Dist.CLIENT)
 public class ClientTelemetryManager implements AutoCloseable {
@@ -64,7 +65,7 @@ public class ClientTelemetryManager implements AutoCloseable {
    }
 
    private TelemetryEventSender createEventSender() {
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (SurvivalTools.Dev) {
          return TelemetryEventSender.DISABLED;
       } else {
          TelemetrySession telemetrysession = this.userApiService.newTelemetrySession(EXECUTOR);

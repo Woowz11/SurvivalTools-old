@@ -130,12 +130,10 @@ public class InventoryScreen extends EffectRenderingInventoryScreen<InventoryMen
          entityrenderdispatcher.overrideCameraOrientation(p_282882_);
       }
 
-      entityrenderdispatcher.setRenderShadow(false);
       RenderSystem.runAsFancy(() -> {
          entityrenderdispatcher.render(p_282466_, 0.0D, 0.0D, 0.0D, 0.0F, 1.0F, p_282665_.pose(), p_282665_.bufferSource(), 15728880);
       });
       p_282665_.flush();
-      entityrenderdispatcher.setRenderShadow(true);
       p_282665_.pose().popPose();
       Lighting.setupFor3DItems();
    }

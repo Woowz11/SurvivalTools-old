@@ -36,10 +36,10 @@ public class SkinManager {
    private final SkinManager.TextureCache capeTextures;
    private final SkinManager.TextureCache elytraTextures;
 
-   public SkinManager(TextureManager p_118812_, Path p_299617_, final MinecraftSessionService p_118814_, final Executor p_299732_) {
-      this.skinTextures = new SkinManager.TextureCache(p_118812_, p_299617_, Type.SKIN);
-      this.capeTextures = new SkinManager.TextureCache(p_118812_, p_299617_, Type.CAPE);
-      this.elytraTextures = new SkinManager.TextureCache(p_118812_, p_299617_, Type.ELYTRA);
+   public SkinManager(TextureManager p_118812_, Path AssetsPath, final MinecraftSessionService p_118814_, final Executor p_299732_) {
+      this.skinTextures = new SkinManager.TextureCache(p_118812_, AssetsPath, Type.SKIN);
+      this.capeTextures = new SkinManager.TextureCache(p_118812_, AssetsPath, Type.CAPE);
+      this.elytraTextures = new SkinManager.TextureCache(p_118812_, AssetsPath, Type.ELYTRA);
       this.skinCache = CacheBuilder.newBuilder().expireAfterAccess(Duration.ofSeconds(15L)).build(new CacheLoader<SkinManager.CacheKey, CompletableFuture<PlayerSkin>>() {
          public CompletableFuture<PlayerSkin> load(SkinManager.CacheKey p_298169_) {
             GameProfile gameprofile = p_298169_.profile();

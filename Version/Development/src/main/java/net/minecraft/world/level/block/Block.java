@@ -170,13 +170,6 @@ public class Block extends BlockBehaviour implements ItemLike {
       this.createBlockStateDefinition(builder);
       this.stateDefinition = builder.create(Block::defaultBlockState, BlockState::new);
       this.registerDefaultState(this.stateDefinition.any());
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
-         String s = this.getClass().getSimpleName();
-         if (!s.endsWith("Block")) {
-            LOGGER.error("Block classes should end with Block and {} doesn't.", (Object)s);
-         }
-      }
-
    }
 
    public static boolean isExceptionForConnection(BlockState p_152464_) {
