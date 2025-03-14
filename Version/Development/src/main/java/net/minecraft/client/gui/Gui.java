@@ -376,7 +376,7 @@ public class Gui {
    private void renderCrosshair(GuiGraphics p_282828_) {
       Options options = this.minecraft.options;
       if (options.getCameraType().isFirstPerson()) {
-         if (this.minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR || this.canRenderCrosshairForSpectator(this.minecraft.hitResult)) {
+         if ((this.minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR || this.canRenderCrosshairForSpectator(this.minecraft.hitResult)) && this.minecraft.gameMode.getPlayerMode() != GameType.SURVIVAL) {
             if (this.debugOverlay.showDebugScreen() && !this.minecraft.player.isReducedDebugInfo() && !options.reducedDebugInfo().get()) {
                Camera camera = this.minecraft.gameRenderer.getMainCamera();
                PoseStack posestack = RenderSystem.getModelViewStack();
@@ -597,7 +597,6 @@ public class Gui {
          p_281906_.drawString(this.getFont(), s, i1, j1, 8453920, false);
          this.minecraft.getProfiler().pop();
       }
-
    }
 
    public void renderSelectedItemName(GuiGraphics p_283501_) {
@@ -692,7 +691,6 @@ public class Gui {
             p_282008_.drawString(this.getFont(), component, l2 + j / 2 - i / 2, k1 - 9, -1, false);
          }
       }
-
    }
 
    private Player getCameraPlayer() {
@@ -895,7 +893,6 @@ public class Gui {
             this.renderHeart(p_282497_, gui$hearttype, k1, l1, flag, false, flag4);
          }
       }
-
    }
 
    private void renderHeart(GuiGraphics p_283024_, Gui.HeartType p_281393_, int p_283636_, int p_283279_, boolean p_283440_, boolean p_282496_, boolean p_301416_) {
@@ -931,7 +928,6 @@ public class Gui {
 
                i1 -= 10;
             }
-
          }
       }
    }
@@ -1043,23 +1039,22 @@ public class Gui {
       if (!p_193833_) {
          this.tick();
       }
-
    }
 
    private void tick() {
       if (this.overlayMessageTime > 0) {
-         --this.overlayMessageTime;
+         this.overlayMessageTime--;
       }
 
       if (this.titleTime > 0) {
-         --this.titleTime;
+         this.titleTime--;
          if (this.titleTime <= 0) {
             this.title = null;
             this.subtitle = null;
          }
       }
 
-      ++this.tickCount;
+      this.tickCount++;
       Entity entity = this.minecraft.getCameraEntity();
       if (entity != null) {
          this.updateVignetteBrightness(entity);
@@ -1071,7 +1066,7 @@ public class Gui {
             this.toolHighlightTimer = 0;
          } else if (!this.lastToolHighlight.isEmpty() && itemstack.is(this.lastToolHighlight.getItem()) && itemstack.getHoverName().equals(this.lastToolHighlight.getHoverName())) {
             if (this.toolHighlightTimer > 0) {
-               --this.toolHighlightTimer;
+               this.toolHighlightTimer--;
             }
          } else {
             this.toolHighlightTimer = (int)(40.0D * this.minecraft.options.notificationDisplayTime().get());
@@ -1127,7 +1122,6 @@ public class Gui {
       if (this.titleTime > 0) {
          this.titleTime = this.titleFadeInTime + this.titleStayTime + this.titleFadeOutTime;
       }
-
    }
 
    public void setSubtitle(Component p_168712_) {
@@ -1195,7 +1189,6 @@ public class Gui {
             p_282761_.drawString(font, SAVING_TEXT, this.screenWidth - j - 10, this.screenHeight - 15, k);
          }
       }
-
    }
 
    @OnlyIn(Dist.CLIENT)

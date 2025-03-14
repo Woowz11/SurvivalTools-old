@@ -22,8 +22,8 @@ public class FontTexture extends AbstractTexture implements Dumpable {
 
    public FontTexture(GlyphRenderTypes p_285000_, boolean p_285085_) {
       this.colored = p_285085_;
-      this.root = new FontTexture.Node(0, 0, 256, 256);
-      TextureUtil.prepareImage(p_285085_ ? NativeImage.InternalGlFormat.RGBA : NativeImage.InternalGlFormat.RED, this.getId(), 256, 256);
+      this.root = new FontTexture.Node(0, 0, SIZE, SIZE);
+      TextureUtil.prepareImage(p_285085_ ? NativeImage.InternalGlFormat.RGBA : NativeImage.InternalGlFormat.RED, this.getId(), SIZE, SIZE);
       this.renderTypes = p_285000_;
    }
 
@@ -43,10 +43,7 @@ public class FontTexture extends AbstractTexture implements Dumpable {
          if (fonttexture$node != null) {
             this.bind();
             p_232569_.upload(fonttexture$node.x, fonttexture$node.y);
-            float f = 256.0F;
-            float f1 = 256.0F;
-            float f2 = 0.01F;
-            return new BakedGlyph(this.renderTypes, ((float)fonttexture$node.x + 0.01F) / 256.0F, ((float)fonttexture$node.x - 0.01F + (float)p_232569_.getPixelWidth()) / 256.0F, ((float)fonttexture$node.y + 0.01F) / 256.0F, ((float)fonttexture$node.y - 0.01F + (float)p_232569_.getPixelHeight()) / 256.0F, p_232569_.getLeft(), p_232569_.getRight(), p_232569_.getUp(), p_232569_.getDown());
+            return new BakedGlyph(this.renderTypes, ((float)fonttexture$node.x + 0.01F) / SIZE, ((float)fonttexture$node.x - 0.01F + (float)p_232569_.getPixelWidth()) / SIZE, ((float)fonttexture$node.y + 0.01F) / SIZE, ((float)fonttexture$node.y - 0.01F + (float)p_232569_.getPixelHeight()) / SIZE, p_232569_.getLeft(), p_232569_.getRight(), p_232569_.getUp(), p_232569_.getDown());
          } else {
             return null;
          }
@@ -55,7 +52,7 @@ public class FontTexture extends AbstractTexture implements Dumpable {
 
    public void dumpContents(ResourceLocation p_285121_, Path p_285511_) {
       String s = p_285121_.toDebugFileName();
-      TextureUtil.writeAsPNG(p_285511_, s, this.getId(), 0, 256, 256, (p_285145_) -> {
+      TextureUtil.writeAsPNG(p_285511_, s, this.getId(), 0, SIZE, SIZE, (p_285145_) -> {
          return (p_285145_ & -16777216) == 0 ? -16777216 : p_285145_;
       });
    }

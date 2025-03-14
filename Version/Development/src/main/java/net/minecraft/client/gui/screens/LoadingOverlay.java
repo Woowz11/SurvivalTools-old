@@ -28,20 +28,12 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class LoadingOverlay extends Overlay {
-   static final ResourceLocation MOJANG_STUDIOS_LOGO_LOCATION = new ResourceLocation("textures/gui/title/mojangstudios.png");
-   private static final int LOGO_BACKGROUND_COLOR = FastColor.ARGB32.color(255, 239, 50, 61);
+   static final ResourceLocation LOADING_SCREEN_TITLE_LOCATION = new ResourceLocation("textures/gui/title/loading_screen.png");
+   private static final int LOGO_BACKGROUND_COLOR = FastColor.ARGB32.color(255, 175, 40, 40);
    private static final int LOGO_BACKGROUND_COLOR_DARK = FastColor.ARGB32.color(255, 0, 0, 0);
    private static final IntSupplier BRAND_BACKGROUND = () -> {
       return Minecraft.getInstance().options.darkMojangStudiosBackground().get() ? LOGO_BACKGROUND_COLOR_DARK : LOGO_BACKGROUND_COLOR;
    };
-   private static final int LOGO_SCALE = 240;
-   private static final float LOGO_QUARTER_FLOAT = 60.0F;
-   private static final int LOGO_QUARTER = 60;
-   private static final int LOGO_HALF = 120;
-   private static final float LOGO_OVERLAP = 0.0625F;
-   private static final float SMOOTHING = 0.95F;
-   public static final long FADE_OUT_TIME = 1000L;
-   public static final long FADE_IN_TIME = 500L;
    private final Minecraft minecraft;
    private final ReloadInstance reload;
    private final Consumer<Optional<Throwable>> onFinish;
@@ -58,7 +50,7 @@ public class LoadingOverlay extends Overlay {
    }
 
    public static void registerTextures(Minecraft p_96190_) {
-      p_96190_.getTextureManager().register(MOJANG_STUDIOS_LOGO_LOCATION, new LoadingOverlay.LogoTexture());
+      p_96190_.getTextureManager().register(LOADING_SCREEN_TITLE_LOCATION, new LoadingOverlay.LogoTexture());
    }
 
    private static int replaceAlpha(int p_169325_, int p_169326_) {
@@ -113,8 +105,8 @@ public class LoadingOverlay extends Overlay {
       RenderSystem.enableBlend();
       RenderSystem.blendFunc(770, 1);
       p_281839_.setColor(1.0F, 1.0F, 1.0F, f2);
-      p_281839_.blit(MOJANG_STUDIOS_LOGO_LOCATION, j2 - j1, k2 - i1, j1, (int)d1, -0.0625F, 0.0F, 120, 60, 120, 120);
-      p_281839_.blit(MOJANG_STUDIOS_LOGO_LOCATION, j2, k2 - i1, j1, (int)d1, 0.0625F, 60.0F, 120, 60, 120, 120);
+      p_281839_.blit(LOADING_SCREEN_TITLE_LOCATION, j2 - j1, k2 - i1, j1, (int)d1, -0.0625F, 0.0F, 120, 60, 120, 120);
+      p_281839_.blit(LOADING_SCREEN_TITLE_LOCATION, j2, k2 - i1, j1, (int)d1, 0.0625F, 60.0F, 120, 60, 120, 120);
       p_281839_.setColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.defaultBlendFunc();
       RenderSystem.disableBlend();
@@ -150,29 +142,25 @@ public class LoadingOverlay extends Overlay {
    private void drawProgressBar(GuiGraphics p_283125_, int p_96184_, int p_96185_, int p_96186_, int p_96187_, float p_96188_) {
       int i = Mth.ceil((float)(p_96186_ - p_96184_ - 2) * this.currentProgress);
       int j = Math.round(p_96188_ * 255.0F);
-      int k = FastColor.ARGB32.color(j, 255, 255, 255);
-      p_283125_.fill(p_96184_ + 2, p_96185_ + 2, p_96184_ + i, p_96187_ - 2, k);
-      p_283125_.fill(p_96184_ + 1, p_96185_, p_96186_ - 1, p_96185_ + 1, k);
-      p_283125_.fill(p_96184_ + 1, p_96187_, p_96186_ - 1, p_96187_ - 1, k);
-      p_283125_.fill(p_96184_, p_96185_, p_96184_ + 1, p_96187_, k);
-      p_283125_.fill(p_96186_, p_96185_, p_96186_ - 1, p_96187_, k);
+      int BarMainColor = FastColor.ARGB32.color(j, 255, 255, 255);
+      p_283125_.fill(p_96184_ + 2, p_96185_ + 2, p_96184_ + i, p_96187_ - 2, BarMainColor);
+      p_283125_.fill(p_96184_ + 1, p_96185_, p_96186_ - 1, p_96185_ + 1, BarMainColor);
+      p_283125_.fill(p_96184_ + 1, p_96187_, p_96186_ - 1, p_96187_ - 1, BarMainColor);
+      p_283125_.fill(p_96184_, p_96185_, p_96184_ + 1, p_96187_, BarMainColor);
+      p_283125_.fill(p_96186_, p_96185_, p_96186_ - 1, p_96187_, BarMainColor);
    }
 
-   public boolean isPauseScreen() {
-      return true;
-   }
+   public boolean isPauseScreen() { return true; }
 
    @OnlyIn(Dist.CLIENT)
    static class LogoTexture extends SimpleTexture {
-      public LogoTexture() {
-         super(LoadingOverlay.MOJANG_STUDIOS_LOGO_LOCATION);
-      }
+      public LogoTexture() { super(LoadingOverlay.LOADING_SCREEN_TITLE_LOCATION); }
 
       protected SimpleTexture.TextureImage getTextureImage(ResourceManager p_96194_) {
          VanillaPackResources vanillapackresources = Minecraft.getInstance().getVanillaPackResources();
-         IoSupplier<InputStream> iosupplier = vanillapackresources.getResource(PackType.CLIENT_RESOURCES, LoadingOverlay.MOJANG_STUDIOS_LOGO_LOCATION);
+         IoSupplier<InputStream> iosupplier = vanillapackresources.getResource(PackType.CLIENT_RESOURCES, LoadingOverlay.LOADING_SCREEN_TITLE_LOCATION);
          if (iosupplier == null) {
-            return new SimpleTexture.TextureImage(new FileNotFoundException(LoadingOverlay.MOJANG_STUDIOS_LOGO_LOCATION.toString()));
+            return new SimpleTexture.TextureImage(new FileNotFoundException(LoadingOverlay.LOADING_SCREEN_TITLE_LOCATION.toString()));
          } else {
             try (InputStream inputstream = iosupplier.get()) {
                return new SimpleTexture.TextureImage(new TextureMetadataSection(true, true), NativeImage.read(inputstream));

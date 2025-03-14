@@ -35,7 +35,7 @@ public class FaviconTexture implements AutoCloseable {
    }
 
    public void upload(NativeImage p_289543_) {
-      if (p_289543_.getWidth() == 64 && p_289543_.getHeight() == 64) {
+      if (p_289543_.getWidth() == WIDTH && p_289543_.getHeight() == HEIGHT) {
          try {
             this.checkOpen();
             if (this.texture == null) {

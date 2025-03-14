@@ -5,8 +5,4 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public abstract class Overlay implements Renderable {
-   public boolean isPauseScreen() {
-      return true;
-   }
-}
+public abstract class Overlay implements Renderable { public boolean isPauseScreen() { return true; } }

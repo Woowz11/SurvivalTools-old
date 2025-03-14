@@ -11,9 +11,7 @@ public class GenericDirtMessageScreen extends Screen {
       super(p_96061_);
    }
 
-   public boolean shouldCloseOnEsc() {
-      return false;
-   }
+   public boolean shouldCloseOnEsc() { return false; }
 
    public void render(GuiGraphics p_281274_, int p_283012_, int p_282072_, float p_282608_) {
       super.render(p_281274_, p_283012_, p_282072_, p_282608_);

@@ -644,7 +644,7 @@ public class GameRenderer implements AutoCloseable {
       }
 
       this.mainCamera.tick();
-      ++this.tick;
+      this.tick++;
       this.itemInHandRenderer.tick();
       this.minecraft.levelRenderer.tickRain(this.mainCamera);
       this.darkenWorldAmountO = this.darkenWorldAmount;
@@ -658,7 +658,7 @@ public class GameRenderer implements AutoCloseable {
       }
 
       if (this.itemActivationTicks > 0) {
-         --this.itemActivationTicks;
+         this.itemActivationTicks--;
          if (this.itemActivationTicks == 0) {
             this.itemActivationItem = null;
          }

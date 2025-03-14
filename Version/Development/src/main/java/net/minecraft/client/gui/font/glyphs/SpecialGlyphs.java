@@ -18,8 +18,8 @@ public enum SpecialGlyphs implements GlyphInfo {
    MISSING(() -> {
       int i = 5;
       int j = 8;
-      return generate(5, 8, (p_232606_, p_232607_) -> {
-         boolean flag = p_232606_ == 0 || p_232606_ + 1 == 5 || p_232607_ == 0 || p_232607_ + 1 == 8;
+      return generate(i, j, (p_232606_, p_232607_) -> {
+         boolean flag = p_232606_ == 0 || p_232606_ + 1 == i || p_232607_ == 0 || p_232607_ + 1 == j;
          return flag ? -1 : 0;
       });
    });

@@ -667,7 +667,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       String Result = "SurvivalTools" + (SurvivalTools.Dev ? "-Dev" : "") + (SurvivalTools.DebugVersion ? "-Debug" : "") + " " + SurvivalTools.Version;
 
       if(SurvivalTools.DebugVersion){
-         Result += " | name: " + this.user.getName() + " | fps: " + this.getFps() + " | cpu: " + this.gpuUtilization + "%";
+         Result += " | name: " + this.user.getName() + " | fps: " + this.getFps() + " | user: " + this.user.getType().getName();
       }
 
       return Result;

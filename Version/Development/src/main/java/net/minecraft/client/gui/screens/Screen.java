@@ -123,15 +123,15 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
 
    }
 
-   public boolean keyPressed(int p_96552_, int p_96553_, int p_96554_) {
-      if (p_96552_ == 256 && this.shouldCloseOnEsc()) {
+   public boolean keyPressed(int Key, int p_96553_, int p_96554_) {
+      if (Key == 256 && this.shouldCloseOnEsc()) {
          this.onClose();
          return true;
-      } else if (super.keyPressed(p_96552_, p_96553_, p_96554_)) {
+      } else if (super.keyPressed(Key, p_96553_, p_96554_)) {
          return true;
       } else {
          Object object;
-         switch (p_96552_) {
+         switch (Key) {
             case 258:
                object = this.createTabEvent();
                break;
@@ -202,13 +202,8 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
       p_265308_.applyFocus(true);
    }
 
-   public boolean shouldCloseOnEsc() {
-      return true;
-   }
-
-   public void onClose() {
-      this.minecraft.setScreen((Screen)null);
-   }
+   public boolean shouldCloseOnEsc() { return true; }
+   public void onClose() { this.minecraft.setScreen((Screen)null); }
 
    protected <T extends GuiEventListener & Renderable & NarratableEntry> T addRenderableWidget(T p_169406_) {
       this.renderables.add(p_169406_);
@@ -248,8 +243,7 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
       return p_282833_.getTooltipLines(p_281881_.player, p_281881_.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL);
    }
 
-   protected void insertText(String p_96587_, boolean p_96588_) {
-   }
+   protected void insertText(String p_96587_, boolean p_96588_) {}
 
    public boolean handleComponentClicked(@Nullable Style p_96592_) {
       if (p_96592_ == null) {
@@ -339,17 +333,10 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
       return this.children;
    }
 
-   protected void init() {
-   }
-
-   public void tick() {
-   }
-
-   public void removed() {
-   }
-
-   public void added() {
-   }
+   protected void init() {}
+   public void tick() {}
+   public void removed() {}
+   public void added() {}
 
    public void renderBackground(GuiGraphics p_283688_, int p_299421_, int p_298679_, float p_297268_) {
       if (this.minecraft.level != null) {
@@ -357,7 +344,6 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
       } else {
          this.renderDirtBackground(p_283688_);
       }
-
    }
 
    public void renderTransparentBackground(GuiGraphics p_300203_) {
@@ -366,7 +352,6 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
 
    public void renderDirtBackground(GuiGraphics p_282281_) {
       p_282281_.setColor(0.25F, 0.25F, 0.25F, 1.0F);
-      int i = 32;
       p_282281_.blit(BACKGROUND_LOCATION, 0, 0, 0, 0.0F, 0.0F, this.width, this.height, 32, 32);
       p_282281_.setColor(1.0F, 1.0F, 1.0F, 1.0F);
    }
@@ -455,19 +440,15 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
       }
    }
 
-   public boolean isMouseOver(double p_96595_, double p_96596_) {
-      return true;
-   }
+   public boolean isMouseOver(double p_96595_, double p_96596_) { return true;}
 
-   public void onFilesDrop(List<Path> p_96591_) {
-   }
+   public void onFilesDrop(List<Path> p_96591_) {}
 
    private void scheduleNarration(long p_169381_, boolean p_169382_) {
       this.nextNarrationTime = Util.getMillis() + p_169381_;
       if (p_169382_) {
          this.narrationSuppressTime = Long.MIN_VALUE;
       }
-
    }
 
    private void suppressNarration(long p_169379_) {
@@ -498,14 +479,12 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
             this.nextNarrationTime = Long.MAX_VALUE;
          }
       }
-
    }
 
    public void triggerImmediateNarration(boolean p_169408_) {
       if (this.shouldRunNarration()) {
          this.runNarration(p_169408_);
       }
-
    }
 
    private void runNarration(boolean p_169410_) {
@@ -514,7 +493,6 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
       if (!s.isEmpty()) {
          this.minecraft.getNarrator().sayNow(s);
       }
-
    }
 
    protected boolean shouldNarrateNavigation() {
@@ -548,7 +526,6 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
 
          screen$narratablesearchresult.entry.updateNarration(p_169403_.nest());
       }
-
    }
 
    protected Component getUsageNarration() {
@@ -605,7 +582,6 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
       for(AbstractWidget abstractwidget : p_202377_) {
          abstractwidget.visible = false;
       }
-
    }
 
    public ScreenRectangle getRectangle() {
@@ -618,8 +594,7 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
    }
 
    @OnlyIn(Dist.CLIENT)
-   static record DeferredTooltipRendering(List<FormattedCharSequence> tooltip, ClientTooltipPositioner positioner) {
-   }
+   static record DeferredTooltipRendering(List<FormattedCharSequence> tooltip, ClientTooltipPositioner positioner) {}
 
    @OnlyIn(Dist.CLIENT)
    public static class NarratableSearchResult {

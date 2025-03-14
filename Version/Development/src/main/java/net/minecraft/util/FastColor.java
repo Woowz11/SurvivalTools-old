@@ -2,21 +2,10 @@ package net.minecraft.util;
 
 public class FastColor {
    public static class ABGR32 {
-      public static int alpha(int p_267257_) {
-         return p_267257_ >>> 24;
-      }
-
-      public static int red(int p_267160_) {
-         return p_267160_ & 255;
-      }
-
-      public static int green(int p_266784_) {
-         return p_266784_ >> 8 & 255;
-      }
-
-      public static int blue(int p_267087_) {
-         return p_267087_ >> 16 & 255;
-      }
+      public static int alpha(int a) { return a >>> 24; }
+      public static int red(int r) { return r & 255; }
+      public static int green(int g) { return g >> 8 & 255; }
+      public static int blue(int b) { return b >> 16 & 255; }
 
       public static int transparent(int p_267248_) {
          return p_267248_ & 16777215;
@@ -26,8 +15,8 @@ public class FastColor {
          return p_268288_ | -16777216;
       }
 
-      public static int color(int p_267196_, int p_266895_, int p_266779_, int p_267206_) {
-         return p_267196_ << 24 | p_266895_ << 16 | p_266779_ << 8 | p_267206_;
+      public static int color(int a, int b, int g, int r) {
+         return a << 24 | b << 16 | g << 8 | r;
       }
 
       public static int color(int p_267230_, int p_266708_) {
@@ -36,24 +25,13 @@ public class FastColor {
    }
 
    public static class ARGB32 {
-      public static int alpha(int p_13656_) {
-         return p_13656_ >>> 24;
-      }
+      public static int alpha(int a) { return a >>> 24; }
+      public static int red(int r) { return r >> 16 & 255; }
+      public static int green(int g) { return g >> 8 & 255; }
+      public static int blue(int b) { return b & 255; }
 
-      public static int red(int p_13666_) {
-         return p_13666_ >> 16 & 255;
-      }
-
-      public static int green(int p_13668_) {
-         return p_13668_ >> 8 & 255;
-      }
-
-      public static int blue(int p_13670_) {
-         return p_13670_ & 255;
-      }
-
-      public static int color(int p_13661_, int p_13662_, int p_13663_, int p_13664_) {
-         return p_13661_ << 24 | p_13662_ << 16 | p_13663_ << 8 | p_13664_;
+      public static int color(int a, int r, int g, int b) {
+         return a << 24 | r << 16 | g << 8 | b;
       }
 
       public static int multiply(int p_13658_, int p_13659_) {

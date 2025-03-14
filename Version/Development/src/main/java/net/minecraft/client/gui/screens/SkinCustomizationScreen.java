@@ -23,13 +23,13 @@ public class SkinCustomizationScreen extends OptionsSubScreen {
          this.addRenderableWidget(CycleButton.onOffBuilder(this.options.isModelPartEnabled(playermodelpart)).create(this.width / 2 - 155 + i % 2 * 160, this.height / 6 + 24 * (i >> 1), 150, 20, playermodelpart.getName(), (p_169436_, p_169437_) -> {
             this.options.toggleModelPart(playermodelpart, p_169437_);
          }));
-         ++i;
+         i++;
       }
 
       this.addRenderableWidget(this.options.mainHand().createButton(this.options, this.width / 2 - 155 + i % 2 * 160, this.height / 6 + 24 * (i >> 1), 150));
-      ++i;
+      i++;
       if (i % 2 == 1) {
-         ++i;
+         i++;
       }
 
       this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, (p_280828_) -> {
