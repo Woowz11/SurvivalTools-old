@@ -661,17 +661,17 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       }
    }
 
-   public void updateTitle() {this.window.setTitle(this.createTitle()); }
-
    private String createTitle() {
-      String Result = "SurvivalTools" + (SurvivalTools.Dev ? "-Dev" : "") + (SurvivalTools.DebugVersion ? "-Debug" : "") + " " + SurvivalTools.Version;
+      String Result = "SurvivalTools" + (SurvivalTools.Dev ? "-Dev" : "") + (SurvivalTools.TrueDebugVersion ? (SurvivalTools.DebugVersion ? "-Debug" : "-!Debug") : "") + " " + SurvivalTools.Version;
 
-      if(SurvivalTools.DebugVersion){
+      if(SurvivalTools.TrueDebugVersion){
          Result += " | name: " + this.user.getName() + " | fps: " + this.getFps() + " | user: " + this.user.getType().getName();
       }
 
       return Result;
    }
+
+   public void updateTitle() {this.window.setTitle(this.createTitle()); }
 
    private UserApiService createUserApiService(YggdrasilAuthenticationService p_193586_, GameConfig p_193587_) {
       try {
@@ -1723,8 +1723,11 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    }
 
    public void tick() {
-      if(SurvivalTools.DebugVersion){
+      if(SurvivalTools.TrueDebugVersion){
          updateTitle();
+
+         this.profiler.popPush("Keybindings-Debug");
+         handleKeybindsDebug();
       }
 
       if (this.rightClickDelay > 0) {
@@ -1778,7 +1781,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          this.profiler.popPush("Keybindings");
          this.handleKeybinds();
          if (this.missTime > 0) {
-            --this.missTime;
+            this.missTime--;
          }
       }
 
@@ -1880,6 +1883,13 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          Result = CameraType.FIRST_PERSON;
       }
       this.options.setCameraType(Result);
+   }
+
+   private void handleKeybindsDebug(){
+      while (this.options.keySwitchDebug.consumeClick()) {
+         SurvivalTools.DebugVersion = !SurvivalTools.DebugVersion;
+         this.updateCameraPerspective(false);
+      }
    }
 
    private void handleKeybinds() {

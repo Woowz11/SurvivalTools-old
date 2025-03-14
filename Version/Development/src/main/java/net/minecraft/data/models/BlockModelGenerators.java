@@ -69,6 +69,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.block.state.properties.Tilt;
 import net.minecraft.world.level.block.state.properties.WallSide;
+import net.st.data.STD_Models;
 
 public class BlockModelGenerators {
    final Consumer<BlockStateGenerator> blockStateOutput;
@@ -1999,6 +2000,8 @@ public class BlockModelGenerators {
       SpawnEggItem.eggs().forEach((p_236282_) -> {
          this.delegateItemModel(p_236282_, ModelLocationUtils.decorateItemModelLocation("template_spawn_egg"));
       });
+
+      STD_Models.Generate(false);
    }
 
    private void createLightBlock() {

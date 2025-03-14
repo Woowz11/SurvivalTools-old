@@ -3,6 +3,8 @@ package net.minecraft.world.item;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
+
+import com.mojang.logging.LogUtils;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -33,13 +35,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 public class BlockItem extends Item {
    public static final String BLOCK_ENTITY_TAG = "BlockEntityTag";
    public static final String BLOCK_STATE_TAG = "BlockStateTag";
-   /** @deprecated */
-   @Deprecated
    private final Block block;
 
-   public BlockItem(Block p_40565_, Item.Properties p_40566_) {
-      super(p_40566_);
-      this.block = p_40565_;
+   public BlockItem(Block block, Item.Properties ItemInfo) {
+      super(ItemInfo);
+      this.block = block;
    }
 
    public InteractionResult useOn(UseOnContext p_40581_) {
@@ -118,7 +118,7 @@ public class BlockItem extends Item {
       BlockState blockstate = p_40606_;
       CompoundTag compoundtag = p_40605_.getTag();
       if (compoundtag != null) {
-         CompoundTag compoundtag1 = compoundtag.getCompound("BlockStateTag");
+         CompoundTag compoundtag1 = compoundtag.getCompound(BLOCK_STATE_TAG);
          StateDefinition<Block, BlockState> statedefinition = p_40606_.getBlock().getStateDefinition();
 
          for(String s : compoundtag1.getAllKeys()) {
@@ -220,15 +220,15 @@ public class BlockItem extends Item {
 
    @Nullable
    public static CompoundTag getBlockEntityData(ItemStack p_186337_) {
-      return p_186337_.getTagElement("BlockEntityTag");
+      return p_186337_.getTagElement(BLOCK_ENTITY_TAG);
    }
 
    public static void setBlockEntityData(ItemStack p_186339_, BlockEntityType<?> p_186340_, CompoundTag p_186341_) {
       if (p_186341_.isEmpty()) {
-         p_186339_.removeTagKey("BlockEntityTag");
+         p_186339_.removeTagKey(BLOCK_ENTITY_TAG);
       } else {
          BlockEntity.addEntityType(p_186341_, p_186340_);
-         p_186339_.addTagElement("BlockEntityTag", p_186341_);
+         p_186339_.addTagElement(BLOCK_ENTITY_TAG, p_186341_);
       }
 
    }

@@ -43,7 +43,7 @@ public class KeyMapping implements Comparable<KeyMapping> {
    public static void click(InputConstants.Key p_90836_) {
       KeyMapping keymapping = MAP.get(p_90836_);
       if (keymapping != null) {
-         ++keymapping.clickCount;
+         keymapping.clickCount++;
       }
 
    }
@@ -90,18 +90,18 @@ public class KeyMapping implements Comparable<KeyMapping> {
 
    }
 
-   public KeyMapping(String p_90821_, int KeyIndex, String p_90823_) {
-      this(p_90821_, InputConstants.Type.KEYSYM, KeyIndex, p_90823_);
+   public KeyMapping(String KeyName, int KeyIndex, String KeyCategory) {
+      this(KeyName, InputConstants.Type.KEYSYM, KeyIndex, KeyCategory);
    }
 
-   public KeyMapping(String p_90825_, InputConstants.Type p_90826_, int KeyIndex, String p_90828_) {
-      this.name = p_90825_;
+   public KeyMapping(String KeyName, InputConstants.Type p_90826_, int KeyIndex, String KeyCategory) {
+      this.name = KeyName;
       this.key = p_90826_.getOrCreate(KeyIndex);
       this.defaultKey = this.key;
-      this.category = p_90828_;
-      ALL.put(p_90825_, this);
+      this.category = KeyCategory;
+      ALL.put(KeyName, this);
       MAP.put(this.key, this);
-      CATEGORIES.add(p_90828_);
+      CATEGORIES.add(KeyCategory);
    }
 
    public boolean isDown() { return this.isDown; }

@@ -372,6 +372,7 @@ public class CreativeModeTabs {
          p_260158_.accept(Items.EMERALD_BLOCK);
          p_260158_.accept(Items.LAPIS_BLOCK);
          p_260158_.accept(Items.DIAMOND_BLOCK);
+         //p_260158_.accept(Items.TETWETWETWET);
          p_260158_.accept(Items.NETHERITE_BLOCK);
          p_260158_.accept(Items.QUARTZ_BLOCK);
          p_260158_.accept(Items.QUARTZ_STAIRS);
@@ -878,7 +879,7 @@ public class CreativeModeTabs {
          p_277298_.accept(Items.FURNACE);
          p_277298_.accept(Items.SMOKER);
          p_277298_.accept(Items.BLAST_FURNACE);
-         p_277298_.accept(Items.CAMPFIRE);
+         //p_277298_.accept(Items.CAMPFIRE);
          p_277298_.accept(Items.SOUL_CAMPFIRE);
          p_277298_.accept(Items.ANVIL);
          p_277298_.accept(Items.CHIPPED_ANVIL);
@@ -897,7 +898,7 @@ public class CreativeModeTabs {
          p_277298_.accept(Items.SCAFFOLDING);
          p_277298_.accept(Items.BEE_NEST);
          p_277298_.accept(Items.BEEHIVE);
-         p_277298_.accept(Items.SUSPICIOUS_SAND);
+         //p_277298_.accept(Items.SUSPICIOUS_SAND);
          p_277298_.accept(Items.SUSPICIOUS_GRAVEL);
          p_277298_.accept(Items.LIGHTNING_ROD);
          p_277298_.accept(Items.FLOWER_POT);

@@ -5,26 +5,27 @@ import org.slf4j.Logger;
 
 public class SurvivalTools {
     /* Версия ST */
-    public static String Version = "0.0.0B";
+    public static final String Version = "0.0.0B";
 
     /* Лицензия ST */
-    public static String License = "Unknown License";
+    public static final String License = "Unknown License";
 
     /* =============================== */
 
-    /* знак @ значит что эта переменная получается через Main.java */
-
     /* Имя игрока при тесте версии */
-    public static String Username = "STDev";
+    public static final String Username = "STDev";
+
+    /* Версия с отладкой (доступна только разработчикам) (применяется при загрузке игры, больше не меняется) */
+    public static boolean TrueDebugVersion = false;
 
     /* Версия с отладкой (доступна только разработчикам) */
-    public static boolean DebugVersion = false; /* @ */
+    public static boolean DebugVersion = false;
 
     /* Генерировать кеш? */
-    public static boolean GenerateCache = false; /* @ */
+    public static boolean GenerateCache = false;
 
     /* Версия в редакторе? */
-    public static boolean Dev = false; /* @ */
+    public static boolean Dev = false;
 
     /* =============================== */
 

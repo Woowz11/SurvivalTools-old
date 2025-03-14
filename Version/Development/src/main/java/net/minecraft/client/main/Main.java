@@ -121,7 +121,8 @@ public class Main {
       }
 
       SurvivalTools.Dev = OS.has("dev");
-      SurvivalTools.DebugVersion = OS.has("debug");
+      SurvivalTools.TrueDebugVersion = OS.has("debug");
+      SurvivalTools.DebugVersion = SurvivalTools.TrueDebugVersion;
       SurvivalTools.GenerateCache = OS.has("generateCache");
 
       int WindowWidth = parseArgument(OS, opt_Width);
