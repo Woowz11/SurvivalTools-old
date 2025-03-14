@@ -51,6 +51,7 @@ import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
 public class Item implements FeatureElement, ItemLike {
+   public boolean FromSurvivalTools = false;
    private static final Logger LOGGER = LogUtils.getLogger();
    public static final Map<Block, Item> BY_BLOCK = Maps.newHashMap();
    protected static final UUID BASE_ATTACK_DAMAGE_UUID = UUID.fromString("CB3F55D3-645C-4F38-A497-9C13A33DB5CF");

@@ -6,7 +6,6 @@ import javax.annotation.Nullable;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
-import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
@@ -95,7 +94,6 @@ public class ItemProperties {
             return p_296289_ == null ? 0.0F : ArmorTrim.getTrim(p_296289_.registryAccess(), p_296288_, true).map(ArmorTrim::material).map(Holder::value).map(TrimMaterial::itemModelIndex).orElse(0.0F);
          }
       };
-      registerGeneric(ItemModelGenerators.TRIM_TYPE_PREDICATE_ID, clampeditempropertyfunction);
       registerCustomModelData((p_174640_, p_174641_, p_174642_, p_174643_) -> {
          return p_174640_.hasTag() ? (float)p_174640_.getTag().getInt("CustomModelData") : 0.0F;
       });

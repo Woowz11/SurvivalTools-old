@@ -31,18 +31,29 @@ public class STR_Items {
 
         LogUtils.getLogger().info(ItemInfo.toString());
         if(ItemInfo.HasBlockInfo){
-            if(STL_Items.REGISTERED.containsKey(ItemID)){
-                LogUtils.getLogger().error("Невозможно создать блок-предмет потому-что такой блок-предмет [" + ItemID + "] уже существует!");
-            }else{
-                LogUtils.getLogger().info(STL_Blocks.REGISTERED.get(ItemID).toString());
-                STL_Items.REGISTERED.put(ItemID,Items.registerBlock(new BlockItem(STL_Blocks.REGISTERED.get(ItemID), I)));
-            }
+            Register_BlockItem(ItemID,ItemInfo,I);
         }else {
-            if(STL_Items.REGISTERED.containsKey(ItemID)) {
-                LogUtils.getLogger().error("Невозможно создать предмет потому-что такой предмет [" + ItemID + "] уже существует!");
-            }else{
-                STL_Items.REGISTERED.put(ItemID, Items.registerItem(ItemID, new Item(I)));
-            }
+            Register_Item(ItemID,ItemInfo,I);
+        }
+    }
+
+    static private void Register_Item(String ItemID, STO_Item ItemInfo, Item.Properties I){
+        if(STL_Items.REGISTERED.containsKey(ItemID)) {
+            LogUtils.getLogger().error("Невозможно создать предмет потому-что такой предмет [" + ItemID + "] уже существует!");
+        }else{
+            Item I_ = Items.registerItem(ItemID, new Item(I));
+            I_.FromSurvivalTools = true;
+            STL_Items.REGISTERED.put(ItemID, I_);
+        }
+    }
+
+    static private void Register_BlockItem(String ItemID, STO_Item ItemInfo, Item.Properties I){
+        if(STL_Items.REGISTERED.containsKey(ItemID)){
+            LogUtils.getLogger().error("Невозможно создать блок-предмет потому-что такой блок-предмет [" + ItemID + "] уже существует!");
+        }else{
+            Item I_ = Items.registerBlock(new BlockItem(STL_Blocks.REGISTERED.get(ItemID), I));
+            I_.FromSurvivalTools = true;
+            STL_Items.REGISTERED.put(ItemID,I_);
         }
     }
 }

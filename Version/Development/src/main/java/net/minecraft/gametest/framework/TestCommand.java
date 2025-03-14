@@ -26,7 +26,6 @@ import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.data.CachedOutput;
-import net.minecraft.data.structures.NbtToSnbt;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtUtils;
@@ -349,25 +348,7 @@ public class TestCommand {
    }
 
    private static int exportTestStructure(CommandSourceStack p_128011_, String p_128012_) {
-      Path path = Paths.get(StructureUtils.testStructuresDir);
-      ResourceLocation resourcelocation = new ResourceLocation("minecraft", p_128012_);
-      Path path1 = p_128011_.getLevel().getStructureManager().getPathToGeneratedStructure(resourcelocation, ".nbt");
-      Path path2 = NbtToSnbt.convertStructure(CachedOutput.NO_CACHE, path1, p_128012_, path);
-      if (path2 == null) {
-         say(p_128011_, "Failed to export " + path1);
-         return 1;
-      } else {
-         try {
-            Files.createDirectories(path2.getParent());
-         } catch (IOException ioexception) {
-            say(p_128011_, "Could not create folder " + path2.getParent());
-            LOGGER.error("Could not create export folder", (Throwable)ioexception);
-            return 1;
-         }
-
-         say(p_128011_, "Exported " + p_128012_ + " to " + path2.toAbsolutePath());
-         return 0;
-      }
+      return 0;
    }
 
    private static int importTestStructure(CommandSourceStack p_128016_, String p_128017_) {
