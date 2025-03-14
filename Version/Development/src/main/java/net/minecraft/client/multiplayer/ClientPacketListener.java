@@ -21,7 +21,6 @@ import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.DebugQueryHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -40,8 +39,6 @@ import net.minecraft.client.gui.screens.inventory.CommandBlockEditScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.HorseInventoryScreen;
 import net.minecraft.client.gui.screens.multiplayer.ServerReconfigScreen;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.client.particle.ItemPickupParticle;
 import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
@@ -258,7 +255,7 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl impleme
       this.level = new ClientLevel(this, clientlevel$clientleveldata, resourcekey, holder, this.serverChunkRadius, this.serverSimulationDistance, this.minecraft::getProfiler, this.minecraft.levelRenderer, flag, commonplayerspawninfo.seed());
       this.minecraft.setLevel(this.level);
       if (this.minecraft.player == null) {
-         this.minecraft.player = this.minecraft.gameMode.createPlayer(this.level, new StatsCounter(), new ClientRecipeBook());
+         this.minecraft.player = this.minecraft.gameMode.createPlayer(this.level, new StatsCounter());
          this.minecraft.player.setYRot(-180.0F);
          if (this.minecraft.getSingleplayerServer() != null) {
             this.minecraft.getSingleplayerServer().setUUID(this.minecraft.player.getUUID());
@@ -883,9 +880,9 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl impleme
 
       LocalPlayer localplayer1;
       if (p_105066_.shouldKeep((byte)2)) {
-         localplayer1 = this.minecraft.gameMode.createPlayer(this.level, localplayer.getStats(), localplayer.getRecipeBook(), localplayer.isShiftKeyDown(), localplayer.isSprinting());
+         localplayer1 = this.minecraft.gameMode.createPlayer(this.level, localplayer.getStats(), localplayer.isShiftKeyDown(), localplayer.isSprinting());
       } else {
-         localplayer1 = this.minecraft.gameMode.createPlayer(this.level, localplayer.getStats(), localplayer.getRecipeBook());
+         localplayer1 = this.minecraft.gameMode.createPlayer(this.level, localplayer.getStats());
       }
 
       localplayer1.setId(localplayer.getId());
@@ -1179,14 +1176,6 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl impleme
       this.suggestionsProvider.completeCustomSuggestions(p_104988_.getId(), p_104988_.getSuggestions());
    }
 
-   public void handleUpdateRecipes(ClientboundUpdateRecipesPacket p_105132_) {
-      PacketUtils.ensureRunningOnSameThread(p_105132_, this, this.minecraft);
-      this.recipeManager.replaceRecipes(p_105132_.getRecipes());
-      ClientRecipeBook clientrecipebook = this.minecraft.player.getRecipeBook();
-      clientrecipebook.setupCollections(this.recipeManager.getRecipes(), this.minecraft.level.registryAccess());
-      this.minecraft.populateSearchTree(SearchRegistry.RECIPE_COLLECTIONS, clientrecipebook.getCollections());
-   }
-
    public void handleLookAt(ClientboundPlayerLookAtPacket p_105054_) {
       PacketUtils.ensureRunningOnSameThread(p_105054_, this, this.minecraft);
       Vec3 vec3 = p_105054_.getPosition(this.level);
@@ -1215,48 +1204,6 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl impleme
 
       if (this.minecraft.screen instanceof StatsUpdateListener) {
          ((StatsUpdateListener)this.minecraft.screen).onStatsUpdated();
-      }
-
-   }
-
-   public void handleAddOrRemoveRecipes(ClientboundRecipePacket p_105058_) {
-      PacketUtils.ensureRunningOnSameThread(p_105058_, this, this.minecraft);
-      ClientRecipeBook clientrecipebook = this.minecraft.player.getRecipeBook();
-      clientrecipebook.setBookSettings(p_105058_.getBookSettings());
-      ClientboundRecipePacket.State clientboundrecipepacket$state = p_105058_.getState();
-      switch (clientboundrecipepacket$state) {
-         case REMOVE:
-            for(ResourceLocation resourcelocation3 : p_105058_.getRecipes()) {
-               this.recipeManager.byKey(resourcelocation3).ifPresent(clientrecipebook::remove);
-            }
-            break;
-         case INIT:
-            for(ResourceLocation resourcelocation1 : p_105058_.getRecipes()) {
-               this.recipeManager.byKey(resourcelocation1).ifPresent(clientrecipebook::add);
-            }
-
-            for(ResourceLocation resourcelocation2 : p_105058_.getHighlights()) {
-               this.recipeManager.byKey(resourcelocation2).ifPresent(clientrecipebook::addHighlight);
-            }
-            break;
-         case ADD:
-            for(ResourceLocation resourcelocation : p_105058_.getRecipes()) {
-               this.recipeManager.byKey(resourcelocation).ifPresent((p_296226_) -> {
-                  clientrecipebook.add(p_296226_);
-                  clientrecipebook.addHighlight(p_296226_);
-                  if (p_296226_.value().showNotification()) {
-                     RecipeToast.addOrUpdate(this.minecraft.getToasts(), p_296226_);
-                  }
-
-               });
-            }
-      }
-
-      clientrecipebook.getCollections().forEach((p_205540_) -> {
-         p_205540_.updateKnownRecipes(clientrecipebook);
-      });
-      if (this.minecraft.screen instanceof RecipeUpdateListener) {
-         ((RecipeUpdateListener)this.minecraft.screen).recipesUpdated();
       }
 
    }
@@ -1780,20 +1727,6 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl impleme
             }
 
          }
-      }
-   }
-
-   public void handlePlaceRecipe(ClientboundPlaceGhostRecipePacket p_105046_) {
-      PacketUtils.ensureRunningOnSameThread(p_105046_, this, this.minecraft);
-      AbstractContainerMenu abstractcontainermenu = this.minecraft.player.containerMenu;
-      if (abstractcontainermenu.containerId == p_105046_.getContainerId()) {
-         this.recipeManager.byKey(p_105046_.getRecipe()).ifPresent((p_296228_) -> {
-            if (this.minecraft.screen instanceof RecipeUpdateListener) {
-               RecipeBookComponent recipebookcomponent = ((RecipeUpdateListener)this.minecraft.screen).getRecipeBookComponent();
-               recipebookcomponent.setupGhostRecipe(p_296228_, abstractcontainermenu.slots);
-            }
-
-         });
       }
    }
 

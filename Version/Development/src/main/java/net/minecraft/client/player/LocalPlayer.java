@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.StreamSupport;
 import javax.annotation.Nullable;
-import net.minecraft.client.ClientRecipeBook;
+
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.DeathScreen;
@@ -23,7 +23,6 @@ import net.minecraft.client.gui.screens.inventory.SignEditScreen;
 import net.minecraft.client.gui.screens.inventory.StructureBlockEditScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.resources.sounds.AmbientSoundHandler;
 import net.minecraft.client.resources.sounds.BiomeAmbientSoundsHandler;
 import net.minecraft.client.resources.sounds.BubbleColumnAmbientSoundHandler;
@@ -44,7 +43,6 @@ import net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
-import net.minecraft.network.protocol.game.ServerboundRecipeBookSeenRecipePacket;
 import net.minecraft.network.protocol.game.ServerboundSwingPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.sounds.SoundEvent;
@@ -70,7 +68,6 @@ import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BaseCommandBlock;
 import net.minecraft.world.level.GameType;
@@ -101,7 +98,6 @@ public class LocalPlayer extends AbstractClientPlayer {
    private static final float DEFAULT_SNEAKING_MOVEMENT_FACTOR = 0.3F;
    public final ClientPacketListener connection;
    private final StatsCounter stats;
-   private final ClientRecipeBook recipeBook;
    private final List<AmbientSoundHandler> ambientSoundHandlers = Lists.newArrayList();
    private int permissionLevel = 0;
    private double xLast;
@@ -137,12 +133,11 @@ public class LocalPlayer extends AbstractClientPlayer {
    private boolean showDeathScreen = true;
    private boolean doLimitedCrafting = false;
 
-   public LocalPlayer(Minecraft p_108621_, ClientLevel p_108622_, ClientPacketListener p_108623_, StatsCounter p_108624_, ClientRecipeBook p_108625_, boolean p_108626_, boolean p_108627_) {
+   public LocalPlayer(Minecraft p_108621_, ClientLevel p_108622_, ClientPacketListener p_108623_, StatsCounter p_108624_, boolean p_108626_, boolean p_108627_) {
       super(p_108622_, p_108623_.getLocalGameProfile());
       this.minecraft = p_108621_;
       this.connection = p_108623_;
       this.stats = p_108624_;
-      this.recipeBook = p_108625_;
       this.wasShiftKeyDown = p_108626_;
       this.wasSprinting = p_108627_;
       this.ambientSoundHandlers.add(new UnderwaterAmbientSoundHandler(this, p_108621_.getSoundManager()));
@@ -368,18 +363,6 @@ public class LocalPlayer extends AbstractClientPlayer {
 
    public StatsCounter getStats() {
       return this.stats;
-   }
-
-   public ClientRecipeBook getRecipeBook() {
-      return this.recipeBook;
-   }
-
-   public void removeRecipeHighlight(RecipeHolder<?> p_299313_) {
-      if (this.recipeBook.willHighlight(p_299313_)) {
-         this.recipeBook.removeHighlight(p_299313_);
-         this.connection.send(new ServerboundRecipeBookSeenRecipePacket(p_299313_));
-      }
-
    }
 
    protected int getPermissionLevel() {

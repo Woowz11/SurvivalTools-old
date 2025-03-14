@@ -6,8 +6,6 @@ import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,10 +20,9 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 @OnlyIn(Dist.CLIENT)
-public class InventoryScreen extends EffectRenderingInventoryScreen<InventoryMenu> implements RecipeUpdateListener {
+public class InventoryScreen extends EffectRenderingInventoryScreen<InventoryMenu> {
    private float xMouse;
    private float yMouse;
-   private final RecipeBookComponent recipeBookComponent = new RecipeBookComponent();
    private boolean widthTooNarrow;
    private boolean buttonClicked;
 
@@ -37,8 +34,6 @@ public class InventoryScreen extends EffectRenderingInventoryScreen<InventoryMen
    public void containerTick() {
       if (this.minecraft.gameMode.hasInfiniteItems()) {
          this.minecraft.setScreen(new CreativeModeInventoryScreen(this.minecraft.player, this.minecraft.player.connection.enabledFeatures(), this.minecraft.options.operatorItemsTab().get()));
-      } else {
-         this.recipeBookComponent.tick();
       }
    }
 
@@ -48,16 +43,6 @@ public class InventoryScreen extends EffectRenderingInventoryScreen<InventoryMen
       } else {
          super.init();
          this.widthTooNarrow = this.width < 379;
-         this.recipeBookComponent.init(this.width, this.height, this.minecraft, this.widthTooNarrow, this.menu);
-         this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-         this.addRenderableWidget(new ImageButton(this.leftPos + 104, this.height / 2 - 22, 20, 18, RecipeBookComponent.RECIPE_BUTTON_SPRITES, (p_289631_) -> {
-            this.recipeBookComponent.toggleVisibility();
-            this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-            p_289631_.setPosition(this.leftPos + 104, this.height / 2 - 22);
-            this.buttonClicked = true;
-         }));
-         this.addWidget(this.recipeBookComponent);
-         this.setInitialFocus(this.recipeBookComponent);
       }
    }
 
@@ -66,17 +51,13 @@ public class InventoryScreen extends EffectRenderingInventoryScreen<InventoryMen
    }
 
    public void render(GuiGraphics p_283246_, int p_98876_, int p_98877_, float p_98878_) {
-      if (this.recipeBookComponent.isVisible() && this.widthTooNarrow) {
+      if(this.widthTooNarrow){
          this.renderBackground(p_283246_, p_98876_, p_98877_, p_98878_);
-         this.recipeBookComponent.render(p_283246_, p_98876_, p_98877_, p_98878_);
-      } else {
+      }else{
          super.render(p_283246_, p_98876_, p_98877_, p_98878_);
-         this.recipeBookComponent.render(p_283246_, p_98876_, p_98877_, p_98878_);
-         this.recipeBookComponent.renderGhostRecipe(p_283246_, this.leftPos, this.topPos, false, p_98878_);
       }
 
       this.renderTooltip(p_283246_, p_98876_, p_98877_);
-      this.recipeBookComponent.renderTooltip(p_283246_, this.leftPos, this.topPos, p_98876_, p_98877_);
       this.xMouse = (float)p_98876_;
       this.yMouse = (float)p_98877_;
    }
@@ -139,16 +120,11 @@ public class InventoryScreen extends EffectRenderingInventoryScreen<InventoryMen
    }
 
    protected boolean isHovering(int p_98858_, int p_98859_, int p_98860_, int p_98861_, double p_98862_, double p_98863_) {
-      return (!this.widthTooNarrow || !this.recipeBookComponent.isVisible()) && super.isHovering(p_98858_, p_98859_, p_98860_, p_98861_, p_98862_, p_98863_);
+      return (!this.widthTooNarrow) && super.isHovering(p_98858_, p_98859_, p_98860_, p_98861_, p_98862_, p_98863_);
    }
 
    public boolean mouseClicked(double p_98841_, double p_98842_, int p_98843_) {
-      if (this.recipeBookComponent.mouseClicked(p_98841_, p_98842_, p_98843_)) {
-         this.setFocused(this.recipeBookComponent);
-         return true;
-      } else {
-         return this.widthTooNarrow && this.recipeBookComponent.isVisible() ? false : super.mouseClicked(p_98841_, p_98842_, p_98843_);
-      }
+      return this.widthTooNarrow ? false : super.mouseClicked(p_98841_, p_98842_, p_98843_);
    }
 
    public boolean mouseReleased(double p_98893_, double p_98894_, int p_98895_) {
@@ -161,20 +137,10 @@ public class InventoryScreen extends EffectRenderingInventoryScreen<InventoryMen
    }
 
    protected boolean hasClickedOutside(double p_98845_, double p_98846_, int p_98847_, int p_98848_, int p_98849_) {
-      boolean flag = p_98845_ < (double)p_98847_ || p_98846_ < (double)p_98848_ || p_98845_ >= (double)(p_98847_ + this.imageWidth) || p_98846_ >= (double)(p_98848_ + this.imageHeight);
-      return this.recipeBookComponent.hasClickedOutside(p_98845_, p_98846_, this.leftPos, this.topPos, this.imageWidth, this.imageHeight, p_98849_) && flag;
+      return p_98845_ < (double)p_98847_ || p_98846_ < (double)p_98848_ || p_98845_ >= (double)(p_98847_ + this.imageWidth) || p_98846_ >= (double)(p_98848_ + this.imageHeight);
    }
 
    protected void slotClicked(Slot p_98865_, int p_98866_, int p_98867_, ClickType p_98868_) {
       super.slotClicked(p_98865_, p_98866_, p_98867_, p_98868_);
-      this.recipeBookComponent.slotClicked(p_98865_);
-   }
-
-   public void recipesUpdated() {
-      this.recipeBookComponent.recipesUpdated();
-   }
-
-   public RecipeBookComponent getRecipeBookComponent() {
-      return this.recipeBookComponent;
    }
 }

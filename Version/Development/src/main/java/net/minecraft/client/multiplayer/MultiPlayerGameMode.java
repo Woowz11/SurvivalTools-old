@@ -6,7 +6,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import java.util.List;
 import javax.annotation.Nullable;
-import net.minecraft.client.ClientRecipeBook;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.prediction.BlockStatePredictionHandler;
 import net.minecraft.client.multiplayer.prediction.PredictiveAction;
@@ -356,12 +356,12 @@ public class MultiPlayerGameMode {
       }
    }
 
-   public LocalPlayer createPlayer(ClientLevel p_105247_, StatsCounter p_105248_, ClientRecipeBook p_105249_) {
-      return this.createPlayer(p_105247_, p_105248_, p_105249_, false, false);
+   public LocalPlayer createPlayer(ClientLevel p_105247_, StatsCounter p_105248_) {
+      return this.createPlayer(p_105247_, p_105248_, false, false);
    }
 
-   public LocalPlayer createPlayer(ClientLevel p_105251_, StatsCounter p_105252_, ClientRecipeBook p_105253_, boolean p_105254_, boolean p_105255_) {
-      return new LocalPlayer(this.minecraft, p_105251_, this.connection, p_105252_, p_105253_, p_105254_, p_105255_);
+   public LocalPlayer createPlayer(ClientLevel p_105251_, StatsCounter p_105252_, boolean p_105254_, boolean p_105255_) {
+      return new LocalPlayer(this.minecraft, p_105251_, this.connection, p_105252_, p_105254_, p_105255_);
    }
 
    public void attack(Player p_105224_, Entity p_105225_) {

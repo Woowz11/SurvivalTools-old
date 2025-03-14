@@ -21,8 +21,6 @@ public interface ClientGamePacketListener extends ClientPongPacketListener, Clie
 
    void handleAwardStats(ClientboundAwardStatsPacket p_131373_);
 
-   void handleAddOrRemoveRecipes(ClientboundRecipePacket p_131417_);
-
    void handleBlockDestruction(ClientboundBlockDestructionPacket p_131375_);
 
    void handleOpenSignEditor(ClientboundOpenSignEditorPacket p_131410_);
@@ -163,15 +161,11 @@ public interface ClientGamePacketListener extends ClientPongPacketListener, Clie
 
    void handleSelectAdvancementsTab(ClientboundSelectAdvancementsTabPacket p_131424_);
 
-   void handlePlaceRecipe(ClientboundPlaceGhostRecipePacket p_131411_);
-
    void handleCommands(ClientboundCommandsPacket p_131383_);
 
    void handleStopSoundEvent(ClientboundStopSoundPacket p_131446_);
 
    void handleCommandSuggestions(ClientboundCommandSuggestionsPacket p_131382_);
-
-   void handleUpdateRecipes(ClientboundUpdateRecipesPacket p_131454_);
 
    void handleLookAt(ClientboundPlayerLookAtPacket p_131415_);
 

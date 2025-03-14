@@ -56,10 +56,6 @@ public interface ServerGamePacketListener extends ServerPingPacketListener, Serv
 
    void handleAcceptTeleportPacket(ServerboundAcceptTeleportationPacket p_133740_);
 
-   void handleRecipeBookSeenRecipePacket(ServerboundRecipeBookSeenRecipePacket p_133768_);
-
-   void handleRecipeBookChangeSettingsPacket(ServerboundRecipeBookChangeSettingsPacket p_133767_);
-
    void handleSeenAdvancements(ServerboundSeenAdvancementsPacket p_133771_);
 
    void handleCustomCommandSuggestions(ServerboundCommandSuggestionPacket p_133746_);

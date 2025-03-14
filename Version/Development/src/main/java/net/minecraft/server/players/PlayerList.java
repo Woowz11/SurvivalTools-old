@@ -58,7 +58,6 @@ import net.minecraft.network.protocol.game.ClientboundSetSimulationDistancePacke
 import net.minecraft.network.protocol.game.ClientboundSetTimePacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
-import net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket;
 import net.minecraft.network.protocol.status.ServerStatus;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -171,10 +170,8 @@ public abstract class PlayerList {
       servergamepacketlistenerimpl.send(new ClientboundChangeDifficultyPacket(leveldata.getDifficulty(), leveldata.isDifficultyLocked()));
       servergamepacketlistenerimpl.send(new ClientboundPlayerAbilitiesPacket(p_11263_.getAbilities()));
       servergamepacketlistenerimpl.send(new ClientboundSetCarriedItemPacket(p_11263_.getInventory().selected));
-      servergamepacketlistenerimpl.send(new ClientboundUpdateRecipesPacket(this.server.getRecipeManager().getRecipes()));
       this.sendPlayerPermissionLevel(p_11263_);
       p_11263_.getStats().markAllDirty();
-      p_11263_.getRecipeBook().sendInitialRecipeBook(p_11263_);
       this.updateEntireScoreboard(serverlevel1.getScoreboard(), p_11263_);
       this.server.invalidateStatus();
       MutableComponent mutablecomponent;
@@ -844,13 +841,6 @@ public abstract class PlayerList {
       }
 
       this.broadcastAll(new ClientboundUpdateTagsPacket(TagNetworkSerialization.serializeTagsToNetwork(this.registries)));
-      ClientboundUpdateRecipesPacket clientboundupdaterecipespacket = new ClientboundUpdateRecipesPacket(this.server.getRecipeManager().getRecipes());
-
-      for(ServerPlayer serverplayer : this.players) {
-         serverplayer.connection.send(clientboundupdaterecipespacket);
-         serverplayer.getRecipeBook().sendInitialRecipeBook(serverplayer);
-      }
-
    }
 
    public boolean isAllowCheatsForAllPlayers() {

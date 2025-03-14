@@ -795,21 +795,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
             return p_231353_.getTags().map(TagKey::location);
          }, p_231430_);
       });
-      this.searchRegistry.register(SearchRegistry.RECIPE_COLLECTIONS, (p_301514_) -> {
-         return new FullTextSearchTree<>((p_301513_) -> {
-            return p_301513_.getRecipes().stream().flatMap((p_301519_) -> {
-               return p_301519_.value().getResultItem(p_301513_.registryAccess()).getTooltipLines((Player)null, TooltipFlag.Default.NORMAL).stream();
-            }).map((p_301515_) -> {
-               return ChatFormatting.stripFormatting(p_301515_.getString()).trim();
-            }).filter((p_301516_) -> {
-               return !p_301516_.isEmpty();
-            });
-         }, (p_301517_) -> {
-            return p_301517_.getRecipes().stream().map((p_301512_) -> {
-               return BuiltInRegistries.ITEM.getKey(p_301512_.value().getResultItem(p_301517_.registryAccess()).getItem());
-            });
-         }, p_301514_);
-      });
       CreativeModeTabs.searchTab().setSearchTreeBuilder((p_255439_) -> {
          this.populateSearchTree(SearchRegistry.CREATIVE_NAMES, p_255439_);
          this.populateSearchTree(SearchRegistry.CREATIVE_TAGS, p_255439_);

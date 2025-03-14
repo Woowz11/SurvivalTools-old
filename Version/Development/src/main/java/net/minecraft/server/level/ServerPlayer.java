@@ -80,7 +80,6 @@ import net.minecraft.server.network.TextFilter;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.stats.ServerRecipeBook;
 import net.minecraft.stats.ServerStatsCounter;
 import net.minecraft.stats.Stat;
 import net.minecraft.stats.Stats;
@@ -174,7 +173,6 @@ public class ServerPlayer extends Player {
    private Entity camera;
    private boolean isChangingDimension;
    private boolean seenCredits;
-   private final ServerRecipeBook recipeBook = new ServerRecipeBook();
    @Nullable
    private Vec3 levitationStartPos;
    private int levitationStartTime;
@@ -314,9 +312,6 @@ public class ServerPlayer extends Player {
       }
 
       this.seenCredits = p_9131_.getBoolean("seenCredits");
-      if (p_9131_.contains("recipeBook", 10)) {
-         this.recipeBook.fromNbt(p_9131_.getCompound("recipeBook"), this.server.getRecipeManager());
-      }
 
       if (this.isSleeping()) {
          this.stopSleeping();
@@ -359,7 +354,6 @@ public class ServerPlayer extends Player {
          p_9197_.put("RootVehicle", compoundtag1);
       }
 
-      p_9197_.put("recipeBook", this.recipeBook.toNbt());
       p_9197_.putString("Dimension", this.level().dimension().location().toString());
       if (this.respawnPosition != null) {
          p_9197_.putInt("SpawnX", this.respawnPosition.getX());
@@ -1032,10 +1026,6 @@ public class ServerPlayer extends Player {
       this.getScoreboard().forAllObjectives(p_9024_, this.getScoreboardName(), Score::reset);
    }
 
-   public int awardRecipes(Collection<RecipeHolder<?>> p_9129_) {
-      return this.recipeBook.addRecipes(p_9129_, this);
-   }
-
    public void triggerRecipeCrafted(RecipeHolder<?> p_299743_, List<ItemStack> p_282336_) {
       CriteriaTriggers.RECIPE_CRAFTED.trigger(this, p_299743_.id(), p_282336_);
    }
@@ -1048,10 +1038,6 @@ public class ServerPlayer extends Player {
       }
 
       this.awardRecipes(list);
-   }
-
-   public int resetRecipes(Collection<RecipeHolder<?>> p_9195_) {
-      return this.recipeBook.removeRecipes(p_9195_, this);
    }
 
    public void giveExperiencePoints(int p_9208_) {
@@ -1127,7 +1113,6 @@ public class ServerPlayer extends Player {
       this.lastSentExp = -1;
       this.lastSentHealth = -1.0F;
       this.lastSentFood = -1;
-      this.recipeBook.copyOverData(p_9016_.recipeBook);
       this.seenCredits = p_9016_.seenCredits;
       this.enteredNetherPosition = p_9016_.enteredNetherPosition;
       this.chunkTrackingView = p_9016_.chunkTrackingView;
@@ -1325,10 +1310,6 @@ public class ServerPlayer extends Player {
 
    public ServerStatsCounter getStats() {
       return this.stats;
-   }
-
-   public ServerRecipeBook getRecipeBook() {
-      return this.recipeBook;
    }
 
    protected void updateInvisibilityStatus() {

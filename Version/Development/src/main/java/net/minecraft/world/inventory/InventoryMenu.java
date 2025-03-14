@@ -13,7 +13,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
-public class InventoryMenu extends RecipeBookMenu<CraftingContainer> {
+public class InventoryMenu extends AbstractContainerMenu {
    public static final int CONTAINER_ID = 0;
    public static final int RESULT_SLOT = 0;
    public static final int CRAFT_SLOT_START = 1;
@@ -219,10 +219,6 @@ public class InventoryMenu extends RecipeBookMenu<CraftingContainer> {
 
    public CraftingContainer getCraftSlots() {
       return this.craftSlots;
-   }
-
-   public RecipeBookType getRecipeBookType() {
-      return RecipeBookType.CRAFTING;
    }
 
    public boolean shouldMoveToInventory(int p_150591_) {

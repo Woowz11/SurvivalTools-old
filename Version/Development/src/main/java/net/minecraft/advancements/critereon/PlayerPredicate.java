@@ -26,7 +26,6 @@ import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.stats.RecipeBook;
 import net.minecraft.stats.Stat;
 import net.minecraft.stats.StatType;
 import net.minecraft.stats.StatsCounter;
@@ -57,14 +56,6 @@ public record PlayerPredicate(MinMaxBounds.Ints level, Optional<GameType> gameTy
 
          for(PlayerPredicate.StatMatcher<?> statmatcher : this.stats) {
             if (!statmatcher.matches(statscounter)) {
-               return false;
-            }
-         }
-
-         RecipeBook recipebook = serverplayer.getRecipeBook();
-
-         for(Object2BooleanMap.Entry<ResourceLocation> entry : this.recipes.object2BooleanEntrySet()) {
-            if (recipebook.contains(entry.getKey()) != entry.getBooleanValue()) {
                return false;
             }
          }

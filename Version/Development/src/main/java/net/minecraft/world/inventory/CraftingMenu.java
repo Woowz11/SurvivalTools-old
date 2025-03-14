@@ -15,7 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
-public class CraftingMenu extends RecipeBookMenu<CraftingContainer> {
+public class CraftingMenu extends AbstractContainerMenu {
    public static final int RESULT_SLOT = 0;
    private static final int CRAFT_SLOT_START = 1;
    private static final int CRAFT_SLOT_END = 10;
@@ -174,10 +174,6 @@ public class CraftingMenu extends RecipeBookMenu<CraftingContainer> {
 
    public int getSize() {
       return 10;
-   }
-
-   public RecipeBookType getRecipeBookType() {
-      return RecipeBookType.CRAFTING;
    }
 
    public boolean shouldMoveToInventory(int p_150553_) {

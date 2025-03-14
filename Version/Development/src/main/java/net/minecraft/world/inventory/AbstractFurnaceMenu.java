@@ -14,7 +14,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 
-public abstract class AbstractFurnaceMenu extends RecipeBookMenu<Container> {
+public abstract class AbstractFurnaceMenu extends AbstractContainerMenu {
    public static final int INGREDIENT_SLOT = 0;
    public static final int FUEL_SLOT = 1;
    public static final int RESULT_SLOT = 2;
@@ -28,16 +28,14 @@ public abstract class AbstractFurnaceMenu extends RecipeBookMenu<Container> {
    private final ContainerData data;
    protected final Level level;
    private final RecipeType<? extends AbstractCookingRecipe> recipeType;
-   private final RecipeBookType recipeBookType;
 
-   protected AbstractFurnaceMenu(MenuType<?> p_38960_, RecipeType<? extends AbstractCookingRecipe> p_38961_, RecipeBookType p_38962_, int p_38963_, Inventory p_38964_) {
-      this(p_38960_, p_38961_, p_38962_, p_38963_, p_38964_, new SimpleContainer(3), new SimpleContainerData(4));
+   protected AbstractFurnaceMenu(MenuType<?> p_38960_, RecipeType<? extends AbstractCookingRecipe> p_38961_, int p_38963_, Inventory p_38964_) {
+      this(p_38960_, p_38961_, p_38963_, p_38964_, new SimpleContainer(3), new SimpleContainerData(4));
    }
 
-   protected AbstractFurnaceMenu(MenuType<?> p_38966_, RecipeType<? extends AbstractCookingRecipe> p_38967_, RecipeBookType p_38968_, int p_38969_, Inventory p_38970_, Container p_38971_, ContainerData p_38972_) {
+   protected AbstractFurnaceMenu(MenuType<?> p_38966_, RecipeType<? extends AbstractCookingRecipe> p_38967_, int p_38969_, Inventory p_38970_, Container p_38971_, ContainerData p_38972_) {
       super(p_38966_, p_38969_);
       this.recipeType = p_38967_;
-      this.recipeBookType = p_38968_;
       checkContainerSize(p_38971_, 3);
       checkContainerDataCount(p_38972_, 4);
       this.container = p_38971_;
@@ -169,10 +167,6 @@ public abstract class AbstractFurnaceMenu extends RecipeBookMenu<Container> {
 
    public boolean isLit() {
       return this.data.get(0) > 0;
-   }
-
-   public RecipeBookType getRecipeBookType() {
-      return this.recipeBookType;
    }
 
    public boolean shouldMoveToInventory(int p_150463_) {

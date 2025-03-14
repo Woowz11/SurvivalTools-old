@@ -29,7 +29,7 @@ public interface RecipeCraftingHolder {
    }
 
    default boolean setRecipeUsed(Level p_298867_, ServerPlayer p_301009_, RecipeHolder<?> p_301264_) {
-      if (!p_301264_.value().isSpecial() && p_298867_.getGameRules().getBoolean(GameRules.RULE_LIMITED_CRAFTING) && !p_301009_.getRecipeBook().contains(p_301264_)) {
+      if (!p_301264_.value().isSpecial() && p_298867_.getGameRules().getBoolean(GameRules.RULE_LIMITED_CRAFTING)) {
          return false;
       } else {
          this.setRecipeUsed(p_301264_);
