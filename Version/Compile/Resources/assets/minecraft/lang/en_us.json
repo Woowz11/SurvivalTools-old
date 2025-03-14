@@ -5788,5 +5788,11 @@
   "tutorial.punch_tree.title": "Destroy the tree",
   "tutorial.socialInteractions.description": "Press %s to open",
   "tutorial.socialInteractions.title": "Social Interactions",
-  "upgrade.minecraft.netherite_upgrade": "Netherite Upgrade"
+  "upgrade.minecraft.netherite_upgrade": "Netherite Upgrade",
+  
+  
+  
+  
+  	"item.minecraft.unknown": "Unknown Item",
+	"block.minecraft.unknown_block": "Unknown Block"
 }

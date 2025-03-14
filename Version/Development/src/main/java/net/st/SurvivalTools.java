@@ -1,6 +1,8 @@
 package net.st;
 
 import com.mojang.logging.LogUtils;
+import net.st.lists.STL_Blocks;
+import net.st.lists.STL_Items;
 import org.slf4j.Logger;
 
 public class SurvivalTools {
@@ -21,9 +23,6 @@ public class SurvivalTools {
     /* Версия с отладкой (доступна только разработчикам) */
     public static boolean DebugVersion = false;
 
-    /* Генерировать кеш? */
-    public static boolean GenerateCache = false;
-
     /* Версия в редакторе? */
     public static boolean Dev = false;
 
@@ -34,6 +33,9 @@ public class SurvivalTools {
     /* Вызывается при старте Minecraft */
     public static void StartMinecraft(){
         LOGGER.info("Начало загрузки SurvivalTools...");
+
+        STL_Items.Install();
+        STL_Blocks.Install();
 
         LOGGER.info("SurvivalTools загружен!");
     }

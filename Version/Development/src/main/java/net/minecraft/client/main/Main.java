@@ -62,6 +62,7 @@ public class Main {
       GameLoadTimesEvent.INSTANCE.beginStep(TelemetryProperty.LOAD_TIME_PRE_WINDOW_MS, STW2);
       SharedConstants.tryDetectVersion();
       SharedConstants.enableDataFixerOptimizations();
+      SurvivalTools.StartMinecraft();
       OptionParser OP = new OptionParser();
       OP.allowsUnrecognizedOptions();
       OP.accepts("disableMultiplayer");
@@ -92,7 +93,6 @@ public class Main {
       /* Аргументы SurvivalTools */
       OP.accepts("dev"          ); /* Версия в редакторе? */
       OP.accepts("debug"        ); /* Версия с отладкой (доступна только разработчикам) */
-      OP.accepts("generateCache"); /* Генерировать кеш? */
 
       OptionSpec<String> opt_Other = OP.nonOptions();
       OptionSet OS = OP.parse(Arguments);
@@ -123,7 +123,6 @@ public class Main {
       SurvivalTools.Dev = OS.has("dev");
       SurvivalTools.TrueDebugVersion = OS.has("debug");
       SurvivalTools.DebugVersion = SurvivalTools.TrueDebugVersion;
-      SurvivalTools.GenerateCache = OS.has("generateCache");
 
       int WindowWidth = parseArgument(OS, opt_Width);
       int WindowHeight = parseArgument(OS, opt_Height);
@@ -249,7 +248,7 @@ public class Main {
    }
 
    @Nullable
-   private static <T> T parseArgument(OptionSet p_129639_, OptionSpec<T> p_129640_) {
+   public static <T> T parseArgument(OptionSet p_129639_, OptionSpec<T> p_129640_) {
       try {
          return p_129639_.valueOf(p_129640_);
       } catch (Throwable throwable) {

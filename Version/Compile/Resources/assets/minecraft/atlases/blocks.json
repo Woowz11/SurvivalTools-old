@@ -10,6 +10,11 @@
             "source": "item",
             "prefix": "item/"
         },
+		{
+            "type": "directory",
+            "source": "block_and_item",
+            "prefix": "block_and_item/"
+        },
         {
             "type": "directory",
             "source": "entity/conduit",

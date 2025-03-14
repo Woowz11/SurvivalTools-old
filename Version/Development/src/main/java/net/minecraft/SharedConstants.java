@@ -181,7 +181,6 @@ public class SharedConstants {
       if (CURRENT_VERSION == null) {
          CURRENT_VERSION = DetectedVersion.tryDetectVersion();
       }
-
    }
 
    public static WorldVersion getCurrentVersion() {

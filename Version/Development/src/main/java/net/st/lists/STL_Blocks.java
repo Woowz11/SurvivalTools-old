@@ -1,5 +1,6 @@
 package net.st.lists;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.world.level.block.Block;
 import net.st.components.STC_TKey;
 import net.st.objects.STO_Block;
@@ -17,6 +18,8 @@ public class STL_Blocks {
     }
 
     public static void Install() {
+        LogUtils.getLogger().info("Загрузка списка [Предметы]");
+
         put("unknown_block", new STO_Block(STC_TKey.RU("Неизвестный блок").EN("Unknown Block")));
     }
 }

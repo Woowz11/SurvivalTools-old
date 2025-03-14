@@ -13,8 +13,6 @@ import java.util.Map;
 
 public class STR_Items {
     public static boolean RegisterAll(){
-        STL_Items.Install();
-
         for (Map.Entry<String, STO_Item> pair : STL_Items.LIST.entrySet()){
             Register(pair.getKey(),pair.getValue());
         }
@@ -29,7 +27,6 @@ public class STR_Items {
     static void Register(String ItemID, STO_Item ItemInfo){
         Item.Properties I = new Item.Properties();
 
-        LogUtils.getLogger().info(ItemInfo.toString());
         if(ItemInfo.HasBlockInfo){
             Register_BlockItem(ItemID,ItemInfo,I);
         }else {

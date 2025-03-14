@@ -104,18 +104,6 @@ public class Main {
          Path path1 = Paths.get("server.properties");
          DedicatedServerSettings dedicatedserversettings = new DedicatedServerSettings(path1);
          dedicatedserversettings.forceSave();
-         Path path2 = Paths.get("eula.txt");
-         Eula eula = new Eula(path2);
-         if (optionset.has(optionspec1)) {
-            LOGGER.info("Initialized '{}' and '{}'", path1.toAbsolutePath(), path2.toAbsolutePath());
-            return;
-         }
-
-         if (!eula.hasAgreedToEULA()) {
-            LOGGER.info("You need to agree to the EULA in order to run the server. Go to eula.txt for more info.");
-            return;
-         }
-
          File file1 = new File(optionset.valueOf(optionspec8));
          Services services = Services.create(new YggdrasilAuthenticationService(Proxy.NO_PROXY), file1);
          String s = Optional.ofNullable(optionset.valueOf(optionspec9)).orElse(dedicatedserversettings.getProperties().levelName);

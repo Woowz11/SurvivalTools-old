@@ -558,7 +558,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       ReloadInstance reloadinstance = this.resourceManager.createReload(Util.backgroundExecutor(), this, RESOURCE_RELOAD_INITIAL_TASK, list);
       GameLoadTimesEvent.INSTANCE.beginStep(TelemetryProperty.LOAD_TIME_LOADING_OVERLAY_MS);
       Minecraft.GameLoadCookie minecraft$gameloadcookie = new Minecraft.GameLoadCookie(Config.quickPlay);
-      SurvivalTools.StartMinecraft();
       this.setOverlay(new LoadingOverlay(this, reloadinstance, (p_296164_) -> {
          Util.ifElse(p_296164_, (p_296162_) -> {
             this.rollbackResourcePacks(p_296162_, minecraft$gameloadcookie);

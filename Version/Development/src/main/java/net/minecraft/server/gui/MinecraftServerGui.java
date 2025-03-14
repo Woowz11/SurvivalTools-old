@@ -30,13 +30,14 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import net.minecraft.DefaultUncaughtExceptionHandler;
 import net.minecraft.server.dedicated.DedicatedServer;
+import net.st.SurvivalTools;
 import org.slf4j.Logger;
 
 public class MinecraftServerGui extends JComponent {
    private static final Font MONOSPACED = new Font("Monospaced", 0, 12);
    private static final Logger LOGGER = LogUtils.getLogger();
-   private static final String TITLE = "Minecraft server";
-   private static final String SHUTDOWN_TITLE = "Minecraft server - shutting down!";
+   private static final String TITLE = "SurvivalTools server " + SurvivalTools.Version;
+   private static final String SHUTDOWN_TITLE = TITLE + " - shutting down!";
    private final DedicatedServer server;
    private Thread logAppenderThread;
    private final Collection<Runnable> finalizers = Lists.newArrayList();
@@ -48,7 +49,7 @@ public class MinecraftServerGui extends JComponent {
       } catch (Exception exception) {
       }
 
-      final JFrame jframe = new JFrame("Minecraft server");
+      final JFrame jframe = new JFrame(TITLE);
       final MinecraftServerGui minecraftservergui = new MinecraftServerGui(p_139922_);
       jframe.setDefaultCloseOperation(2);
       jframe.add(minecraftservergui);
@@ -58,7 +59,7 @@ public class MinecraftServerGui extends JComponent {
       jframe.addWindowListener(new WindowAdapter() {
          public void windowClosing(WindowEvent p_139944_) {
             if (!minecraftservergui.isClosing.getAndSet(true)) {
-               jframe.setTitle("Minecraft server - shutting down!");
+               jframe.setTitle(SHUTDOWN_TITLE);
                p_139922_.halt(true);
                minecraftservergui.runFinalizers();
             }

@@ -17,6 +17,6 @@ run/*.txt
 run/*.log
 run/*.json
 runserver/
-rundata/
+rundata/logs/
 
 out/
