@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.google.gson.JsonSyntaxException;
+import net.minecraft.world.level.*;
 import net.mojang.blaze3d.pipeline.RenderTarget;
 import net.mojang.blaze3d.platform.GlStateManager;
 import net.mojang.blaze3d.platform.Lighting;
@@ -93,12 +94,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.RecordItem;
-import net.minecraft.world.level.BlockAndTintGetter;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -957,7 +952,7 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
          }
       }
 
-      if (Minecraft.getInstance().options.getCameraType().isFirstPerson()){
+      if (Minecraft.getInstance().options.getCameraType().isFirstPersonWithBody() && this.minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR){
          Entity CameraEntity = Cam.getEntity();
          if(CameraEntity != null){
             Vec3 Pos = Cam.getPosition();

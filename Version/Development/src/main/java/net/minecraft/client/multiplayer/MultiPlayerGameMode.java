@@ -88,6 +88,7 @@ public class MultiPlayerGameMode {
       this.localPlayerMode = p_171806_;
       this.previousLocalPlayerMode = p_171807_;
       this.localPlayerMode.updatePlayerAbilities(this.minecraft.player.getAbilities());
+      this.minecraft.updateCameraPerspective(false);
    }
 
    public void setLocalMode(GameType p_105280_) {
@@ -97,6 +98,7 @@ public class MultiPlayerGameMode {
 
       this.localPlayerMode = p_105280_;
       this.localPlayerMode.updatePlayerAbilities(this.minecraft.player.getAbilities());
+      this.minecraft.updateCameraPerspective(false);
    }
 
    public boolean canHurtPlayer() {

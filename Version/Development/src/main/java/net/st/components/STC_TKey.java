@@ -3,8 +3,8 @@ package net.st.components;
 import net.st.other.ST_Check;
 
 public class STC_TKey {
-    public String ru; /* Русское */
-    public String en; /* Английское */
+    public String ru; /* Русский */
+    public String en; /* Английский */
 
     public STC_TKey(String base){
         ru = ST_Check.N(base,"Не назначено название на кодовом уровне!");

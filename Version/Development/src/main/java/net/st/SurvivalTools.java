@@ -5,7 +5,7 @@ import org.slf4j.Logger;
 
 public class SurvivalTools {
     /* Версия ST */
-    public static String Version = "0.0.0A";
+    public static String Version = "0.0.0B";
 
     /* Лицензия ST */
     public static String License = "Unknown License";

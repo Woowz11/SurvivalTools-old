@@ -23,6 +23,7 @@ import net.minecraft.client.gui.screens.inventory.SignEditScreen;
 import net.minecraft.client.gui.screens.inventory.StructureBlockEditScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.resources.sounds.AmbientSoundHandler;
 import net.minecraft.client.resources.sounds.BiomeAmbientSoundsHandler;
 import net.minecraft.client.resources.sounds.BubbleColumnAmbientSoundHandler;
@@ -149,12 +150,15 @@ public class LocalPlayer extends AbstractClientPlayer {
       this.ambientSoundHandlers.add(new BiomeAmbientSoundsHandler(this, p_108621_.getSoundManager(), p_108622_.getBiomeManager()));
    }
 
+   public GameType getGamemode(){
+      return this.minecraft.gameMode.getPlayerMode();
+   }
+
    public boolean hurt(DamageSource p_108662_, float p_108663_) {
       return false;
    }
 
-   public void heal(float p_108708_) {
-   }
+   public void heal(float p_108708_) {}
 
    public boolean startRiding(Entity p_108667_, boolean p_108668_) {
       if (!super.startRiding(p_108667_, p_108668_)) {

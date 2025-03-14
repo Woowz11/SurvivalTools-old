@@ -14,6 +14,7 @@ import com.mojang.authlib.yggdrasil.ProfileActionType;
 import com.mojang.authlib.yggdrasil.ProfileResult;
 import com.mojang.authlib.yggdrasil.ServicesKeyType;
 import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
+import net.minecraft.world.level.GameType;
 import net.mojang.blaze3d.pipeline.MainTarget;
 import net.mojang.blaze3d.pipeline.RenderTarget;
 import net.mojang.blaze3d.pipeline.TextureTarget;
@@ -145,7 +146,6 @@ import net.minecraft.client.resources.GrassColorReloadListener;
 import net.minecraft.client.resources.MobEffectTextureManager;
 import net.minecraft.client.resources.PaintingTextureManager;
 import net.minecraft.client.resources.SkinManager;
-import net.minecraft.client.resources.SplashManager;
 import net.minecraft.client.resources.language.LanguageManager;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelManager;
@@ -309,7 +309,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    private final SoundManager soundManager;
    private final MusicManager musicManager;
    private final FontManager fontManager;
-   private final SplashManager splashManager;
    private final GpuWarnlistManager gpuWarnlistManager;
    private final PeriodicNotificationManager regionalCompliancies = new PeriodicNotificationManager(REGIONAL_COMPLIANCIES, Minecraft::countryEqualsISO3);
    private final YggdrasilAuthenticationService authenticationService;
@@ -477,8 +476,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.commandHistory = new CommandHistory(path);
       this.soundManager = new SoundManager(this.options);
       this.resourceManager.registerReloadListener(this.soundManager);
-      this.splashManager = new SplashManager(this.user);
-      this.resourceManager.registerReloadListener(this.splashManager);
       this.musicManager = new MusicManager(this);
       this.fontManager = new FontManager(this.textureManager);
       this.font = this.fontManager.createFont();
@@ -1862,12 +1859,37 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       return !this.isLocalServer || this.singleplayerServer != null && this.singleplayerServer.isPublished();
    }
 
+   public void updateCameraPerspective(boolean Cycle){
+      CameraType Result = this.options.getCameraType();
+      boolean InSurvival = this.player.getGamemode() == GameType.SURVIVAL;
+      if(SurvivalTools.DebugVersion){
+         if(Cycle){
+            if(InSurvival){
+               if(Result == CameraType.FIRST_PERSON){ Result = CameraType.FIRST_PERSON_DEFAULT; }else{
+                  Result = CameraType.FIRST_PERSON;
+               }
+            }else{
+               Result = Result.cycle();
+            }
+         }else{
+            if(InSurvival){
+               if(Result != CameraType.FIRST_PERSON && Result != CameraType.FIRST_PERSON_DEFAULT){ Result = CameraType.FIRST_PERSON; }
+            }
+         }
+      }else{
+         Result = CameraType.FIRST_PERSON;
+      }
+      this.options.setCameraType(Result);
+   }
+
    private void handleKeybinds() {
-      for(; this.options.keyTogglePerspective.consumeClick(); this.levelRenderer.needsUpdate()) {
-         CameraType cameratype = this.options.getCameraType();
-         this.options.setCameraType(this.options.getCameraType().cycle());
-         if (cameratype.isFirstPerson() != this.options.getCameraType().isFirstPerson()) {
-            this.gameRenderer.checkEntityPostEffect(this.options.getCameraType().isFirstPerson() ? this.getCameraEntity() : null);
+      if(SurvivalTools.DebugVersion) {
+         for (; this.options.keyTogglePerspective.consumeClick(); this.levelRenderer.needsUpdate()) {
+            CameraType cameratype = this.options.getCameraType();
+            this.updateCameraPerspective(true);
+            if (cameratype.isFirstPerson() != this.options.getCameraType().isFirstPerson()) {
+               this.gameRenderer.checkEntityPostEffect(this.options.getCameraType().isFirstPerson() ? this.getCameraEntity() : null);
+            }
          }
       }
 
@@ -2759,10 +2781,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    @Nullable
    public StoringChunkProgressListener getProgressListener() {
       return this.progressListener.get();
-   }
-
-   public SplashManager getSplashManager() {
-      return this.splashManager;
    }
 
    @Nullable

@@ -76,14 +76,13 @@ jar {
 
 tasks.register('runclient', JavaExec) {
     group = "MCP"
-    description = "Runs the client"
+    description = "Запустить SurvivalTools"
     classpath sourceSets.main.runtimeClasspath
     if (System.getProperty("os.name").toLowerCase().contains("mac")) {
         jvmArgs '-XstartOnFirstThread'
     }
 
     var runFolder = file('run')
-    var versionJson = Utils.loadJson(downloadAssets.getMeta().get().getAsFile(), VersionJson.class)
 
     workingDir runFolder
     args '--checkGlErrors'
@@ -97,16 +96,27 @@ tasks.register('runclient', JavaExec) {
     main 'net.minecraft.client.main.Main'
 }
 
-
-tasks.register('setup') {
+tasks.register('runserver', JavaExec) {
+    mkdir 'runserver'
     group = "MCP"
-    description = "Setups the dev workspace"
-    dependsOn ':extractMapped'
-    mkdir assetsFolder
-    copy {
-        from downloadAssets.output.path
-        into assetsFolder
-    }
+    description = "Запустить сервер SurvivalTools"
+    standardInput = System.in
+    classpath sourceSets.main.runtimeClasspath
+    main 'net.minecraft.server.Main'
+    workingDir 'runserver'
+}
+
+tasks.register('rundata', JavaExec) {
+    mkdir 'rundata'
+    group = "MCP"
+    description = "Сгенерировать SurvivalTools data"
+    standardInput = System.in
+    classpath sourceSets.main.runtimeClasspath
+
+    args '--all'
+
+    main 'net.minecraft.data.Main'
+    workingDir 'rundata'
 }
 
 tasks.register('copyAssets') {
@@ -120,14 +130,15 @@ tasks.register('copyAssets') {
     }
 }
 
-tasks.register('runserver', JavaExec) {
-    mkdir 'runserver'
+tasks.register('setup') {
     group = "MCP"
-    description = "Runs the server"
-    standardInput = System.in
-    classpath sourceSets.main.runtimeClasspath
-    main 'net.minecraft.server.Main'
-    workingDir 'runserver'
+    description = "Setups the dev workspace"
+    dependsOn ':extractMapped'
+    mkdir assetsFolder
+    copy {
+        from downloadAssets.output.path
+        into assetsFolder
+    }
 }
 
 idea.project.settings {

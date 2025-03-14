@@ -16,7 +16,6 @@ import net.minecraft.client.gui.components.CommonButtons;
 import net.minecraft.client.gui.components.LogoRenderer;
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.client.gui.components.PlainTextButton;
-import net.minecraft.client.gui.components.SplashRenderer;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -37,13 +36,9 @@ import net.st.SurvivalTools;
 @OnlyIn(Dist.CLIENT)
 public class TitleScreen extends Screen {
    private static final Logger LOGGER = LogUtils.getLogger();
-   private static final String DEMO_LEVEL_ID = "Demo_World";
    public static final Component COPYRIGHT_TEXT = Component.literal(SurvivalTools.License);
    public static final CubeMap CUBE_MAP = new CubeMap(new ResourceLocation("textures/gui/title/background/panorama"));
    private static final ResourceLocation PANORAMA_OVERLAY = new ResourceLocation("textures/gui/title/background/panorama_overlay.png");
-   @Nullable
-   private SplashRenderer splash;
-   private Button resetDemoButton;
    @Nullable
    private final PanoramaRenderer panorama = new PanoramaRenderer(CUBE_MAP);
    private final boolean fading;
@@ -76,10 +71,6 @@ public class TitleScreen extends Screen {
    public boolean shouldCloseOnEsc() { return false; }
 
    protected void init() {
-      if (this.splash == null) {
-         this.splash = this.minecraft.getSplashManager().getSplash();
-      }
-
       int i = this.font.width(COPYRIGHT_TEXT);
       int j = this.width - i - 2;
       int k = 24;
@@ -159,10 +150,6 @@ public class TitleScreen extends Screen {
       if ((i & -67108864) != 0) {
          if (this.warningLabel != null) {
             this.warningLabel.render(GG, i);
-         }
-
-         if (this.splash != null) {
-            this.splash.render(GG, this.width, this.font, i);
          }
          
          GG.drawString(this.font, SurvivalTools.Version, 2, this.height - 10, 16777215 | i);

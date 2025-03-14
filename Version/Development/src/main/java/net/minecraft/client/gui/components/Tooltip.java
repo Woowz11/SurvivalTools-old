@@ -49,6 +49,6 @@ public class Tooltip implements NarrationSupplier {
    }
 
    public static List<FormattedCharSequence> splitTooltip(Minecraft p_259133_, Component p_260172_) {
-      return p_259133_.font.split(p_260172_, 170);
+      return p_259133_.font.split(p_260172_, MAX_WIDTH);
    }
 }

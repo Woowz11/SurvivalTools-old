@@ -1827,11 +1827,9 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
       return InteractionResult.PASS;
    }
 
-   public boolean canCollideWith(Entity p_20303_) {
-      return p_20303_.canBeCollidedWith() && !this.isPassengerOfSameVehicle(p_20303_);
-   }
+   public boolean canCollideWith(Entity AnotherEntity) { return (this instanceof LivingEntity && AnotherEntity instanceof LivingEntity) && !this.isPassengerOfSameVehicle(AnotherEntity); } /* Физический коллайдер */
 
-   public boolean canBeCollidedWith() { return this instanceof LivingEntity; } /* Физический коллайдер */
+   public boolean canBeCollidedWith() { return true; }
 
    public void rideTick() {
       this.setDeltaMovement(Vec3.ZERO);

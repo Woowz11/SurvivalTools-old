@@ -1249,13 +1249,8 @@ public class Options {
       p_92146_.setSelected(set);
    }
 
-   public CameraType getCameraType() {
-      return this.cameraType;
-   }
-
-   public void setCameraType(CameraType p_92158_) {
-      this.cameraType = p_92158_;
-   }
+   public CameraType getCameraType() { return this.cameraType; }
+   public void setCameraType(CameraType CamType) { this.cameraType = CamType; }
 
    private static List<String> readListOfStrings(String p_298720_) {
       List<String> list = GsonHelper.fromNullableJson(GSON, p_298720_, LIST_OF_STRINGS_TYPE);
