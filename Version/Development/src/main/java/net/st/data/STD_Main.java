@@ -7,14 +7,14 @@ import joptsimple.OptionSpec;
 import net.minecraft.SharedConstants;
 import net.st.SurvivalTools;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
+import java.nio.file.Files;
 
 import static net.minecraft.client.main.Main.parseArgument;
 
 public class STD_Main {
     public static File MainDir;
+    public static File SurvivalToolsAssetsDir;
     public static File GeneratedDir;
     public static File AssetsDir;
     public static File MinecraftDir;
@@ -22,9 +22,11 @@ public class STD_Main {
         SharedConstants.tryDetectVersion();
         OptionParser OP = new OptionParser();
         OptionSpec<File> opt_DataDir = OP.accepts("generatedDataDir").withRequiredArg().ofType(File.class).defaultsTo(new File("."));
+        OptionSpec<File> opt_SurvivalToolsAssetsDir = OP.accepts("survivaltoolsAssetsDir").withRequiredArg().ofType(File.class);
 
         OptionSet OS = OP.parse(Arguments);
         MainDir = parseArgument(OS, opt_DataDir);
+        SurvivalToolsAssetsDir = parseArgument(OS, opt_SurvivalToolsAssetsDir);
         GeneratedDir = CreateFile(new File(MainDir,"Generated"));
         AssetsDir = CreateFile(new File(GeneratedDir,"assets"));
         MinecraftDir = CreateFile(new File(AssetsDir, "minecraft"));
@@ -97,5 +99,28 @@ public class STD_Main {
                 }
             }
         }
+    }
+
+    /* Прочитать файл */
+    public static String ReadFile(File File_){
+        if(File_.exists()) {
+            if(File_.getPath().contains(".")) {
+                StringBuilder SB = new StringBuilder();
+                try (BufferedReader BR = new BufferedReader(new FileReader(File_))) {
+                    String line;
+                    while ((line = BR.readLine()) != null) {
+                        SB.append(line).append(System.lineSeparator());
+                    }
+                } catch (IOException e) {
+                    LogUtils.getLogger().error("Не получилось прочитать файл [" + File_.getAbsolutePath() + "]!", e);
+                }
+                return SB.toString();
+            }else{
+                LogUtils.getLogger().error("Не получилось прочитать файл [" + File_.getAbsolutePath() + "], потому-что файл является папкой!");
+            }
+        }else{
+            LogUtils.getLogger().error("Не получилось прочитать файл [" + File_.getAbsolutePath() + "], потому-что не найден!");
+        }
+        return "";
     }
 }

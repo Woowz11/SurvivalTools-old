@@ -1,6 +1,7 @@
 package net.st.data;
 
 import com.mojang.logging.LogUtils;
+import net.st.components.STC_Texture;
 import net.st.lists.STL_Blocks;
 import net.st.lists.STL_Items;
 import net.st.objects.STO_Block;
@@ -19,8 +20,6 @@ public class STD_Models {
         GenerateItemsModels();
         GenerateBlocksModels();
     }
-
-    public static String UnknownTexture = "minecraft:block_and_item/unknown";
 
     private static void GenerateModel(boolean ThatItem, String FileName, String Model){
         File ModelFile = STD_Main.CreateFile(new File(ThatItem ? ItemDir : BlockDir, FileName + ".json"));
@@ -41,7 +40,7 @@ public class STD_Models {
 
     /* Сгенерировать модель для предмета */
     private static void GenerateItemModel(STO_Item ItemInfo){
-        GenerateModel(true, ItemInfo.ID, Model_DefaultItem(UnknownTexture));
+        GenerateModel(true, ItemInfo.ID, Model_DefaultItem(ItemInfo.Texture.GetMainTexture()));
     }
 
     /* ==================================================================== */
@@ -58,7 +57,7 @@ public class STD_Models {
 
     /* Сгенерировать модель для блока */
     private static void GenerateBlockModel(STO_Block BlockInfo){
-        GenerateModel(false, BlockInfo.ID, Model_DefaultBlock(UnknownTexture));
+        GenerateModel(false, BlockInfo.ID, Model_DefaultBlock(BlockInfo.Texture.GetMainTexture()));
         GenerateModel(true, BlockInfo.ID, Model_DefaultBlockItem(BlockInfo.ID));
     }
 

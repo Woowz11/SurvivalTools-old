@@ -18,19 +18,19 @@ public class STR_Blocks {
         return true;
     }
 
-    static void Register(String BlockID, STO_Block BlockInfo){
+    public static void Register(String BlockID, STO_Block BlockInfo){
         BlockBehaviour.Properties B = BlockBehaviour.Properties.of();
 
         Register_Block(BlockID,BlockInfo,B);
     }
 
     static private void Register_Block(String BlockID,STO_Block BlockInfo,BlockBehaviour.Properties B){
-        if(STL_Blocks.REGISTERED.containsKey(BlockID)) {
+        if(STL_Blocks.GetRegistered().containsKey(BlockID)) {
             LogUtils.getLogger().error("Невозможно создать блок потому-что такой блок [" + BlockID + "] уже существует!");
         }else{
             Block B_ = Blocks.register(BlockID, new Block(B));
             B_.FromSurvivalTools = true;
-            STL_Blocks.REGISTERED.put(BlockID, B_);
+            STL_Blocks.AddToRegistered(BlockID, B_);
         }
     }
 }

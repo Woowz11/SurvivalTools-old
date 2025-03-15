@@ -69,6 +69,7 @@ public class ChunkSerializer {
    private static final String BLOCK_TICKS_TAG = "block_ticks";
    private static final String FLUID_TICKS_TAG = "fluid_ticks";
    public static final String X_POS_TAG = "xPos";
+   public static final String Y_POS_TAG = "yPos";
    public static final String Z_POS_TAG = "zPos";
    public static final String HEIGHTMAPS_TAG = "Heightmaps";
    public static final String IS_LIGHT_ON_TAG = "isLightOn";
@@ -77,14 +78,14 @@ public class ChunkSerializer {
    public static final String SKY_LIGHT_TAG = "SkyLight";
 
    public static ProtoChunk read(ServerLevel p_188231_, PoiManager p_188232_, ChunkPos p_188233_, CompoundTag p_188234_) {
-      ChunkPos chunkpos = new ChunkPos(p_188234_.getInt("xPos"), p_188234_.getInt("zPos"));
+      ChunkPos chunkpos = new ChunkPos(p_188234_.getInt(X_POS_TAG), p_188234_.getInt(Z_POS_TAG));
       if (!Objects.equals(p_188233_, chunkpos)) {
          LOGGER.error("Chunk file at {} is in the wrong location; relocating. (Expected {}, got {})", p_188233_, p_188233_, chunkpos);
       }
 
-      UpgradeData upgradedata = p_188234_.contains("UpgradeData", 10) ? new UpgradeData(p_188234_.getCompound("UpgradeData"), p_188231_) : UpgradeData.EMPTY;
-      boolean flag = p_188234_.getBoolean("isLightOn");
-      ListTag listtag = p_188234_.getList("sections", 10);
+      UpgradeData upgradedata = p_188234_.contains(TAG_UPGRADE_DATA, 10) ? new UpgradeData(p_188234_.getCompound(TAG_UPGRADE_DATA), p_188231_) : UpgradeData.EMPTY;
+      boolean flag = p_188234_.getBoolean(IS_LIGHT_ON_TAG);
+      ListTag listtag = p_188234_.getList(SECTIONS_TAG, 10);
       int i = p_188231_.getSectionsCount();
       LevelChunkSection[] alevelchunksection = new LevelChunkSection[i];
       boolean flag1 = p_188231_.dimensionType().hasSkyLight();
@@ -123,8 +124,8 @@ public class ChunkSerializer {
             p_188232_.checkConsistencyWithBlocks(sectionpos, levelchunksection);
          }
 
-         boolean flag3 = compoundtag.contains("BlockLight", 7);
-         boolean flag4 = flag1 && compoundtag.contains("SkyLight", 7);
+         boolean flag3 = compoundtag.contains(BLOCK_LIGHT_TAG, 7);
+         boolean flag4 = flag1 && compoundtag.contains(SKY_LIGHT_TAG, 7);
          if (flag3 || flag4) {
             if (!flag2) {
                levellightengine.retainData(p_188233_, true);
@@ -132,11 +133,11 @@ public class ChunkSerializer {
             }
 
             if (flag3) {
-               levellightengine.queueSectionData(LightLayer.BLOCK, SectionPos.of(p_188233_, k), new DataLayer(compoundtag.getByteArray("BlockLight")));
+               levellightengine.queueSectionData(LightLayer.BLOCK, SectionPos.of(p_188233_, k), new DataLayer(compoundtag.getByteArray(BLOCK_LIGHT_TAG)));
             }
 
             if (flag4) {
-               levellightengine.queueSectionData(LightLayer.SKY, SectionPos.of(p_188233_, k), new DataLayer(compoundtag.getByteArray("SkyLight")));
+               levellightengine.queueSectionData(LightLayer.SKY, SectionPos.of(p_188233_, k), new DataLayer(compoundtag.getByteArray(SKY_LIGHT_TAG)));
             }
          }
       }
@@ -152,18 +153,18 @@ public class ChunkSerializer {
 
       ChunkAccess chunkaccess;
       if (chunkstatus$chunktype == ChunkStatus.ChunkType.LEVELCHUNK) {
-         LevelChunkTicks<Block> levelchunkticks = LevelChunkTicks.load(p_188234_.getList("block_ticks", 10), (p_258988_) -> {
+         LevelChunkTicks<Block> levelchunkticks = LevelChunkTicks.load(p_188234_.getList(BLOCK_TICKS_TAG, 10), (p_258988_) -> {
             return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.tryParse(p_258988_));
          }, p_188233_);
-         LevelChunkTicks<Fluid> levelchunkticks1 = LevelChunkTicks.load(p_188234_.getList("fluid_ticks", 10), (p_258990_) -> {
+         LevelChunkTicks<Fluid> levelchunkticks1 = LevelChunkTicks.load(p_188234_.getList(FLUID_TICKS_TAG, 10), (p_258990_) -> {
             return BuiltInRegistries.FLUID.getOptional(ResourceLocation.tryParse(p_258990_));
          }, p_188233_);
          chunkaccess = new LevelChunk(p_188231_.getLevel(), p_188233_, upgradedata, levelchunkticks, levelchunkticks1, k1, alevelchunksection, postLoadChunk(p_188231_, p_188234_), blendingdata);
       } else {
-         ProtoChunkTicks<Block> protochunkticks = ProtoChunkTicks.load(p_188234_.getList("block_ticks", 10), (p_258992_) -> {
+         ProtoChunkTicks<Block> protochunkticks = ProtoChunkTicks.load(p_188234_.getList(BLOCK_TICKS_TAG, 10), (p_258992_) -> {
             return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.tryParse(p_258992_));
          }, p_188233_);
-         ProtoChunkTicks<Fluid> protochunkticks1 = ProtoChunkTicks.load(p_188234_.getList("fluid_ticks", 10), (p_258991_) -> {
+         ProtoChunkTicks<Fluid> protochunkticks1 = ProtoChunkTicks.load(p_188234_.getList(FLUID_TICKS_TAG, 10), (p_258991_) -> {
             return BuiltInRegistries.FLUID.getOptional(ResourceLocation.tryParse(p_258991_));
          }, p_188233_);
          ProtoChunk protochunk = new ProtoChunk(p_188233_, upgradedata, alevelchunksection, protochunkticks, protochunkticks1, p_188231_, registry, blendingdata);
@@ -181,7 +182,7 @@ public class ChunkSerializer {
       }
 
       chunkaccess.setLightCorrect(flag);
-      CompoundTag compoundtag2 = p_188234_.getCompound("Heightmaps");
+      CompoundTag compoundtag2 = p_188234_.getCompound(HEIGHTMAPS_TAG);
       EnumSet<Heightmap.Types> enumset = EnumSet.noneOf(Heightmap.Types.class);
 
       for(Heightmap.Types heightmap$types : chunkaccess.getStatus().heightmapsAfter()) {
@@ -250,9 +251,9 @@ public class ChunkSerializer {
    public static CompoundTag write(ServerLevel p_63455_, ChunkAccess p_63456_) {
       ChunkPos chunkpos = p_63456_.getPos();
       CompoundTag compoundtag = NbtUtils.addCurrentDataVersion(new CompoundTag());
-      compoundtag.putInt("xPos", chunkpos.x);
-      compoundtag.putInt("yPos", p_63456_.getMinSection());
-      compoundtag.putInt("zPos", chunkpos.z);
+      compoundtag.putInt(X_POS_TAG, chunkpos.x);
+      compoundtag.putInt(Y_POS_TAG, p_63456_.getMinSection());
+      compoundtag.putInt(Z_POS_TAG, chunkpos.z);
       compoundtag.putLong("LastUpdate", p_63455_.getGameTime());
       compoundtag.putLong("InhabitedTime", p_63456_.getInhabitedTime());
       compoundtag.putString("Status", BuiltInRegistries.CHUNK_STATUS.getKey(p_63456_.getStatus()).toString());
@@ -272,7 +273,7 @@ public class ChunkSerializer {
 
       UpgradeData upgradedata = p_63456_.getUpgradeData();
       if (!upgradedata.isEmpty()) {
-         compoundtag.put("UpgradeData", upgradedata.write());
+         compoundtag.put(TAG_UPGRADE_DATA, upgradedata.write());
       }
 
       LevelChunkSection[] alevelchunksection = p_63456_.getSections();
@@ -296,11 +297,11 @@ public class ChunkSerializer {
             }
 
             if (datalayer != null && !datalayer.isEmpty()) {
-               compoundtag1.putByteArray("BlockLight", datalayer.getData());
+               compoundtag1.putByteArray(BLOCK_LIGHT_TAG, datalayer.getData());
             }
 
             if (datalayer1 != null && !datalayer1.isEmpty()) {
-               compoundtag1.putByteArray("SkyLight", datalayer1.getData());
+               compoundtag1.putByteArray(SKY_LIGHT_TAG, datalayer1.getData());
             }
 
             if (!compoundtag1.isEmpty()) {
@@ -310,9 +311,9 @@ public class ChunkSerializer {
          }
       }
 
-      compoundtag.put("sections", listtag);
+      compoundtag.put(SECTIONS_TAG, listtag);
       if (flag) {
-         compoundtag.putBoolean("isLightOn", true);
+         compoundtag.putBoolean(IS_LIGHT_ON_TAG, true);
       }
 
       ListTag listtag1 = new ListTag();
@@ -352,17 +353,17 @@ public class ChunkSerializer {
          }
       }
 
-      compoundtag.put("Heightmaps", compoundtag2);
+      compoundtag.put(HEIGHTMAPS_TAG, compoundtag2);
       compoundtag.put("structures", packStructureData(StructurePieceSerializationContext.fromLevel(p_63455_), chunkpos, p_63456_.getAllStarts(), p_63456_.getAllReferences()));
       return compoundtag;
    }
 
    private static void saveTicks(ServerLevel p_188236_, CompoundTag p_188237_, ChunkAccess.TicksToSave p_188238_) {
       long i = p_188236_.getLevelData().getGameTime();
-      p_188237_.put("block_ticks", p_188238_.blocks().save(i, (p_258987_) -> {
+      p_188237_.put(BLOCK_TICKS_TAG, p_188238_.blocks().save(i, (p_258987_) -> {
          return BuiltInRegistries.BLOCK.getKey(p_258987_).toString();
       }));
-      p_188237_.put("fluid_ticks", p_188238_.fluids().save(i, (p_258989_) -> {
+      p_188237_.put(FLUID_TICKS_TAG, p_188238_.fluids().save(i, (p_258989_) -> {
          return BuiltInRegistries.FLUID.getKey(p_258989_).toString();
       }));
    }

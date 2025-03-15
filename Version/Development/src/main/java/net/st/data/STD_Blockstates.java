@@ -13,6 +13,7 @@ public class STD_Blockstates {
         LogUtils.getLogger().info("Генерация блокстейтов...");
 
         BlockstatesDir = STD_Main.CreateFile(new File(STD_Main.MinecraftDir, "blockstates"));
+        STD_Main.RemoveAllFiles(BlockstatesDir);
 
         for (Map.Entry<String, STO_Block> pair : STL_Blocks.LIST.entrySet()){
             GenerateBlockstate(pair.getValue());

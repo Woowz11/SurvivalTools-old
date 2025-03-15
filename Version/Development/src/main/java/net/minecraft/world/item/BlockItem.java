@@ -43,12 +43,16 @@ public class BlockItem extends Item {
    }
 
    public InteractionResult useOn(UseOnContext p_40581_) {
-      InteractionResult interactionresult = this.place(new BlockPlaceContext(p_40581_));
-      if (!interactionresult.consumesAction() && this.isEdible()) {
-         InteractionResult interactionresult1 = this.use(p_40581_.getLevel(), p_40581_.getPlayer(), p_40581_.getHand()).getResult();
-         return interactionresult1 == InteractionResult.CONSUME ? InteractionResult.CONSUME_PARTIAL : interactionresult1;
-      } else {
-         return interactionresult;
+      if(!p_40581_.getPlayer().isCreative()){
+         return InteractionResult.PASS;
+      }else {
+         InteractionResult interactionresult = this.place(new BlockPlaceContext(p_40581_));
+         if (!interactionresult.consumesAction() && this.isEdible()) {
+            InteractionResult interactionresult1 = this.use(p_40581_.getLevel(), p_40581_.getPlayer(), p_40581_.getHand()).getResult();
+            return interactionresult1 == InteractionResult.CONSUME ? InteractionResult.CONSUME_PARTIAL : interactionresult1;
+         } else {
+            return interactionresult;
+         }
       }
    }
 

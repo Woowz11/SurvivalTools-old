@@ -22,6 +22,8 @@ import net.st.register.STR_Items;
 
 public class Items {
    public static final Item AIR = registerBlock(Blocks.AIR, new AirItem(Blocks.AIR, new Item.Properties()));
+   public static final Item UNKNOWN = registerBlock(Blocks.UNKNOWN);
+
    public static final Item STONE = registerBlock(Blocks.STONE);
    public static final Item GRANITE = registerBlock(Blocks.GRANITE);
    public static final Item POLISHED_GRANITE = registerBlock(Blocks.POLISHED_GRANITE);
@@ -1139,22 +1141,22 @@ public class Items {
    public static final Item SHULKER_SHELL = registerItem("shulker_shell", new Item(new Item.Properties()));
    public static final Item IRON_NUGGET = registerItem("iron_nugget", new Item(new Item.Properties()));
    public static final Item DEBUG_STICK = registerItem("debug_stick", new DebugStickItem((new Item.Properties()).stacksTo(1).rarity(Rarity.EPIC)));
-   public static final Item MUSIC_DISC_13 = registerItem("music_disc_13", new RecordItem(1, SoundEvents.MUSIC_DISC_13, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 178));
-   public static final Item MUSIC_DISC_CAT = registerItem("music_disc_cat", new RecordItem(2, SoundEvents.MUSIC_DISC_CAT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 185));
-   public static final Item MUSIC_DISC_BLOCKS = registerItem("music_disc_blocks", new RecordItem(3, SoundEvents.MUSIC_DISC_BLOCKS, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 345));
-   public static final Item MUSIC_DISC_CHIRP = registerItem("music_disc_chirp", new RecordItem(4, SoundEvents.MUSIC_DISC_CHIRP, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 185));
-   public static final Item MUSIC_DISC_FAR = registerItem("music_disc_far", new RecordItem(5, SoundEvents.MUSIC_DISC_FAR, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 174));
-   public static final Item MUSIC_DISC_MALL = registerItem("music_disc_mall", new RecordItem(6, SoundEvents.MUSIC_DISC_MALL, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 197));
-   public static final Item MUSIC_DISC_MELLOHI = registerItem("music_disc_mellohi", new RecordItem(7, SoundEvents.MUSIC_DISC_MELLOHI, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 96));
-   public static final Item MUSIC_DISC_STAL = registerItem("music_disc_stal", new RecordItem(8, SoundEvents.MUSIC_DISC_STAL, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 150));
-   public static final Item MUSIC_DISC_STRAD = registerItem("music_disc_strad", new RecordItem(9, SoundEvents.MUSIC_DISC_STRAD, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 188));
-   public static final Item MUSIC_DISC_WARD = registerItem("music_disc_ward", new RecordItem(10, SoundEvents.MUSIC_DISC_WARD, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 251));
-   public static final Item MUSIC_DISC_11 = registerItem("music_disc_11", new RecordItem(11, SoundEvents.MUSIC_DISC_11, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 71));
-   public static final Item MUSIC_DISC_WAIT = registerItem("music_disc_wait", new RecordItem(12, SoundEvents.MUSIC_DISC_WAIT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 238));
-   public static final Item MUSIC_DISC_OTHERSIDE = registerItem("music_disc_otherside", new RecordItem(14, SoundEvents.MUSIC_DISC_OTHERSIDE, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 195));
-   public static final Item MUSIC_DISC_RELIC = registerItem("music_disc_relic", new RecordItem(14, SoundEvents.MUSIC_DISC_RELIC, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 218));
-   public static final Item MUSIC_DISC_5 = registerItem("music_disc_5", new RecordItem(15, SoundEvents.MUSIC_DISC_5, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 178));
-   public static final Item MUSIC_DISC_PIGSTEP = registerItem("music_disc_pigstep", new RecordItem(13, SoundEvents.MUSIC_DISC_PIGSTEP, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 149));
+   public static final Item MUSIC_DISC_13 = registerItem("music_disc_13", new RecordItem(1, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 178));
+   public static final Item MUSIC_DISC_CAT = registerItem("music_disc_cat", new RecordItem(2, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 185));
+   public static final Item MUSIC_DISC_BLOCKS = registerItem("music_disc_blocks", new RecordItem(3, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 345));
+   public static final Item MUSIC_DISC_CHIRP = registerItem("music_disc_chirp", new RecordItem(4, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 185));
+   public static final Item MUSIC_DISC_FAR = registerItem("music_disc_far", new RecordItem(5, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 174));
+   public static final Item MUSIC_DISC_MALL = registerItem("music_disc_mall", new RecordItem(6, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 197));
+   public static final Item MUSIC_DISC_MELLOHI = registerItem("music_disc_mellohi", new RecordItem(7, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 96));
+   public static final Item MUSIC_DISC_STAL = registerItem("music_disc_stal", new RecordItem(8, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 150));
+   public static final Item MUSIC_DISC_STRAD = registerItem("music_disc_strad", new RecordItem(9, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 188));
+   public static final Item MUSIC_DISC_WARD = registerItem("music_disc_ward", new RecordItem(10, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 251));
+   public static final Item MUSIC_DISC_11 = registerItem("music_disc_11", new RecordItem(11, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 71));
+   public static final Item MUSIC_DISC_WAIT = registerItem("music_disc_wait", new RecordItem(12, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 238));
+   public static final Item MUSIC_DISC_OTHERSIDE = registerItem("music_disc_otherside", new RecordItem(14, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 195));
+   public static final Item MUSIC_DISC_RELIC = registerItem("music_disc_relic", new RecordItem(14, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 218));
+   public static final Item MUSIC_DISC_5 = registerItem("music_disc_5", new RecordItem(15, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 178));
+   public static final Item MUSIC_DISC_PIGSTEP = registerItem("music_disc_pigstep", new RecordItem(13, SoundEvents.PLAYER_HURT, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 149));
    public static final Item DISC_FRAGMENT_5 = registerItem("disc_fragment_5", new DiscFragmentItem(new Item.Properties()));
    public static final Item TRIDENT = registerItem("trident", new TridentItem((new Item.Properties()).durability(250)));
    public static final Item PHANTOM_MEMBRANE = registerItem("phantom_membrane", new Item(new Item.Properties()));

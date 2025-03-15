@@ -2329,15 +2329,6 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
          case 1027:
             this.level.playLocalSound(p_234306_, SoundEvents.ZOMBIE_VILLAGER_CONVERTED, SoundSource.HOSTILE, 2, (randomsource.nextFloat() - randomsource.nextFloat()) * 0.2F + 1, false);
             break;
-         case 1029:
-            this.level.playLocalSound(p_234306_, SoundEvents.ANVIL_DESTROY, SoundSource.BLOCKS, 1, randomsource.nextFloat() * 0.1F + 0.9F, false);
-            break;
-         case 1030:
-            this.level.playLocalSound(p_234306_, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1, randomsource.nextFloat() * 0.1F + 0.9F, false);
-            break;
-         case 1031:
-            this.level.playLocalSound(p_234306_, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.3F, this.level.random.nextFloat() * 0.1F + 0.9F, false);
-            break;
          case 1032:
             this.minecraft.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(SoundEvents.PORTAL_TRAVEL, randomsource.nextFloat() * 0.4F + 0.8F, 0.25F));
             break;
@@ -2615,6 +2606,8 @@ public class LevelRenderer implements ResourceManagerReloadListener, AutoCloseab
             break;
          case 3009:
             ParticleUtils.spawnParticlesOnBlockFaces(this.level, p_234306_, ParticleTypes.EGG_CRACK, UniformInt.of(3, 6));
+         default:
+            LogUtils.getLogger().warn("Не найден levelEvent (" + p_234305_ + ")!");
       }
 
    }

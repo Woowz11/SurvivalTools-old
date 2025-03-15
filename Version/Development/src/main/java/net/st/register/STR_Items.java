@@ -35,22 +35,22 @@ public class STR_Items {
     }
 
     static private void Register_Item(String ItemID, STO_Item ItemInfo, Item.Properties I){
-        if(STL_Items.REGISTERED.containsKey(ItemID)) {
+        if(STL_Items.GetRegistered().containsKey(ItemID)) {
             LogUtils.getLogger().error("Невозможно создать предмет потому-что такой предмет [" + ItemID + "] уже существует!");
         }else{
             Item I_ = Items.registerItem(ItemID, new Item(I));
             I_.FromSurvivalTools = true;
-            STL_Items.REGISTERED.put(ItemID, I_);
+            STL_Items.AddToRegistered(ItemID, I_);
         }
     }
 
     static private void Register_BlockItem(String ItemID, STO_Item ItemInfo, Item.Properties I){
-        if(STL_Items.REGISTERED.containsKey(ItemID)){
+        if(STL_Items.GetRegistered().containsKey(ItemID)){
             LogUtils.getLogger().error("Невозможно создать блок-предмет потому-что такой блок-предмет [" + ItemID + "] уже существует!");
         }else{
-            Item I_ = Items.registerBlock(new BlockItem(STL_Blocks.REGISTERED.get(ItemID), I));
+            Item I_ = Items.registerBlock(new BlockItem(STL_Blocks.GetRegistered().get(ItemID), I));
             I_.FromSurvivalTools = true;
-            STL_Items.REGISTERED.put(ItemID,I_);
+            STL_Items.AddToRegistered(ItemID,I_);
         }
     }
 }

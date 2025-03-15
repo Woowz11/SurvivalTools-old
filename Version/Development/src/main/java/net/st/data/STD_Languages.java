@@ -6,6 +6,7 @@ import net.st.lists.STL_Blocks;
 import net.st.lists.STL_Items;
 import net.st.objects.STO_Block;
 import net.st.objects.STO_Item;
+import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
 import java.util.HashMap;
@@ -21,6 +22,7 @@ public class STD_Languages {
 
         LangDir = STD_Main.CreateFile(new File(STD_Main.MinecraftDir, "lang"));
         STD_Main.RemoveAllFiles(LangDir);
+
         GenerateLanguage("ru","ru_ru");
         GenerateLanguage("en","en_us");
 
@@ -31,11 +33,28 @@ public class STD_Languages {
         for (Map.Entry<String, STO_Block> pair : STL_Blocks.LIST.entrySet()){
             GenerateTranslateBlock(pair.getValue());
         }
+
+        GenerateAllLanguageFiles();
+    }
+
+    /* Конец генерации */
+    private static void GenerateAllLanguageFiles(){
+        for(Map.Entry<String, File> pair : LanguagesFiles.entrySet()){
+            String FileName = pair.getValue().getName();
+            String OriginalFileContent = STD_Main.ReadFile(new File(STD_Main.SurvivalToolsAssetsDir,"minecraft/lang/" + FileName));
+            int LastNewLineIndex = OriginalFileContent.lastIndexOf('}');
+            OriginalFileContent = OriginalFileContent.substring(0, LastNewLineIndex - 2);
+            OriginalFileContent += ",\n\n\n\n";
+            OriginalFileContent += STD_Main.ReadFile(pair.getValue());
+            OriginalFileContent = OriginalFileContent.substring(0, OriginalFileContent.length() - 3);
+            OriginalFileContent += "\n}";
+            STD_Main.WriteToFile(pair.getValue(),OriginalFileContent);
+        }
     }
 
     /* Создать языковой файл */
-    public static void GenerateLanguage(String ID, String LanguageCode){
-        File LanguageJson = STD_Main.CreateFile(new File(LangDir, LanguageCode + ".json-generated"));
+    private static void GenerateLanguage(String ID, String LanguageCode){
+        File LanguageJson = STD_Main.CreateFile(new File(LangDir, LanguageCode + ".json"));
         LanguagesFiles.put(ID,LanguageJson);
     }
 

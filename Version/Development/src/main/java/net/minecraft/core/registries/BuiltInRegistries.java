@@ -123,8 +123,8 @@ public class BuiltInRegistries {
    public static final Registry<MobEffect> MOB_EFFECT = registerSimpleWithIntrusiveHolders(Registries.MOB_EFFECT, (p_259689_) -> {
       return MobEffects.LUCK;
    });
-   public static final DefaultedRegistry<Block> BLOCK = registerDefaultedWithIntrusiveHolders(Registries.BLOCK, "air", (p_259909_) -> {
-      return Blocks.AIR;
+   public static final DefaultedRegistry<Block> BLOCK = registerDefaultedWithIntrusiveHolders(Registries.BLOCK, "unknown", (p_259909_) -> {
+      return Blocks.UNKNOWN;
    });
    public static final Registry<Enchantment> ENCHANTMENT = registerSimpleWithIntrusiveHolders(Registries.ENCHANTMENT, (p_259104_) -> {
       return Enchantments.BLOCK_FORTUNE;
@@ -132,8 +132,8 @@ public class BuiltInRegistries {
    public static final DefaultedRegistry<EntityType<?>> ENTITY_TYPE = registerDefaultedWithIntrusiveHolders(Registries.ENTITY_TYPE, "pig", (p_259175_) -> {
       return EntityType.PIG;
    });
-   public static final DefaultedRegistry<Item> ITEM = registerDefaultedWithIntrusiveHolders(Registries.ITEM, "air", (p_260227_) -> {
-      return Items.AIR;
+   public static final DefaultedRegistry<Item> ITEM = registerDefaultedWithIntrusiveHolders(Registries.ITEM, "unknown", (p_260227_) -> {
+      return Items.UNKNOWN;
    });
    public static final DefaultedRegistry<Potion> POTION = registerDefaultedWithIntrusiveHolders(Registries.POTION, "empty", (p_259869_) -> {
       return Potions.EMPTY;

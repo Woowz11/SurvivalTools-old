@@ -89,7 +89,7 @@ public interface DamageTypes {
       p_270331_.register(WITHER_SKULL, new DamageType("witherSkull", 0.1F));
       p_270331_.register(THROWN, new DamageType("thrown", 0.1F));
       p_270331_.register(INDIRECT_MAGIC, new DamageType("indirectMagic", 0.0F));
-      p_270331_.register(THORNS, new DamageType("thorns", 0.1F, DamageEffects.THORNS));
+      p_270331_.register(THORNS, new DamageType("thorns", 0.1F));
       p_270331_.register(EXPLOSION, new DamageType("explosion", DamageScaling.ALWAYS, 0.1F));
       p_270331_.register(PLAYER_EXPLOSION, new DamageType("explosion.player", DamageScaling.ALWAYS, 0.1F));
       p_270331_.register(SONIC_BOOM, new DamageType("sonic_boom", DamageScaling.ALWAYS, 0.0F));

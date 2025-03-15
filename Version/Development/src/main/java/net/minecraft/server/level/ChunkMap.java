@@ -463,7 +463,7 @@ public class ChunkMap extends ChunkStorage implements ChunkHolder.PlayerProvider
          if (chunkholder != null) {
             this.pendingUnloads.put(j, chunkholder);
             this.modified = true;
-            ++i;
+            i++;
             this.scheduleUnload(j, chunkholder);
          }
       }
@@ -472,7 +472,7 @@ public class ChunkMap extends ChunkStorage implements ChunkHolder.PlayerProvider
 
       Runnable runnable;
       while((p_140354_.getAsBoolean() || k > 0) && (runnable = this.unloadQueue.poll()) != null) {
-         --k;
+         k--;
          runnable.run();
       }
 
@@ -481,7 +481,7 @@ public class ChunkMap extends ChunkStorage implements ChunkHolder.PlayerProvider
 
       while(l < 20 && p_140354_.getAsBoolean() && objectiterator.hasNext()) {
          if (this.saveChunkIfNeeded(objectiterator.next())) {
-            ++l;
+            l++;
          }
       }
 

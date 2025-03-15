@@ -115,6 +115,7 @@ tasks.register('rundata', JavaExec) {
     var rundataFolder = file('rundata')
 
     args '--generatedDataDir', rundataFolder
+    args '--survivaltoolsAssetsDir', file('W:\\Other\\SurvivalTools\\Version\\Compile\\Resources\\assets')
 
     main 'net.minecraft.data.Main'
     workingDir 'rundata'
