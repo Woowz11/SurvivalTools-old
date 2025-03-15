@@ -1040,13 +1040,16 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
 
          this.close();
       } finally {
+         try{
+            SurvivalTools.DestroyMinecraft();
+         } catch (Exception e) {
+         }
+
          Util.timeSource = System::nanoTime;
          if (this.delayedCrash == null) {
             System.exit(0);
          }
-
       }
-
    }
 
    public void close() {
@@ -1076,7 +1079,6 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          this.virtualScreen.close();
          this.window.close();
       }
-
    }
 
    private void runTick(boolean p_91384_) {
@@ -1106,7 +1108,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          this.profiler.pop();
          this.profiler.push("tick");
 
-         for(int k = 0; k < Math.min(10, j); ++k) {
+         for(int k = 0; k < Math.min(10, j); k++) {
             this.profiler.incrementCounter("clientTick");
             this.tick();
          }
@@ -1173,7 +1175,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       Thread.yield();
       this.profiler.pop();
       this.window.setErrorSection("Пост-рендер");
-      ++this.frames;
+      this.frames++;
       boolean flag1 = this.hasSingleplayerServer() && (this.screen != null && this.screen.isPauseScreen() || this.overlay != null && this.overlay.isPauseScreen()) && !this.singleplayerServer.isPublished();
       if (this.pause != flag1) {
          if (this.pause) {

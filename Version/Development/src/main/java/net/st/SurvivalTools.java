@@ -1,9 +1,13 @@
 package net.st;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.server.packs.repository.FolderRepositorySource;
 import net.st.lists.STL_Blocks;
 import net.st.lists.STL_Items;
 import org.slf4j.Logger;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class SurvivalTools {
     /* Версия ST */
@@ -38,5 +42,10 @@ public class SurvivalTools {
         STL_Blocks.Install();
 
         LOGGER.info("SurvivalTools загружен!");
+    }
+
+    /* Вызывается при закрытии Minecraft */
+    public static void DestroyMinecraft(){
+        FolderRepositorySource.RemoveTempPacks();
     }
 }

@@ -226,7 +226,7 @@ public class CreativeModeTab {
          } else {
             boolean AlredyHas = this.tabContents.contains(p_250391_) && p_251472_ != CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY;
             if(AlredyHas){
-               LogUtils.getLogger().warn("Предмет [" + p_250391_.getDisplayName() + "] уже и так есть во вкладке [" + this.tab.getDisplayName() + "]!");
+               LogUtils.getLogger().warn("Предмет [" + p_250391_.getDisplayName().getString() + "] уже и так есть во вкладке [" + this.tab.getDisplayName().getString() + "]!");
             }
             if (p_250391_.getItem().isEnabled(this.featureFlagSet)) {
                switch (p_251472_) {

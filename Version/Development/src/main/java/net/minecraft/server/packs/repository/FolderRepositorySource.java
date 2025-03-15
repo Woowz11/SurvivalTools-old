@@ -1,13 +1,13 @@
 package net.minecraft.server.packs.repository;
 
 import com.mojang.logging.LogUtils;
+
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.nio.file.DirectoryStream;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -29,6 +29,17 @@ public class FolderRepositorySource implements RepositorySource {
    private final PackType packType;
    private final PackSource packSource;
    private final DirectoryValidator validator;
+
+   public static List<Path> TempResourcePacks = new ArrayList<>();
+   public static void RemoveTempPacks(){
+      for(Path TempPack : FolderRepositorySource.TempResourcePacks){
+         try {
+            Files.deleteIfExists(TempPack);
+         } catch (IOException e) {
+            LogUtils.getLogger().error("Не получилось удалить временный ресурс пак!",e);
+         }
+      }
+   }
 
    public FolderRepositorySource(Path p_251796_, PackType p_251664_, PackSource p_250854_, DirectoryValidator p_300828_) {
       this.folder = p_251796_;
@@ -90,13 +101,28 @@ public class FolderRepositorySource implements RepositorySource {
       }
 
       @Nullable
-      protected Pack.ResourcesSupplier createZipPack(Path p_299114_) {
-         FileSystem filesystem = p_299114_.getFileSystem();
+      protected Pack.ResourcesSupplier createZipPack(Path path) {
+         FileSystem filesystem = path.getFileSystem();
          if (filesystem != FileSystems.getDefault() && !(filesystem instanceof LinkFileSystem)) {
-            FolderRepositorySource.LOGGER.info("Can't open pack archive at {}", (Object)p_299114_);
+            Path JarPath = Paths.get(filesystem.toString());
+            try {
+               FileSystem JarFileSystem = FileSystems.newFileSystem(JarPath, Collections.emptyMap());
+               Path ZipInJar = JarFileSystem.getPath(path.toString());
+               if(Files.exists(ZipInJar)){
+                  Path TempFile = Files.createTempFile(ZipInJar.getFileName().toString(),".zip");
+                  Files.copy(ZipInJar, TempFile, StandardCopyOption.REPLACE_EXISTING);
+                  File ZipFile = TempFile.toFile();
+                  TempResourcePacks.add(TempFile);
+                  return new FilePackResources.FileResourcesSupplier(ZipFile, this.isBuiltin);
+               }else{
+                  throw new FileNotFoundException("Zip файл внутри Jar файла не был найден!");
+               }
+            } catch (IOException e) {
+               FolderRepositorySource.LOGGER.error("Не получается открыть архив ресурс пака: " + (Object)path, e);
+            }
             return null;
          } else {
-            return new FilePackResources.FileResourcesSupplier(p_299114_, this.isBuiltin);
+            return new FilePackResources.FileResourcesSupplier(path, this.isBuiltin);
          }
       }
 
