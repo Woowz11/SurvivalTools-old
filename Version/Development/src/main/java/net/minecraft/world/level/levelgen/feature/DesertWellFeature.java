@@ -17,7 +17,6 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 public class DesertWellFeature extends Feature<NoneFeatureConfiguration> {
    private static final BlockStatePredicate IS_SAND = BlockStatePredicate.forBlock(Blocks.SAND);
    private final BlockState sand = Blocks.SAND.defaultBlockState();
-   private final BlockState sandSlab = Blocks.SANDSTONE_SLAB.defaultBlockState();
    private final BlockState sandstone = Blocks.SANDSTONE.defaultBlockState();
    private final BlockState water = Blocks.WATER.defaultBlockState();
 
@@ -68,21 +67,6 @@ public class DesertWellFeature extends Feature<NoneFeatureConfiguration> {
             for(int i2 = -2; i2 <= 2; ++i2) {
                if (j1 == -2 || j1 == 2 || i2 == -2 || i2 == 2) {
                   worldgenlevel.setBlock(blockpos.offset(j1, 1, i2), this.sandstone, 2);
-               }
-            }
-         }
-
-         worldgenlevel.setBlock(blockpos.offset(2, 1, 0), this.sandSlab, 2);
-         worldgenlevel.setBlock(blockpos.offset(-2, 1, 0), this.sandSlab, 2);
-         worldgenlevel.setBlock(blockpos.offset(0, 1, 2), this.sandSlab, 2);
-         worldgenlevel.setBlock(blockpos.offset(0, 1, -2), this.sandSlab, 2);
-
-         for(int k1 = -1; k1 <= 1; ++k1) {
-            for(int j2 = -1; j2 <= 1; ++j2) {
-               if (k1 == 0 && j2 == 0) {
-                  worldgenlevel.setBlock(blockpos.offset(k1, 4, j2), this.sandstone, 2);
-               } else {
-                  worldgenlevel.setBlock(blockpos.offset(k1, 4, j2), this.sandSlab, 2);
                }
             }
          }

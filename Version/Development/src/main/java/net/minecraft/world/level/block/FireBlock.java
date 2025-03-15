@@ -296,16 +296,6 @@ public class FireBlock extends BaseFireBlock {
       fireblock.setFlammable(Blocks.MANGROVE_PLANKS, 5, 20);
       fireblock.setFlammable(Blocks.BAMBOO_PLANKS, 5, 20);
       fireblock.setFlammable(Blocks.BAMBOO_MOSAIC, 5, 20);
-      fireblock.setFlammable(Blocks.OAK_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.SPRUCE_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.BIRCH_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.JUNGLE_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.ACACIA_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.CHERRY_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.DARK_OAK_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.MANGROVE_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.BAMBOO_SLAB, 5, 20);
-      fireblock.setFlammable(Blocks.BAMBOO_MOSAIC_SLAB, 5, 20);
       fireblock.setFlammable(Blocks.OAK_FENCE_GATE, 5, 20);
       fireblock.setFlammable(Blocks.SPRUCE_FENCE_GATE, 5, 20);
       fireblock.setFlammable(Blocks.BIRCH_FENCE_GATE, 5, 20);

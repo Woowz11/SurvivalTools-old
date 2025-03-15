@@ -7,6 +7,8 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
+
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -222,24 +224,22 @@ public class CreativeModeTab {
          if (p_250391_.getCount() != 1) {
             throw new IllegalArgumentException("Stack size must be exactly 1");
          } else {
-            boolean flag = this.tabContents.contains(p_250391_) && p_251472_ != CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY;
-            if (flag) {
-               throw new IllegalStateException("Accidentally adding the same item stack twice " + p_250391_.getDisplayName().getString() + " to a Creative Mode Tab: " + this.tab.getDisplayName().getString());
-            } else {
-               if (p_250391_.getItem().isEnabled(this.featureFlagSet)) {
-                  switch (p_251472_) {
-                     case PARENT_AND_SEARCH_TABS:
-                        this.tabContents.add(p_250391_);
-                        this.searchTabContents.add(p_250391_);
-                        break;
-                     case PARENT_TAB_ONLY:
-                        this.tabContents.add(p_250391_);
-                        break;
-                     case SEARCH_TAB_ONLY:
-                        this.searchTabContents.add(p_250391_);
-                  }
+            boolean AlredyHas = this.tabContents.contains(p_250391_) && p_251472_ != CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY;
+            if(AlredyHas){
+               LogUtils.getLogger().warn("Предмет [" + p_250391_.getDisplayName() + "] уже и так есть во вкладке [" + this.tab.getDisplayName() + "]!");
+            }
+            if (p_250391_.getItem().isEnabled(this.featureFlagSet)) {
+               switch (p_251472_) {
+                  case PARENT_AND_SEARCH_TABS:
+                     this.tabContents.add(p_250391_);
+                     this.searchTabContents.add(p_250391_);
+                     break;
+                  case PARENT_TAB_ONLY:
+                     this.tabContents.add(p_250391_);
+                     break;
+                  case SEARCH_TAB_ONLY:
+                     this.searchTabContents.add(p_250391_);
                }
-
             }
          }
       }

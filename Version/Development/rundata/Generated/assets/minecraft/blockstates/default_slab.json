@@ -1,8 +1,8 @@
 {
 	"variants": {
 		"type=top": {
-			"uvlock": true,
 			"model": "minecraft:block/generated/default_slab",
+			"uvlock": true,
 			"x": 180
 		},
 		"type=bottom": {
@@ -10,19 +10,19 @@
 			"uvlock": true
 		},
 		"type=right": {
-			"y": 270,
+			"model": "minecraft:block/generated/default_slab_side",
 			"uvlock": true,
-			"model": "minecraft:block/generated/default_slab_side"
+			"y": 270
 		},
 		"type=left": {
-			"y": 90,
+			"model": "minecraft:block/generated/default_slab_side",
 			"uvlock": true,
-			"model": "minecraft:block/generated/default_slab_side"
+			"y": 90
 		},
 		"type=front": {
-			"y": 180,
+			"model": "minecraft:block/generated/default_slab_side",
 			"uvlock": true,
-			"model": "minecraft:block/generated/default_slab_side"
+			"y": 180
 		},
 		"type=back": {
 			"model": "minecraft:block/generated/default_slab_side",
