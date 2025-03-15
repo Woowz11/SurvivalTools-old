@@ -1,3 +1,4 @@
 {
-	"parent": "minecraft:block/wip"
+	"credit": "Auto generated for SurvivalTools 0.0.0B!",
+	"parent": "minecraft:block/generated/wip"
 }

@@ -22,12 +22,13 @@ public class STC_TKey {
                 + t + "}";
     }
 
-    public static STC_TKey RU(String str){
-        return new STC_TKey(str);
-    }
-
-    public STC_TKey EN(String str){
-        en = Check(str,"English");
+    /* Заменить в строке Sample, "%1" на текущий перевод, и "%2" новый перевод */
+    public STC_TKey Sample(String Sample, STC_TKey AddThat){
+        this.ru = Sample.replace("%1", this.ru).replace("%2",AddThat.ru);
+        this.en = Sample.replace("%1", this.en).replace("%2",AddThat.en);
         return this;
     }
+
+    public static STC_TKey RU(String str){ return new STC_TKey(str); }
+    public STC_TKey EN(String str){ en = Check(str,"English"); return this; }
 }

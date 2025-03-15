@@ -4,12 +4,22 @@ import java.util.*;
 
 public class STC_Texture {
     public Map<String, List<String>> Textures = new HashMap<>();
-    public static String UnknownTexture = "minecraft:block_and_item/unknown";
-    public static String DefaultTexture = "minecraft:block_and_item/default";
+    public static String UnknownTexture  = "minecraft:block_and_item/unknown" ;
+    public static String DefaultTexture  = "minecraft:block_and_item/default" ;
+    public static String DefaultTexture2 = "minecraft:block_and_item/default2";
+    public static String DefaultTexture3 = "minecraft:block_and_item/default3";
 
     public STC_Texture(Map<String, List<String>> Textures_){ this.Textures = Textures_; }
     public STC_Texture(String MainTexture){ this.Textures = AddMainTexture(MainTexture); }
-    public STC_Texture(boolean ThatDefaultTexture){ this(ThatDefaultTexture ? DefaultTexture : UnknownTexture); }
+    public STC_Texture(boolean ThatDefaultTexture){
+        if(ThatDefaultTexture){
+            AddMainTexture(DefaultTexture);
+            AddColumnTexture(DefaultTexture2,DefaultTexture3);
+        }else{
+            this.Textures = AddMainTexture(UnknownTexture);
+        }
+
+    }
     public STC_Texture(){
         this(false);
     }
@@ -24,18 +34,38 @@ public class STC_Texture {
                 + t + "}";
     }
 
+    public String GetTexture(String Key, String IfNotFoundTexture){
+        if(this.Textures.containsKey(Key)){
+            if(!this.Textures.get(Key).isEmpty()){
+                return this.Textures.get(Key).get(0);
+            }
+        }
+        return IfNotFoundTexture;
+    }
+    public String GetTexture(String Key){
+        return GetTexture(Key,UnknownTexture);
+    }
+
     /* Добавить главную текстуру */
     public Map<String, List<String>> AddMainTexture(String Texture){
         this.Textures.put("Main",Texture_SingleTexture(Texture));
         return this.Textures;
     }
     public String GetMainTexture(){
-        if(this.Textures.containsKey("Main")){
-            if(!this.Textures.get("Main").isEmpty()){
-                return this.Textures.get("Main").get(0);
-            }
-        }
-        return UnknownTexture;
+        return GetTexture("Main");
+    }
+
+    /* Добавить верхнюю и нижнюю текстуру */
+    public Map<String, List<String>> AddColumnTexture(String TextureTop, String TextureBottom){
+        this.Textures.put("Top",Texture_SingleTexture(TextureTop));
+        this.Textures.put("Bottom",Texture_SingleTexture(TextureBottom));
+        return this.Textures;
+    }
+    public String GetTopTexture(){
+        return GetTexture("Top", GetMainTexture());
+    }
+    public String GetBottomTexture(){
+        return GetTexture("Bottom", GetMainTexture());
     }
 
     /* Создать массив текстур с одной текстурой */

@@ -1,4 +1,5 @@
 {
+	"credit": "Auto generated for SurvivalTools 0.0.0B!",
 	"parent": "minecraft:item/generated",
 	"textures": {
 		"layer0": "minecraft:block_and_item/default"

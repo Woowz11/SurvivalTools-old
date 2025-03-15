@@ -34,6 +34,7 @@ public class STL_Items {
 
         put("default_item", new STO_Item(
                 STC_TKey.RU("Обычный предмет").EN("Default Item"),
-                STC_Texture.Default()));
+                STC_Texture.Default()
+        ));
     }
 }

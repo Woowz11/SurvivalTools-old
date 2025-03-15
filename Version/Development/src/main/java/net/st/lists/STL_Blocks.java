@@ -3,6 +3,7 @@ package net.st.lists;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.st.components.STC_Blockstate;
 import net.st.components.STC_TKey;
 import net.st.components.STC_Texture;
 import net.st.objects.STO_Block;
@@ -30,14 +31,17 @@ public class STL_Blocks {
     }
 
     public static void Install() {
-        LogUtils.getLogger().info("Загрузка списка [Предметы]");
+        LogUtils.getLogger().info("Загрузка списка [Блоки]");
 
         put("default", new STO_Block(
                 STC_TKey.RU("Обычный блок").EN("Default Block"),
-                STC_Texture.Default()));
+                STC_Texture.Default(),
+                new STC_Blockstate(true)
+        ));
 
         put("wip", new STO_Block(
                 STC_TKey.RU("В разработке!").EN("WIP!"),
-                STC_Texture.SingleTexture("minecraft:block/wip")));
+                STC_Texture.SingleTexture("minecraft:block/wip")
+        ));
     }
 }

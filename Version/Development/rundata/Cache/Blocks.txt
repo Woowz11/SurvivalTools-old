@@ -1,0 +1,42 @@
+"default":
+STO_Block{
+	Blockstate(STC_Blockstate{
+		Shapes([Slab, Stairs])
+	})
+	ItemInfo(STO_Item{
+		HasBlockInfo(true)
+		ObjectInfo(STO_Object{
+			ID(default)
+			Name(STC_TKey{
+				RU(Обычный блок)
+				EN(Default Block)
+			})
+			Texture(STC_Texture{
+				Textures({Top=[minecraft:block_and_item/default2], Bottom=[minecraft:block_and_item/default3], Main=[minecraft:block_and_item/default]})
+			})
+		})
+	})
+}
+--------------------------------------------------------------------------
+
+"wip":
+STO_Block{
+	Blockstate(STC_Blockstate{
+		Shapes([])
+	})
+	ItemInfo(STO_Item{
+		HasBlockInfo(true)
+		ObjectInfo(STO_Object{
+			ID(wip)
+			Name(STC_TKey{
+				RU(В разработке!)
+				EN(WIP!)
+			})
+			Texture(STC_Texture{
+				Textures({Main=[minecraft:block/wip]})
+			})
+		})
+	})
+}
+--------------------------------------------------------------------------
+

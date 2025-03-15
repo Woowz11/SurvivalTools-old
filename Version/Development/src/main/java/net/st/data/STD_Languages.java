@@ -6,7 +6,6 @@ import net.st.lists.STL_Blocks;
 import net.st.lists.STL_Items;
 import net.st.objects.STO_Block;
 import net.st.objects.STO_Item;
-import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
 import java.util.HashMap;
@@ -16,6 +15,8 @@ public class STD_Languages {
     public static File LangDir;
 
     private static Map<String, File> LanguagesFiles = new HashMap<>();
+
+    private static STC_TKey TKey_Slab = STC_TKey.RU("Плита").EN("Slab");
 
     public static void Generate(){
         LogUtils.getLogger().info("Генерация перевода...");
@@ -67,7 +68,12 @@ public class STD_Languages {
     /* Генерировать перевод из блока */
     public static void GenerateTranslateBlock(STO_Block BlockInfo){
         STC_TKey TKey = BlockInfo.Name;
-        AddTranslate(TKey, "block.minecraft." + BlockInfo.ID);
+        String Key = "block.minecraft." + BlockInfo.ID;
+        AddTranslate(TKey, Key);
+
+        if(BlockInfo.Blockstate.HasSlab()){
+            AddTranslate(TKey.Sample("%1 (%2)", TKey_Slab), Key + "_slab");
+        }
     }
 
     /* Добавить перевод из TKey */

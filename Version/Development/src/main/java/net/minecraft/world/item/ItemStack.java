@@ -72,6 +72,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import org.slf4j.Logger;
@@ -115,6 +116,18 @@ public final class ItemStack {
    private AdventureModeCheck adventureBreakCheck;
    @Nullable
    private AdventureModeCheck adventurePlaceCheck;
+
+   public boolean isBlock(){
+      return item instanceof BlockItem;
+   }
+
+   public Block getBlock(){
+      if(isBlock()){
+         BlockItem BI = (BlockItem)this.item;
+         return BI.getBlock();
+      }
+      return Blocks.AIR;
+   }
 
    public Optional<TooltipComponent> getTooltipImage() {
       return this.getItem().getTooltipImage(this);

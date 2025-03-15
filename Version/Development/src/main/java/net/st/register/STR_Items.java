@@ -18,7 +18,7 @@ public class STR_Items {
         }
 
         for (Map.Entry<String, STO_Block> pair : STL_Blocks.LIST.entrySet()){
-            Register(pair.getKey(),pair.getValue());
+            RegisterB(pair.getKey(),pair.getValue());
         }
 
         return true;
@@ -26,11 +26,15 @@ public class STR_Items {
 
     static void Register(String ItemID, STO_Item ItemInfo){
         Item.Properties I = new Item.Properties();
+        Register_Item(ItemID,ItemInfo,I);
+    }
 
-        if(ItemInfo.HasBlockInfo){
-            Register_BlockItem(ItemID,ItemInfo,I);
-        }else {
-            Register_Item(ItemID,ItemInfo,I);
+    static void RegisterB(String ItemID, STO_Block BlockItemInfo){
+        Item.Properties I = new Item.Properties();
+        Register_BlockItem(ItemID,BlockItemInfo,I);
+
+        if(BlockItemInfo.Blockstate.HasSlab()){
+            Register_BlockItem(ItemID + "_slab",BlockItemInfo,I);
         }
     }
 
@@ -44,7 +48,7 @@ public class STR_Items {
         }
     }
 
-    static private void Register_BlockItem(String ItemID, STO_Item ItemInfo, Item.Properties I){
+    static private void Register_BlockItem(String ItemID, STO_Block ItemInfo, Item.Properties I){
         if(STL_Items.GetRegistered().containsKey(ItemID)){
             LogUtils.getLogger().error("Невозможно создать блок-предмет потому-что такой блок-предмет [" + ItemID + "] уже существует!");
         }else{

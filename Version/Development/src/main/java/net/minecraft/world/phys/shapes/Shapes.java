@@ -20,30 +20,25 @@ public final class Shapes {
       discretevoxelshape.fill(0, 0, 0);
       return new CubeVoxelShape(discretevoxelshape);
    });
-   public static final VoxelShape INFINITY = box(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY);
-   private static final VoxelShape EMPTY = new ArrayVoxelShape(new BitSetDiscreteVoxelShape(0, 0, 0), (DoubleList)(new DoubleArrayList(new double[]{0.0D})), (DoubleList)(new DoubleArrayList(new double[]{0.0D})), (DoubleList)(new DoubleArrayList(new double[]{0.0D})));
+   public static final  VoxelShape INFINITY = box(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY);
+   private static final VoxelShape EMPTY    = new ArrayVoxelShape(new BitSetDiscreteVoxelShape(0, 0, 0), (DoubleList)(new DoubleArrayList(new double[]{0.0D})), (DoubleList)(new DoubleArrayList(new double[]{0.0D})), (DoubleList)(new DoubleArrayList(new double[]{0.0D})));
 
-   public static VoxelShape empty() {
-      return EMPTY;
-   }
+   public static VoxelShape empty() { return EMPTY; }
+   public static VoxelShape block() { return BLOCK; }
 
-   public static VoxelShape block() {
-      return BLOCK;
-   }
-
-   public static VoxelShape box(double p_83049_, double p_83050_, double p_83051_, double p_83052_, double p_83053_, double p_83054_) {
-      if (!(p_83049_ > p_83052_) && !(p_83050_ > p_83053_) && !(p_83051_ > p_83054_)) {
-         return create(p_83049_, p_83050_, p_83051_, p_83052_, p_83053_, p_83054_);
+   public static VoxelShape box(double x1, double y1, double z1, double x2, double y2, double z2) {
+      if (!(x1 > x2) && !(y1 > y2) && !(z1 > z2)) {
+         return create(x1, y1, z1, x2, y2, z2);
       } else {
-         throw new IllegalArgumentException("The min values need to be smaller or equals to the max values");
+         throw new IllegalArgumentException("Минимальные значения должны быть <= максимальным значениям");
       }
    }
 
-   public static VoxelShape create(double p_166050_, double p_166051_, double p_166052_, double p_166053_, double p_166054_, double p_166055_) {
-      if (!(p_166053_ - p_166050_ < 1.0E-7D) && !(p_166054_ - p_166051_ < 1.0E-7D) && !(p_166055_ - p_166052_ < 1.0E-7D)) {
-         int i = findBits(p_166050_, p_166053_);
-         int j = findBits(p_166051_, p_166054_);
-         int k = findBits(p_166052_, p_166055_);
+   public static VoxelShape create(double x1, double y1, double z1, double x2, double y2, double z2) {
+      if (!(x2 - x1 < EPSILON) && !(y2 - y1 < EPSILON) && !(z2 - z1 < EPSILON)) {
+         int i = findBits(x1, x2);
+         int j = findBits(y1, y2);
+         int k = findBits(z1, z2);
          if (i >= 0 && j >= 0 && k >= 0) {
             if (i == 0 && j == 0 && k == 0) {
                return block();
@@ -51,30 +46,30 @@ public final class Shapes {
                int l = 1 << i;
                int i1 = 1 << j;
                int j1 = 1 << k;
-               BitSetDiscreteVoxelShape bitsetdiscretevoxelshape = BitSetDiscreteVoxelShape.withFilledBounds(l, i1, j1, (int)Math.round(p_166050_ * (double)l), (int)Math.round(p_166051_ * (double)i1), (int)Math.round(p_166052_ * (double)j1), (int)Math.round(p_166053_ * (double)l), (int)Math.round(p_166054_ * (double)i1), (int)Math.round(p_166055_ * (double)j1));
+               BitSetDiscreteVoxelShape bitsetdiscretevoxelshape = BitSetDiscreteVoxelShape.withFilledBounds(l, i1, j1, (int)Math.round(x1 * (double)l), (int)Math.round(y1 * (double)i1), (int)Math.round(z1 * (double)j1), (int)Math.round(x2 * (double)l), (int)Math.round(y2 * (double)i1), (int)Math.round(z2 * (double)j1));
                return new CubeVoxelShape(bitsetdiscretevoxelshape);
             }
          } else {
-            return new ArrayVoxelShape(BLOCK.shape, (DoubleList)DoubleArrayList.wrap(new double[]{p_166050_, p_166053_}), (DoubleList)DoubleArrayList.wrap(new double[]{p_166051_, p_166054_}), (DoubleList)DoubleArrayList.wrap(new double[]{p_166052_, p_166055_}));
+            return new ArrayVoxelShape(BLOCK.shape, (DoubleList)DoubleArrayList.wrap(new double[]{x1, x2}), (DoubleList)DoubleArrayList.wrap(new double[]{y1, y2}), (DoubleList)DoubleArrayList.wrap(new double[]{z1, z2}));
          }
       } else {
          return empty();
       }
    }
 
-   public static VoxelShape create(AABB p_83065_) {
-      return create(p_83065_.minX, p_83065_.minY, p_83065_.minZ, p_83065_.maxX, p_83065_.maxY, p_83065_.maxZ);
+   public static VoxelShape create(AABB aabb) {
+      return create(aabb.minX, aabb.minY, aabb.minZ, aabb.maxX, aabb.maxY, aabb.maxZ);
    }
 
    @VisibleForTesting
    protected static int findBits(double p_83042_, double p_83043_) {
-      if (!(p_83042_ < -1.0E-7D) && !(p_83043_ > 1.0000001D)) {
+      if (!(p_83042_ < -EPSILON) && !(p_83043_ > 1.0000001D)) {
          for(int i = 0; i <= 3; ++i) {
             int j = 1 << i;
             double d0 = p_83042_ * (double)j;
             double d1 = p_83043_ * (double)j;
-            boolean flag = Math.abs(d0 - (double)Math.round(d0)) < 1.0E-7D * (double)j;
-            boolean flag1 = Math.abs(d1 - (double)Math.round(d1)) < 1.0E-7D * (double)j;
+            boolean flag = Math.abs(d0 - (double)Math.round(d0)) < EPSILON * (double)j;
+            boolean flag1 = Math.abs(d1 - (double)Math.round(d1)) < EPSILON * (double)j;
             if (flag && flag1) {
                return i;
             }
@@ -138,11 +133,11 @@ public final class Shapes {
                boolean flag3 = p_83160_.apply(false, true);
 
                for(Direction.Axis direction$axis : AxisCycle.AXIS_VALUES) {
-                  if (p_83158_.max(direction$axis) < p_83159_.min(direction$axis) - 1.0E-7D) {
+                  if (p_83158_.max(direction$axis) < p_83159_.min(direction$axis) - EPSILON) {
                      return flag2 || flag3;
                   }
 
-                  if (p_83159_.max(direction$axis) < p_83158_.min(direction$axis) - 1.0E-7D) {
+                  if (p_83159_.max(direction$axis) < p_83158_.min(direction$axis) - EPSILON) {
                      return flag2 || flag3;
                   }
                }
@@ -170,7 +165,7 @@ public final class Shapes {
 
    public static double collide(Direction.Axis p_193136_, AABB p_193137_, Iterable<VoxelShape> p_193138_, double p_193139_) {
       for(VoxelShape voxelshape : p_193138_) {
-         if (Math.abs(p_193139_) < 1.0E-7D) {
+         if (Math.abs(p_193139_) < EPSILON) {
             return 0.0D;
          }
 
@@ -191,7 +186,7 @@ public final class Shapes {
          VoxelShape voxelshape = direction$axisdirection == Direction.AxisDirection.POSITIVE ? p_83118_ : p_83119_;
          VoxelShape voxelshape1 = direction$axisdirection == Direction.AxisDirection.POSITIVE ? p_83119_ : p_83118_;
          BooleanOp booleanop = direction$axisdirection == Direction.AxisDirection.POSITIVE ? BooleanOp.ONLY_FIRST : BooleanOp.ONLY_SECOND;
-         return DoubleMath.fuzzyEquals(voxelshape.max(direction$axis), 1.0D, 1.0E-7D) && DoubleMath.fuzzyEquals(voxelshape1.min(direction$axis), 0.0D, 1.0E-7D) && !joinIsNotEmpty(new SliceShape(voxelshape, direction$axis, voxelshape.shape.getSize(direction$axis) - 1), new SliceShape(voxelshape1, direction$axis, 0), booleanop);
+         return DoubleMath.fuzzyEquals(voxelshape.max(direction$axis), 1.0D, EPSILON) && DoubleMath.fuzzyEquals(voxelshape1.min(direction$axis), 0.0D, EPSILON) && !joinIsNotEmpty(new SliceShape(voxelshape, direction$axis, voxelshape.shape.getSize(direction$axis) - 1), new SliceShape(voxelshape1, direction$axis, 0), booleanop);
       }
    }
 
@@ -203,10 +198,10 @@ public final class Shapes {
          boolean flag;
          int i;
          if (p_83123_.getAxisDirection() == Direction.AxisDirection.POSITIVE) {
-            flag = DoubleMath.fuzzyEquals(p_83122_.max(direction$axis), 1.0D, 1.0E-7D);
+            flag = DoubleMath.fuzzyEquals(p_83122_.max(direction$axis), 1.0D, EPSILON);
             i = p_83122_.shape.getSize(direction$axis) - 1;
          } else {
-            flag = DoubleMath.fuzzyEquals(p_83122_.min(direction$axis), 0.0D, 1.0E-7D);
+            flag = DoubleMath.fuzzyEquals(p_83122_.min(direction$axis), 0.0D, EPSILON);
             i = 0;
          }
 
@@ -220,11 +215,11 @@ public final class Shapes {
          Direction.AxisDirection direction$axisdirection = p_83155_.getAxisDirection();
          VoxelShape voxelshape = direction$axisdirection == Direction.AxisDirection.POSITIVE ? p_83153_ : p_83154_;
          VoxelShape voxelshape1 = direction$axisdirection == Direction.AxisDirection.POSITIVE ? p_83154_ : p_83153_;
-         if (!DoubleMath.fuzzyEquals(voxelshape.max(direction$axis), 1.0D, 1.0E-7D)) {
+         if (!DoubleMath.fuzzyEquals(voxelshape.max(direction$axis), 1.0D, EPSILON)) {
             voxelshape = empty();
          }
 
-         if (!DoubleMath.fuzzyEquals(voxelshape1.min(direction$axis), 0.0D, 1.0E-7D)) {
+         if (!DoubleMath.fuzzyEquals(voxelshape1.min(direction$axis), 0.0D, EPSILON)) {
             voxelshape1 = empty();
          }
 
@@ -257,9 +252,9 @@ public final class Shapes {
          }
       }
 
-      if (p_83060_.getDouble(i) < p_83061_.getDouble(0) - 1.0E-7D) {
+      if (p_83060_.getDouble(i) < p_83061_.getDouble(0) - EPSILON) {
          return new NonOverlappingMerger(p_83060_, p_83061_, false);
-      } else if (p_83061_.getDouble(j) < p_83060_.getDouble(0) - 1.0E-7D) {
+      } else if (p_83061_.getDouble(j) < p_83060_.getDouble(0) - EPSILON) {
          return new NonOverlappingMerger(p_83061_, p_83060_, true);
       } else {
          return (IndexMerger)(i == j && Objects.equals(p_83060_, p_83061_) ? new IdenticalMerger(p_83060_) : new IndirectMerger(p_83060_, p_83061_, p_83062_, p_83063_));

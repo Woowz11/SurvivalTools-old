@@ -36,8 +36,8 @@ public class StairBlock extends Block implements SimpleWaterloggedBlock {
    public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
    public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-   protected static final VoxelShape TOP_AABB = SlabBlock.TOP_AABB;
-   protected static final VoxelShape BOTTOM_AABB = SlabBlock.BOTTOM_AABB;
+   protected static final VoxelShape TOP_AABB = SlabBlock.TOP_SHAPE;
+   protected static final VoxelShape BOTTOM_AABB = SlabBlock.BOTTOM_SHAPE;
    protected static final VoxelShape OCTET_NNN = Block.box(0.0D, 0.0D, 0.0D, 8.0D, 8.0D, 8.0D);
    protected static final VoxelShape OCTET_NNP = Block.box(0.0D, 0.0D, 8.0D, 8.0D, 8.0D, 16.0D);
    protected static final VoxelShape OCTET_NPN = Block.box(0.0D, 8.0D, 0.0D, 8.0D, 16.0D, 8.0D);

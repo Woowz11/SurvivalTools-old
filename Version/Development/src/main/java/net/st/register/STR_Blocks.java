@@ -3,6 +3,7 @@ package net.st.register;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.st.lists.STL_Blocks;
 import net.st.objects.STO_Block;
@@ -22,13 +23,28 @@ public class STR_Blocks {
         BlockBehaviour.Properties B = BlockBehaviour.Properties.of();
 
         Register_Block(BlockID,BlockInfo,B);
+
+        if(BlockInfo.Blockstate.HasSlab()){
+            Register_SlabBlock(BlockID,BlockInfo,B);
+        }
     }
 
-    static private void Register_Block(String BlockID,STO_Block BlockInfo,BlockBehaviour.Properties B){
+    static private void Register_Block(String BlockID, STO_Block BlockInfo, BlockBehaviour.Properties B){
         if(STL_Blocks.GetRegistered().containsKey(BlockID)) {
             LogUtils.getLogger().error("Невозможно создать блок потому-что такой блок [" + BlockID + "] уже существует!");
         }else{
             Block B_ = Blocks.register(BlockID, new Block(B));
+            B_.FromSurvivalTools = true;
+            STL_Blocks.AddToRegistered(BlockID, B_);
+        }
+    }
+
+    static private void Register_SlabBlock(String BlockID, STO_Block BlockInfo, BlockBehaviour.Properties B){
+        BlockID += "_slab";
+        if(STL_Blocks.GetRegistered().containsKey(BlockID)) {
+            LogUtils.getLogger().error("Невозможно создать блок плиту потому-что такой блок [" + BlockID + "] уже существует!");
+        }else{
+            Block B_ = Blocks.register(BlockID, new SlabBlock(B));
             B_.FromSurvivalTools = true;
             STL_Blocks.AddToRegistered(BlockID, B_);
         }

@@ -6,9 +6,15 @@ import joptsimple.OptionSet;
 import joptsimple.OptionSpec;
 import net.minecraft.SharedConstants;
 import net.st.SurvivalTools;
+import net.st.lists.STL_Blocks;
+import net.st.lists.STL_Items;
+import net.st.objects.STO_Block;
+import net.st.objects.STO_Item;
+import net.st.objects.STO_Object;
 
 import java.io.*;
 import java.nio.file.Files;
+import java.util.Map;
 
 import static net.minecraft.client.main.Main.parseArgument;
 
@@ -18,6 +24,7 @@ public class STD_Main {
     public static File GeneratedDir;
     public static File AssetsDir;
     public static File MinecraftDir;
+    public static File CacheDir;
     public static void Generate(String[] Arguments){
         SharedConstants.tryDetectVersion();
         OptionParser OP = new OptionParser();
@@ -30,16 +37,38 @@ public class STD_Main {
         GeneratedDir = CreateFile(new File(MainDir,"Generated"));
         AssetsDir = CreateFile(new File(GeneratedDir,"assets"));
         MinecraftDir = CreateFile(new File(AssetsDir, "minecraft"));
+        CacheDir = CreateFile(new File(MainDir, "Cache"));
 
         SurvivalTools.StartMinecraft();
 
         LogUtils.getLogger().info("Начало генерации ресурсов SurvivalTools...");
+
+        CreateListCacheAll();
 
         STD_Languages.Generate();
         STD_Models.Generate();
         STD_Blockstates.Generate();
 
         LogUtils.getLogger().info("Генерация завершена!");
+    }
+
+    public static <STOOBJECT extends STO_Object> void CreateListCache(String ListCacheFileName, Map<String, STOOBJECT> LIST){
+        File ListCacheFile = CreateFile(new File(CacheDir, ListCacheFileName + ".txt"));
+        String Content = "";
+
+        for(Map.Entry<String, STOOBJECT> pair : LIST.entrySet()){
+            Content += "\"" + pair.getKey() + "\":\n" + pair.getValue().toString()+"\n--------------------------------------------------------------------------\n\n";
+        }
+
+        WriteToFile(ListCacheFile, Content);
+    }
+
+    public static void CreateListCacheAll(){
+        LogUtils.getLogger().info("Начало генерации кеша...");
+        RemoveAllFiles(CacheDir);
+
+        CreateListCache("Blocks", STL_Blocks.LIST);
+        CreateListCache("Items", STL_Items.LIST);
     }
 
     /* Создания файла или папки */

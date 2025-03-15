@@ -19,6 +19,7 @@ import net.minecraft.core.IdMapper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
@@ -132,8 +133,8 @@ public class Block extends BlockBehaviour implements ItemLike {
       }
    }
 
-   public static VoxelShape box(double p_49797_, double p_49798_, double p_49799_, double p_49800_, double p_49801_, double p_49802_) {
-      return Shapes.box(p_49797_ / 16.0D, p_49798_ / 16.0D, p_49799_ / 16.0D, p_49800_ / 16.0D, p_49801_ / 16.0D, p_49802_ / 16.0D);
+   public static VoxelShape box(double x1, double y1, double z1, double x2, double y2, double z2) {
+      return Shapes.box(x1 / 16.0D, y1 / 16.0D, z1 / 16.0D, x2 / 16.0D, y2 / 16.0D, z2 / 16.0D);
    }
 
    public static BlockState updateFromNeighbourShapes(BlockState p_49932_, LevelAccessor p_49933_, BlockPos p_49934_) {
@@ -353,9 +354,17 @@ public class Block extends BlockBehaviour implements ItemLike {
       return Component.translatable(this.getDescriptionId());
    }
 
+   public ResourceLocation getRS(){
+      return BuiltInRegistries.BLOCK.getKey(this);
+   }
+
+   public String getID(){
+      return this.getRS().toString();
+   }
+
    public String getDescriptionId() {
       if (this.descriptionId == null) {
-         this.descriptionId = Util.makeDescriptionId("block", BuiltInRegistries.BLOCK.getKey(this));
+         this.descriptionId = Util.makeDescriptionId("block", this.getRS());
       }
 
       return this.descriptionId;

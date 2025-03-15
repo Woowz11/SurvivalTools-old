@@ -123,8 +123,6 @@ public abstract class BlockBehaviour implements FeatureElement {
       }
    }
 
-   /** @deprecated */
-   @Deprecated
    public BlockState updateShape(BlockState p_60541_, Direction p_60542_, BlockState p_60543_, LevelAccessor p_60544_, BlockPos p_60545_, BlockPos p_60546_) {
       return p_60541_;
    }
@@ -185,8 +183,6 @@ public abstract class BlockBehaviour implements FeatureElement {
       return false;
    }
 
-   /** @deprecated */
-   @Deprecated
    public FluidState getFluidState(BlockState p_60577_) {
       return Fluids.EMPTY.defaultFluidState();
    }
@@ -221,8 +217,6 @@ public abstract class BlockBehaviour implements FeatureElement {
       return p_60528_;
    }
 
-   /** @deprecated */
-   @Deprecated
    public boolean canBeReplaced(BlockState p_60470_, BlockPlaceContext p_60471_) {
       return p_60470_.canBeReplaced() && (p_60471_.getItemInHand().isEmpty() || !p_60471_.getItemInHand().is(this.asItem()));
    }
