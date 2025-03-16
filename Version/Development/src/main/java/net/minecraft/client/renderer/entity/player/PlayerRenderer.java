@@ -70,7 +70,7 @@ public class PlayerRenderer extends LivingEntityRenderer<AbstractClientPlayer, P
       if (p_117819_.isSpectator()) {
          playermodel.setAllVisible(false);
          playermodel.head.visible = true;
-         playermodel.hat.visible = true;
+         playermodel.hat.visible  = true;
          playermodel.nose.visible = true;
       } else {
          playermodel.setAllVisible(true);

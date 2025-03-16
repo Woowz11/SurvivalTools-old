@@ -20,6 +20,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.BlockUtil;
 import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.client.Minecraft;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -118,6 +119,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
+import net.st.other.ST;
 import org.slf4j.Logger;
 
 public abstract class LivingEntity extends Entity implements Attackable {
@@ -2456,8 +2458,15 @@ public abstract class LivingEntity extends Entity implements Attackable {
       float f = Mth.wrapDegrees(p_21260_ - this.yBodyRot);
       this.yBodyRot += f * 0.3F;
       float f1 = Mth.wrapDegrees(this.getYRot() - this.yBodyRot);
-      if (Math.abs(f1) > 50.0F) {
-         this.yBodyRot += f1 - (float)(Mth.sign((double)f1) * 50);
+
+      int MaxBodyRot = MAX_HEAD_ROTATION_RELATIVE_TO_BODY;
+      if(ST.IsClient()) {
+         if (this.equals(Minecraft.getInstance().cameraEntity) && Minecraft.getInstance().options.getCameraType().isFirstPersonWithBody()){
+            MaxBodyRot = MAX_HEAD_ROTATION_RELATIVE_TO_BODY / 2;
+         }
+      }
+      if (Math.abs(f1) > MaxBodyRot) {
+         this.yBodyRot += f1 - (float) (Mth.sign((double) f1) * MaxBodyRot);
       }
 
       boolean flag = f1 < -90.0F || f1 >= 90.0F;
@@ -2470,7 +2479,7 @@ public abstract class LivingEntity extends Entity implements Attackable {
 
    public void aiStep() {
       if (this.noJumpDelay > 0) {
-         --this.noJumpDelay;
+         this.noJumpDelay--;
       }
 
       if (this.isControlledByLocalInstance()) {
@@ -2480,14 +2489,14 @@ public abstract class LivingEntity extends Entity implements Attackable {
 
       if (this.lerpSteps > 0) {
          this.lerpPositionAndRotationStep(this.lerpSteps, this.lerpX, this.lerpY, this.lerpZ, this.lerpYRot, this.lerpXRot);
-         --this.lerpSteps;
+         this.lerpSteps--;
       } else if (!this.isEffectiveAi()) {
          this.setDeltaMovement(this.getDeltaMovement().scale(0.98D));
       }
 
       if (this.lerpHeadSteps > 0) {
          this.lerpHeadRotationStep(this.lerpHeadSteps, this.lerpYHeadRot);
-         --this.lerpHeadSteps;
+         this.lerpHeadSteps--;
       }
 
       Vec3 vec3 = this.getDeltaMovement();

@@ -244,6 +244,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.other.ST;
 import org.apache.commons.io.FileUtils;
 import org.joml.Matrix4f;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
@@ -345,6 +346,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    public Entity crosshairPickEntity;
    @Nullable
    public HitResult hitResult;
+   public double lifeTime;
    private int rightClickDelay;
    protected int missTime;
    private volatile boolean pause;
@@ -1174,7 +1176,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.profiler.popPush("yield");
       Thread.yield();
       this.profiler.pop();
-      this.window.setErrorSection("Пост-рендер");
+      this.window.setErrorSection(ST.ClientThreadName);
       this.frames++;
       boolean flag1 = this.hasSingleplayerServer() && (this.screen != null && this.screen.isPauseScreen() || this.overlay != null && this.overlay.isPauseScreen()) && !this.singleplayerServer.isPublished();
       if (this.pause != flag1) {
@@ -1709,6 +1711,8 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
    }
 
    public void tick() {
+      lifeTime += 1;
+
       if(SurvivalTools.TrueDebugVersion){
          updateTitle();
 

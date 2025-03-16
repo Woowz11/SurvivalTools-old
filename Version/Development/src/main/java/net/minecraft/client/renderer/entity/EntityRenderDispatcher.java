@@ -58,7 +58,6 @@ public class EntityRenderDispatcher implements ResourceManagerReloadListener {
    public final Options options;
    private final EntityModelSet entityModels;
    private boolean renderHitBoxes;
-   private static Minecraft minecraft = Minecraft.getInstance();
 
    public <E extends Entity> int getPackedLightCoords(E p_114395_, float p_114396_) {
       return this.getRenderer(p_114395_).getPackedLightCoords(p_114395_, p_114396_);

@@ -19,16 +19,16 @@ public class Vec3 implements Position {
    }, (p_231083_) -> {
       return List.of(p_231083_.x(), p_231083_.y(), p_231083_.z());
    });
-   public static final Vec3 ZERO = new Vec3(0.0D, 0.0D, 0.0D);
+   public static final Vec3 ZERO = new Vec3(0, 0, 0);
    public final double x;
    public final double y;
    public final double z;
 
-   public static Vec3 fromRGB24(int p_82502_) {
-      double d0 = (double)(p_82502_ >> 16 & 255) / 255.0D;
-      double d1 = (double)(p_82502_ >> 8 & 255) / 255.0D;
-      double d2 = (double)(p_82502_ & 255) / 255.0D;
-      return new Vec3(d0, d1, d2);
+   public static Vec3 fromRGB24(int Color) {
+      double r = (double)(Color >> 16 & 255) / 255;
+      double g = (double)(Color >> 8  & 255) / 255;
+      double b = (double)(Color       & 255) / 255;
+      return new Vec3(r, g, b);
    }
 
    public static Vec3 atLowerCornerOf(Vec3i p_82529_) {
@@ -51,10 +51,10 @@ public class Vec3 implements Position {
       return atLowerCornerWithOffset(p_82515_, 0.5D, p_82516_, 0.5D);
    }
 
-   public Vec3(double p_82484_, double p_82485_, double p_82486_) {
-      this.x = p_82484_;
-      this.y = p_82485_;
-      this.z = p_82486_;
+   public Vec3(double X, double Y, double Z) {
+      this.x = X;
+      this.y = Y;
+      this.z = Z;
    }
 
    public Vec3(Vector3f p_253821_) {
@@ -86,9 +86,7 @@ public class Vec3 implements Position {
       return this.add(-p_82493_, -p_82494_, -p_82495_);
    }
 
-   public Vec3 add(Vec3 p_82550_) {
-      return this.add(p_82550_.x, p_82550_.y, p_82550_.z);
-   }
+   public Vec3 add(Vec3 addVec) { return this.add(addVec.x, addVec.y, addVec.z); }
 
    public Vec3 add(double p_82521_, double p_82522_, double p_82523_) {
       return new Vec3(this.x + p_82521_, this.y + p_82522_, this.z + p_82523_);
@@ -119,21 +117,12 @@ public class Vec3 implements Position {
       return d0 * d0 + d1 * d1 + d2 * d2;
    }
 
-   public Vec3 scale(double p_82491_) {
-      return this.multiply(p_82491_, p_82491_, p_82491_);
-   }
-
-   public Vec3 reverse() {
-      return this.scale(-1.0D);
-   }
-
-   public Vec3 multiply(Vec3 p_82560_) {
-      return this.multiply(p_82560_.x, p_82560_.y, p_82560_.z);
-   }
-
-   public Vec3 multiply(double p_82543_, double p_82544_, double p_82545_) {
-      return new Vec3(this.x * p_82543_, this.y * p_82544_, this.z * p_82545_);
-   }
+   public Vec3 scale(double mul) { return this.multiply(mul); }
+   public Vec3 reverse() { return this.scale(-1.0D); }
+   public Vec3 negative() { return this.reverse(); }
+   public Vec3 multiply(Vec3 mulVec) { return this.multiply(mulVec.x, mulVec.y, mulVec.z); }
+   public Vec3 multiply(double mulX, double mulY, double mulZ) { return new Vec3(this.x * mulX, this.y * mulY, this.z * mulZ); }
+   public Vec3 multiply(double mul) { return new Vec3(this.x * mul, this.y * mul, this.z * mul); }
 
    public Vec3 offsetRandom(RandomSource p_272810_, float p_273473_) {
       return this.add((double)((p_272810_.nextFloat() - 0.5F) * p_273473_), (double)((p_272810_.nextFloat() - 0.5F) * p_273473_), (double)((p_272810_.nextFloat() - 0.5F) * p_273473_));

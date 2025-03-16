@@ -496,12 +496,16 @@ public class Mth {
       return p_298459_ + floor(p_298397_ * (float)(i - 1)) + (p_298397_ > 0.0F ? 1 : 0);
    }
 
-   public static float lerp(float p_14180_, float p_14181_, float p_14182_) {
-      return p_14181_ + p_14180_ * (p_14182_ - p_14181_);
+   public static float lerp(float L, float A, float B) {
+      return A + L * (B - A);
    }
 
-   public static double lerp(double p_14140_, double p_14141_, double p_14142_) {
-      return p_14141_ + p_14140_ * (p_14142_ - p_14141_);
+   public static double lerp(double L, double A, double B) {
+      return A + L * (B - A);
+   }
+
+   public static Vec3 lerp(double L, Vec3 A, Vec3 B) {
+      return new Vec3(lerp(L,A.x,B.x),lerp(L,A.y,B.y),lerp(L,A.z,B.z));
    }
 
    public static double lerp2(double p_14013_, double p_14014_, double p_14015_, double p_14016_, double p_14017_, double p_14018_) {

@@ -46,6 +46,7 @@ import net.minecraft.util.profiling.jfr.Environment;
 import net.minecraft.util.profiling.jfr.JvmProfiler;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.other.ST;
 import org.apache.commons.lang3.StringEscapeUtils;
 import org.slf4j.Logger;
 import net.st.SurvivalTools;
@@ -174,7 +175,7 @@ public class Main {
 
       final Minecraft minecraft;
       try {
-         Thread.currentThread().setName("Поток-Рендер");
+         Thread.currentThread().setName(ST.ClientThreadName);
          RenderSystem.initRenderThread();
          RenderSystem.beginInitialization();
          minecraft = new Minecraft(gameconfig);

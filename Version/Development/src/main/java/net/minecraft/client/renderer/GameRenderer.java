@@ -686,7 +686,7 @@ public class GameRenderer implements AutoCloseable {
             this.minecraft.getProfiler().push("pick");
             this.minecraft.crosshairPickEntity = null;
             double d0 = (double)this.minecraft.gameMode.getPickRange();
-            this.minecraft.hitResult = entity.pick(d0, p_109088_, false);
+            this.minecraft.hitResult = entity.pickFromCamera(d0, p_109088_, false);
             Vec3 vec3 = entity.getEyePosition(p_109088_);
             boolean flag = false;
             int i = 3;

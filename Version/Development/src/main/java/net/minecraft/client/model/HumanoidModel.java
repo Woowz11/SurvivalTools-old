@@ -47,14 +47,14 @@ public class HumanoidModel<T extends LivingEntity> extends AgeableListModel<T> i
 
    public HumanoidModel(ModelPart p_170679_, Function<ResourceLocation, RenderType> p_170680_) {
       super(p_170680_, true, 16.0F, 0.0F, 2.0F, 2.0F, 24.0F);
-      this.head = p_170679_.getChild("head");
-      this.hat = p_170679_.getChild("hat");
-      this.body = p_170679_.getChild("body");
+      this.head     = p_170679_.getChild("head"     );
+      this.hat      = p_170679_.getChild("hat"      );
+      this.body     = p_170679_.getChild("body"     );
       this.rightArm = p_170679_.getChild("right_arm");
-      this.leftArm = p_170679_.getChild("left_arm");
+      this.leftArm  = p_170679_.getChild("left_arm" );
       this.rightLeg = p_170679_.getChild("right_leg");
-      this.leftLeg = p_170679_.getChild("left_leg");
-      this.nose = p_170679_.getChild("nose");
+      this.leftLeg  = p_170679_.getChild("left_leg" );
+      this.nose     = p_170679_.getChild("nose"     );
    }
 
    public static MeshDefinition createMesh(CubeDeformation CubeDef, float LegLength) {
@@ -221,8 +221,8 @@ public class HumanoidModel<T extends LivingEntity> extends AgeableListModel<T> i
 
          float f7 = 0.3F;
          float f4 = 0.33333334F;
-         this.leftLeg.xRot = Mth.lerp(this.swimAmount, this.leftLeg.xRot, 0.3F * Mth.cos(p_102867_ * 0.33333334F + (float)Math.PI));
-         this.rightLeg.xRot = Mth.lerp(this.swimAmount, this.rightLeg.xRot, 0.3F * Mth.cos(p_102867_ * 0.33333334F));
+         this.leftLeg.xRot = Mth.lerp(this.swimAmount, this.leftLeg.xRot, f7 * Mth.cos(p_102867_ * f4 + (float)Math.PI));
+         this.rightLeg.xRot = Mth.lerp(this.swimAmount, this.rightLeg.xRot, f7 * Mth.cos(p_102867_ * f4));
       }
 
       this.hat.copyFrom(this.head);
@@ -397,9 +397,7 @@ public class HumanoidModel<T extends LivingEntity> extends AgeableListModel<T> i
       return p_102852_ == HumanoidArm.LEFT ? this.leftArm : this.rightArm;
    }
 
-   public ModelPart getHead() {
-      return this.head;
-   }
+   public ModelPart getHead() { return this.head; }
 
    private HumanoidArm getAttackArm(T p_102857_) {
       HumanoidArm humanoidarm = p_102857_.getMainArm();

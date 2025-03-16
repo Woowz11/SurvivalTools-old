@@ -2,6 +2,7 @@ package net.minecraft.client.model.geom.builders;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
+import com.mojang.logging.LogUtils;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +35,9 @@ public class PartDefinition {
 
    public ModelPart bake(int p_171584_, int p_171585_) {
       Object2ObjectArrayMap<String, ModelPart> object2objectarraymap = this.children.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, (p_171593_) -> {
-         return p_171593_.getValue().bake(p_171584_, p_171585_);
+         ModelPart Result = p_171593_.getValue().bake(p_171584_, p_171585_);
+         Result.name = p_171593_.getKey();
+         return Result;
       }, (p_171595_, p_171596_) -> {
          return p_171595_;
       }, Object2ObjectArrayMap::new));

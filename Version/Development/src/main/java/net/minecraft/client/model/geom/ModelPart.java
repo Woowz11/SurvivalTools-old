@@ -1,5 +1,7 @@
 package net.minecraft.client.model.geom;
 
+import com.mojang.logging.LogUtils;
+import net.minecraft.world.phys.Vec3;
 import net.mojang.blaze3d.vertex.PoseStack;
 import net.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.List;
@@ -20,16 +22,17 @@ import org.joml.Vector4f;
 
 @OnlyIn(Dist.CLIENT)
 public final class ModelPart {
-   public static final float DEFAULT_SCALE = 1.0F;
+   public static final float DEFAULT_SCALE = 1;
+   public String name = "Not setted!";
    public float x;
    public float y;
    public float z;
    public float xRot;
    public float yRot;
    public float zRot;
-   public float xScale = 1.0F;
-   public float yScale = 1.0F;
-   public float zScale = 1.0F;
+   public float xScale = DEFAULT_SCALE;
+   public float yScale = DEFAULT_SCALE;
+   public float zScale = DEFAULT_SCALE;
    public boolean visible = true;
    public boolean skipDraw;
    private final List<ModelPart.Cube> cubes;
@@ -41,21 +44,50 @@ public final class ModelPart {
       this.children = p_171307_;
    }
 
+   public String toString(){
+      return "ModelPart[name:(" + name + "),x:" + x + ",y:" + y + ",z:" + z + ",xRot:" + xRot + ",yRot:" + yRot + ",zRot:" + zRot + ",xScale:" + xScale + ",yScale:" + yScale + ",zScale:" + zScale + ",visible:" + visible + ",skipDraw:" + skipDraw + ",initialPose:" + initialPose.toString() + "]";
+   }
+
+   public Vec3 getFinalPosition(Vec3 EntityPosition){
+      Vec3 Result = EntityPosition;
+      Result = Result.add(this.getPosition());
+      //Result = Result.multiply(-1,-1,1);
+      //Result = Result.add(0,1.501,0);
+      //Result = Result.add(EntityPosition);
+      return Result;
+   }
+
+   public Vec3 getPosition(){
+      Vec3 Result = Vec3.ZERO;
+      if(!cubes.isEmpty()){
+         ModelPart.Cube C = cubes.get(0);
+         ModelPart.Polygon[] P = C.polygons;
+         if(P.length > 0){
+            for(ModelPart.Polygon p : P){
+               ModelPart.Vertex[] V = p.vertices;
+               if(V.length > 0){
+                  for(ModelPart.Vertex v : V){
+                     LogUtils.getLogger().info(v.pos.toString());
+                  }
+               }
+            }
+         }
+      }
+      //ModelPart.Cube C = cubes.get(0);
+      //this.initialPose.getPosition();//new Vec3(C.minX + C.maxX, C.minY + C.maxY, C.minZ + C.maxZ).multiply(0.5);
+      //LogUtils.getLogger().info(this.initialPose.getPosition().toString());
+      //Result =
+      //Result = Result.add(this.x, this.y, this.z);
+      return Result;
+   }
+
    public PartPose storePose() {
       return PartPose.offsetAndRotation(this.x, this.y, this.z, this.xRot, this.yRot, this.zRot);
    }
 
-   public PartPose getInitialPose() {
-      return this.initialPose;
-   }
-
-   public void setInitialPose(PartPose p_233561_) {
-      this.initialPose = p_233561_;
-   }
-
-   public void resetPose() {
-      this.loadPose(this.initialPose);
-   }
+   public PartPose getInitialPose() { return this.initialPose; }
+   public void setInitialPose(PartPose p_233561_) { this.initialPose = p_233561_; }
+   public void resetPose() { this.loadPose(this.initialPose); }
 
    public void loadPose(PartPose PP) {
       this.x = PP.x;
@@ -64,9 +96,9 @@ public final class ModelPart {
       this.xRot = PP.xRot;
       this.yRot = PP.yRot;
       this.zRot = PP.zRot;
-      this.xScale = 1.0F;
-      this.yScale = 1.0F;
-      this.zScale = 1.0F;
+      this.xScale = DEFAULT_SCALE;
+      this.yScale = DEFAULT_SCALE;
+      this.zScale = DEFAULT_SCALE;
    }
 
    public void copyFrom(ModelPart pp) {
@@ -152,7 +184,7 @@ public final class ModelPart {
          p_104300_.mulPose((new Quaternionf()).rotationZYX(this.zRot, this.yRot, this.xRot));
       }
 
-      if (this.xScale != 1.0F || this.yScale != 1.0F || this.zScale != 1.0F) {
+      if (this.xScale != DEFAULT_SCALE || this.yScale != DEFAULT_SCALE || this.zScale != DEFAULT_SCALE) {
          p_104300_.scale(this.xScale, this.yScale, this.zScale);
       }
    }
@@ -263,28 +295,26 @@ public final class ModelPart {
          if (p_273291_.contains(Direction.SOUTH)) {
             this.polygons[i] = new ModelPart.Polygon(new ModelPart.Vertex[]{modelpart$vertex3, modelpart$vertex4, modelpart$vertex5, modelpart$vertex6}, f8, f11, f9, f12, p_273591_, p_273313_, p_273589_, Direction.SOUTH);
          }
-
       }
 
-      public void compile(PoseStack.Pose p_171333_, VertexConsumer p_171334_, int p_171335_, int p_171336_, float p_171337_, float p_171338_, float p_171339_, float p_171340_) {
-         Matrix4f matrix4f = p_171333_.pose();
-         Matrix3f matrix3f = p_171333_.normal();
+      public void compile(PoseStack.Pose Pose, VertexConsumer VC, int UV2, int OverlayCoords, float r, float g, float b, float a) {
+         Matrix4f PosePose   = Pose.pose();
+         Matrix3f PoseNormal = Pose.normal();
 
-         for(ModelPart.Polygon modelpart$polygon : this.polygons) {
-            Vector3f vector3f = matrix3f.transform(new Vector3f((Vector3fc)modelpart$polygon.normal));
-            float f = vector3f.x();
-            float f1 = vector3f.y();
-            float f2 = vector3f.z();
+         for(ModelPart.Polygon ModelPolygon : this.polygons) {
+            Vector3f Normal = PoseNormal.transform(new Vector3f((Vector3fc)ModelPolygon.normal));
+            float nx = Normal.x();
+            float ny = Normal.y();
+            float nz = Normal.z();
 
-            for(ModelPart.Vertex modelpart$vertex : modelpart$polygon.vertices) {
-               float f3 = modelpart$vertex.pos.x() / 16.0F;
-               float f4 = modelpart$vertex.pos.y() / 16.0F;
-               float f5 = modelpart$vertex.pos.z() / 16.0F;
-               Vector4f vector4f = matrix4f.transform(new Vector4f(f3, f4, f5, 1.0F));
-               p_171334_.vertex(vector4f.x(), vector4f.y(), vector4f.z(), p_171337_, p_171338_, p_171339_, p_171340_, modelpart$vertex.u, modelpart$vertex.v, p_171336_, p_171335_, f, f1, f2);
+            for(ModelPart.Vertex ModelVertex : ModelPolygon.vertices) {
+               float x = ModelVertex.pos.x() / 16.0F;
+               float y = ModelVertex.pos.y() / 16.0F;
+               float z = ModelVertex.pos.z() / 16.0F;
+               Vector4f Pos = PosePose.transform(new Vector4f(x, y, z, 1.0F));
+               VC.vertex(Pos.x(), Pos.y(), Pos.z(), r, g, b, a, ModelVertex.u, ModelVertex.v, OverlayCoords, UV2, nx, ny, nz);
             }
          }
-
       }
    }
 
@@ -295,7 +325,7 @@ public final class ModelPart {
 
       public Polygon(ModelPart.Vertex[] p_104362_, float p_104363_, float p_104364_, float p_104365_, float p_104366_, float p_104367_, float p_104368_, boolean p_104369_, Direction p_104370_) {
          this.vertices = p_104362_;
-         float f = 0.0F / p_104367_;
+         float f  = 0.0F / p_104367_;
          float f1 = 0.0F / p_104368_;
          p_104362_[0] = p_104362_[0].remap(p_104365_ / p_104367_ - f, p_104364_ / p_104368_ + f1);
          p_104362_[1] = p_104362_[1].remap(p_104363_ / p_104367_ + f, p_104364_ / p_104368_ + f1);
@@ -305,9 +335,9 @@ public final class ModelPart {
             int i = p_104362_.length;
 
             for(int j = 0; j < i / 2; ++j) {
-               ModelPart.Vertex modelpart$vertex = p_104362_[j];
+               ModelPart.Vertex ModelVertex = p_104362_[j];
                p_104362_[j] = p_104362_[i - 1 - j];
-               p_104362_[i - 1 - j] = modelpart$vertex;
+               p_104362_[i - 1 - j] = ModelVertex;
             }
          }
 
@@ -315,7 +345,6 @@ public final class ModelPart {
          if (p_104369_) {
             this.normal.mul(-1.0F, 1.0F, 1.0F);
          }
-
       }
    }
 
@@ -333,11 +362,7 @@ public final class ModelPart {
          return new ModelPart.Vertex(this.pos, p_104385_, p_104386_);
       }
 
-      public Vertex(Vector3f pos_, float u_, float v_) {
-         this.pos = pos_;
-         this.u = u_;
-         this.v = v_;
-      }
+      public Vertex(Vector3f pos_, float u_, float v_) { this.pos = pos_; this.u = u_; this.v = v_; }
    }
 
    @FunctionalInterface

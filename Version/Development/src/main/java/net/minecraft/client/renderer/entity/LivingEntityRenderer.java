@@ -1,6 +1,9 @@
 package net.minecraft.client.renderer.entity;
 
 import com.google.common.collect.Lists;
+import net.minecraft.client.Camera;
+import net.minecraft.client.model.HeadedModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.mojang.blaze3d.vertex.PoseStack;
 import net.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.logging.LogUtils;
@@ -52,6 +55,17 @@ public abstract class LivingEntityRenderer<T extends LivingEntity, M extends Ent
       this.model.riding = Target.isPassenger();
       this.model.young = Target.isBaby();
       this.model.firstPerson = this.FirstPersonRender;
+      /*Entity CameraEntity = Minecraft.getInstance().getCameraEntity();
+      if(CameraEntity.equals(Target)) {
+         if (this.model instanceof HeadedModel) {
+            HeadedModel HM = (HeadedModel) this.model;
+            ModelPart HeadModelPart = HM.getHead();
+            Camera.HeadPosition = HeadModelPart.getFinalPosition(Target.position());
+            //LogUtils.getLogger().info(Camera.HeadPosition.toString() + " | " + Target.position().toString());
+         } else {
+            Camera.HeadPosition = Target.getEyePosition();
+         }
+      }*/
       float f = Mth.rotLerp(dt, Target.yBodyRotO, Target.yBodyRot);
       float f1 = Mth.rotLerp(dt, Target.yHeadRotO, Target.yHeadRot);
       float f2 = f1 - f;

@@ -27,6 +27,9 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
 import net.minecraft.Util;
 import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -1519,6 +1522,14 @@ public abstract class Entity implements Nameable, EntityAccess, CommandSource {
 
    public HitResult pick(double p_19908_, float p_19909_, boolean p_19910_) {
       Vec3 vec3 = this.getEyePosition(p_19909_);
+      Vec3 vec31 = this.getViewVector(p_19909_);
+      Vec3 vec32 = vec3.add(vec31.x * p_19908_, vec31.y * p_19908_, vec31.z * p_19908_);
+      return this.level().clip(new ClipContext(vec3, vec32, ClipContext.Block.OUTLINE, p_19910_ ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE, this));
+   }
+
+   public HitResult pickFromCamera(double p_19908_, float p_19909_, boolean p_19910_) {
+      Camera Cam = Minecraft.getInstance().gameRenderer.getMainCamera();
+      Vec3 vec3 = Cam.getPosition();
       Vec3 vec31 = this.getViewVector(p_19909_);
       Vec3 vec32 = vec3.add(vec31.x * p_19908_, vec31.y * p_19908_, vec31.z * p_19908_);
       return this.level().clip(new ClipContext(vec3, vec32, ClipContext.Block.OUTLINE, p_19910_ ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE, this));

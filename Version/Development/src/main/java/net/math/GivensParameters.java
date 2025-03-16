@@ -32,13 +32,8 @@ public record GivensParameters(float sinHalf, float cosHalf) {
       return p_276281_.set(0.0F, 0.0F, this.sinHalf, this.cosHalf);
    }
 
-   public float cos() {
-      return this.cosHalf * this.cosHalf - this.sinHalf * this.sinHalf;
-   }
-
-   public float sin() {
-      return 2.0F * this.sinHalf * this.cosHalf;
-   }
+   public float cos() { return this.cosHalf * this.cosHalf - this.sinHalf * this.sinHalf; }
+   public float sin() { return 2.0F * this.sinHalf * this.cosHalf; }
 
    public Matrix3f aroundX(Matrix3f p_276268_) {
       p_276268_.m01 = 0.0F;

@@ -1,5 +1,6 @@
 package net.minecraft.client.model;
 
+import com.mojang.logging.LogUtils;
 import net.mojang.blaze3d.vertex.PoseStack;
 import net.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.function.Function;
@@ -44,6 +45,7 @@ public abstract class AgeableListModel<E extends Entity> extends EntityModel<E> 
          Pose.translate(0,0,0.25);
       }else{
          this.headParts().forEach((HeadPart) -> {
+            //LogUtils.getLogger().info();
             HeadPart.render(Pose, VC, PackedLightCoords, p_1_, p_2_, p_102039_, p_102040_, p_102041_);
          });
       }

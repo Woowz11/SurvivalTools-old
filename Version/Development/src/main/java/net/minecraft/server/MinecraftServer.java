@@ -156,6 +156,7 @@ import net.minecraft.world.level.storage.loot.LootDataManager;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.st.SurvivalTools;
+import net.st.other.ST;
 import org.slf4j.Logger;
 
 public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTask> implements ServerInfo, CommandSource, AutoCloseable {
@@ -246,19 +247,20 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
 
    public static <S extends MinecraftServer> S spin(Function<Thread, S> p_129873_) {
       AtomicReference<S> atomicreference = new AtomicReference<>();
-      Thread thread = new Thread(() -> {
+      Thread ServerThread = new Thread(() -> {
          atomicreference.get().runServer();
-      }, "Server thread");
-      thread.setUncaughtExceptionHandler((p_177909_, p_177910_) -> {
+      }, ST.ServerThreadName);
+      ST.ServerThreadID = ServerThread.getId();
+      ServerThread.setUncaughtExceptionHandler((p_177909_, p_177910_) -> {
          LOGGER.error("Uncaught exception in server thread", p_177910_);
       });
       if (Runtime.getRuntime().availableProcessors() > 4) {
-         thread.setPriority(8);
+         ServerThread.setPriority(8);
       }
 
-      S s = p_129873_.apply(thread);
+      S s = p_129873_.apply(ServerThread);
       atomicreference.set(s);
-      thread.start();
+      ServerThread.start();
       return s;
    }
 
