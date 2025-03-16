@@ -161,8 +161,7 @@ public class BehaviorUtils {
    public static Vec3 getRandomSwimmablePos(PathfinderMob p_147445_, int p_147446_, int p_147447_) {
       Vec3 vec3 = DefaultRandomPos.getPos(p_147445_, p_147446_, p_147447_);
 
-      for(int i = 0; vec3 != null && !p_147445_.level().getBlockState(BlockPos.containing(vec3)).isPathfindable(p_147445_.level(), BlockPos.containing(vec3), PathComputationType.WATER) && i++ < 10; vec3 = DefaultRandomPos.getPos(p_147445_, p_147446_, p_147447_)) {
-      }
+      for(int i = 0; vec3 != null && !p_147445_.level().getBlockState(BlockPos.containing(vec3)).isPathfindable(p_147445_.level(), BlockPos.containing(vec3), PathComputationType.WATER) && i++ < 10; vec3 = DefaultRandomPos.getPos(p_147445_, p_147446_, p_147447_)) {}
 
       return vec3;
    }

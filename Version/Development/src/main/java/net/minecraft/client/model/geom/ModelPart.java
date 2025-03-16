@@ -140,17 +140,17 @@ public final class ModelPart {
       this.render(PS, p_104303_, p_104304_, p_104305_, 1.0F, 1.0F, 1.0F, 1.0F);
    }
 
-   public void render(PoseStack PS, VertexConsumer p_104308_, int PackedLightCoords, int p_104310_, float p_104311_, float p_104312_, float p_104313_, float p_104314_) {
+   public void render(PoseStack PS, VertexConsumer VC, int PackedLightCoords, int OverlayCoords, float r, float g, float b, float a) {
       if (this.visible) {
          if (!this.cubes.isEmpty() || !this.children.isEmpty()) {
             PS.pushPose();
             this.translateAndRotate(PS);
             if (!this.skipDraw) {
-               this.compile(PS.last(), p_104308_, PackedLightCoords, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
+               this.compile(PS.last(), VC, PackedLightCoords, OverlayCoords, r, g, b, a);
             }
 
             for(ModelPart Model_Child : this.children.values()) {
-               Model_Child.render(PS, p_104308_, PackedLightCoords, p_104310_, p_104311_, p_104312_, p_104313_, p_104314_);
+               Model_Child.render(PS, VC, PackedLightCoords, OverlayCoords, r, g, b, a);
             }
 
             PS.popPose();
@@ -189,9 +189,9 @@ public final class ModelPart {
       }
    }
 
-   private void compile(PoseStack.Pose p_104291_, VertexConsumer p_104292_, int p_104293_, int p_104294_, float p_104295_, float p_104296_, float p_104297_, float p_104298_) {
-      for(ModelPart.Cube modelpart$cube : this.cubes) {
-         modelpart$cube.compile(p_104291_, p_104292_, p_104293_, p_104294_, p_104295_, p_104296_, p_104297_, p_104298_);
+   private void compile(PoseStack.Pose Pose, VertexConsumer VC, int UV2, int OverlayCoords, float r, float g, float b, float a) {
+      for(ModelPart.Cube Cube : this.cubes) {
+         Cube.compile(Pose, VC, UV2, OverlayCoords, r, g, b, a);
       }
    }
 

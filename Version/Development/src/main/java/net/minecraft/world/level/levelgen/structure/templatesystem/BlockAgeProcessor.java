@@ -63,14 +63,7 @@ public class BlockAgeProcessor extends StructureProcessor {
 
    @Nullable
    private BlockState maybeReplaceStairs(RandomSource p_230261_, BlockState p_230262_) {
-      Direction direction = p_230262_.getValue(StairBlock.FACING);
-      Half half = p_230262_.getValue(StairBlock.HALF);
-      if (p_230261_.nextFloat() >= 0.5F) {
-         return null;
-      } else {
-         BlockState[] ablockstate = new BlockState[]{Blocks.MOSSY_STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, direction).setValue(StairBlock.HALF, half), Blocks.DIAMOND_BLOCK.defaultBlockState()};
-         return Blocks.DIAMOND_BLOCK.defaultBlockState();
-      }
+      return Blocks.DIAMOND_BLOCK.defaultBlockState();
    }
 
    @Nullable
@@ -89,7 +82,7 @@ public class BlockAgeProcessor extends StructureProcessor {
    }
 
    private static BlockState getRandomFacingStairs(RandomSource p_230258_, Block p_230259_) {
-      return p_230259_.defaultBlockState().setValue(StairBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(p_230258_)).setValue(StairBlock.HALF, Util.getRandom(Half.values(), p_230258_));
+      return Blocks.DIAMOND_BLOCK.defaultBlockState();
    }
 
    private BlockState getRandomBlock(RandomSource p_230267_, BlockState[] p_230268_, BlockState[] p_230269_) {

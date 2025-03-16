@@ -133,9 +133,9 @@ public class Block extends BlockBehaviour implements ItemLike {
       }
    }
 
-   public static VoxelShape box(double x1, double y1, double z1, double x2, double y2, double z2) {
-      return Shapes.box(x1 / 16.0D, y1 / 16.0D, z1 / 16.0D, x2 / 16.0D, y2 / 16.0D, z2 / 16.0D);
-   }
+   public static VoxelShape connect(VoxelShape A, VoxelShape B){ return Shapes.join(A,B,BooleanOp.OR); }
+   public static VoxelShape box(double x1, double y1, double z1, double x2, double y2, double z2) { return Shapes.box(x1 / 16.0D, y1 / 16.0D, z1 / 16.0D, x2 / 16.0D, y2 / 16.0D, z2 / 16.0D); }
+   public static VoxelShape boxTwo(double x1, double y1, double z1, double x2, double y2, double z2, double x3, double y3, double z3, double x4, double y4, double z4) { return connect(box(x1,y1,z1,x2,y2,z2), box(x3,y3,z3,x4,y4,z4)); }
 
    public static BlockState updateFromNeighbourShapes(BlockState p_49932_, LevelAccessor p_49933_, BlockPos p_49934_) {
       BlockState blockstate = p_49932_;

@@ -102,7 +102,7 @@ public class GroundPathNavigation extends PathNavigation {
             return;
          }
 
-         for(int i = 0; i < this.path.getNodeCount(); ++i) {
+         for(int i = 0; i < this.path.getNodeCount(); i++) {
             Node node = this.path.getNode(i);
             if (this.level.canSeeSky(new BlockPos(node.x, node.y, node.z))) {
                this.path.truncateNodes(i);

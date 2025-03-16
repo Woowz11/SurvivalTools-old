@@ -51,10 +51,6 @@ public class BlackstoneReplaceProcessor extends StructureProcessor {
             blockstate1 = blockstate1.setValue(StairBlock.FACING, blockstate.getValue(StairBlock.FACING));
          }
 
-         if (blockstate.hasProperty(StairBlock.HALF)) {
-            blockstate1 = blockstate1.setValue(StairBlock.HALF, blockstate.getValue(StairBlock.HALF));
-         }
-
          if (blockstate.hasProperty(SlabBlock.TYPE)) {
             blockstate1 = blockstate1.setValue(SlabBlock.TYPE, blockstate.getValue(SlabBlock.TYPE));
          }

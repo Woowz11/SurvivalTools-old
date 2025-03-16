@@ -54,11 +54,11 @@ public class WalkNodeEvaluator extends NodeEvaluator {
          if (this.canFloat() && this.mob.isInWater()) {
             while(true) {
                if (!blockstate.is(Blocks.WATER) && blockstate.getFluidState() != Fluids.WATER.getSource(false)) {
-                  --i;
+                  i--;
                   break;
                }
 
-               ++i;
+               i++;
                blockstate = this.level.getBlockState(blockpos$mutableblockpos.set(this.mob.getX(), (double)i, this.mob.getZ()));
             }
          } else if (this.mob.onGround()) {
@@ -72,11 +72,11 @@ public class WalkNodeEvaluator extends NodeEvaluator {
          }
       } else {
          while(this.mob.canStandOnFluid(blockstate.getFluidState())) {
-            ++i;
+            i++;
             blockstate = this.level.getBlockState(blockpos$mutableblockpos.set(this.mob.getX(), (double)i, this.mob.getZ()));
          }
 
-         --i;
+         i--;
       }
 
       BlockPos blockpos1 = this.mob.blockPosition();
@@ -192,7 +192,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
       int i = Mth.ceil(vec3.length() / aabb.getSize());
       vec3 = vec3.scale((double)(1.0F / (float)i));
 
-      for(int j = 1; j <= i; ++j) {
+      for(int j = 1; j <= i; j++) {
          aabb = aabb.move(vec3);
          if (this.hasCollisions(aabb)) {
             return false;
@@ -209,7 +209,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
    public static double getFloorLevel(BlockGetter p_77612_, BlockPos p_77613_) {
       BlockPos blockpos = p_77613_.below();
       VoxelShape voxelshape = p_77612_.getBlockState(blockpos).getCollisionShape(p_77612_, blockpos);
-      return (double)blockpos.getY() + (voxelshape.isEmpty() ? 0.0D : voxelshape.max(Direction.Axis.Y));
+      return (double)blockpos.getY() + (voxelshape.isEmpty() ? 0.0D : /*voxelshape.max(Direction.Axis.Y)*/ 1);
    }
 
    protected boolean isAmphibious() {
@@ -269,7 +269,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
                int i = p_164727_;
 
                while(blockpathtypes == BlockPathTypes.OPEN) {
-                  --p_164727_;
+                  p_164727_--;
                   if (p_164727_ < this.mob.level().getMinBuildHeight()) {
                      return this.getBlockedNode(p_164726_, i, p_164728_);
                   }

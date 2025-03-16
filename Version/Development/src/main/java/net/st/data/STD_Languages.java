@@ -16,7 +16,10 @@ public class STD_Languages {
 
     private static Map<String, File> LanguagesFiles = new HashMap<>();
 
-    private static STC_TKey TKey_Slab = STC_TKey.RU("Плита").EN("Slab");
+    private static final String DefaultSample = "%1 (%2)";
+
+    private static final STC_TKey TKey_Slab   = STC_TKey.RU("Плита"    ).EN("Slab"  );
+    private static final STC_TKey TKey_Stairs = STC_TKey.RU("Ступеньки").EN("Stairs");
 
     public static void Generate(){
         LogUtils.getLogger().info("Генерация перевода...");
@@ -72,7 +75,10 @@ public class STD_Languages {
         AddTranslate(TKey, Key);
 
         if(BlockInfo.Blockstate.HasSlab()){
-            AddTranslate(TKey.Sample("%1 (%2)", TKey_Slab), Key + "_slab");
+            AddTranslate(TKey.Sample(DefaultSample, TKey_Slab), Key + "_slab");
+        }
+        if(BlockInfo.Blockstate.HasStairs()){
+            AddTranslate(TKey.Sample(DefaultSample, TKey_Stairs), Key + "_stairs");
         }
     }
 

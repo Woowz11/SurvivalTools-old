@@ -2,8 +2,8 @@
 	"credit": "Auto generated for SurvivalTools 0.0.0B!",
 	"parent": "minecraft:block/st/slab",
 	"textures": {
-		"Side": "minecraft:block_and_item/default",
+		"Top": "minecraft:block_and_item/default2",
 		"Bottom": "minecraft:block_and_item/default3",
-		"Top": "minecraft:block_and_item/default2"
+		"Side": "minecraft:block_and_item/default"
 	}
 }

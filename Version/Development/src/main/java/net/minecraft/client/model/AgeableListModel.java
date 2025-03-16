@@ -1,6 +1,9 @@
 package net.minecraft.client.model;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.Vec3;
 import net.mojang.blaze3d.vertex.PoseStack;
 import net.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.function.Function;
@@ -10,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import org.joml.Vector4f;
 
 @OnlyIn(Dist.CLIENT)
 public abstract class AgeableListModel<E extends Entity> extends EntityModel<E> {
@@ -40,21 +44,19 @@ public abstract class AgeableListModel<E extends Entity> extends EntityModel<E> 
 
    protected AgeableListModel() { this(false, 5.0F, 2.0F); }
 
-   public void renderToBuffer(PoseStack Pose, VertexConsumer VC, int PackedLightCoords, int p_1_, float p_2_, float p_102039_, float p_102040_, float p_102041_) {
+   public void renderToBuffer(PoseStack Pose, VertexConsumer VC, int PackedLightCoords, int OverlayCoords, float r, float g, float b, float a) {
       if(this.firstPerson){
          Pose.translate(0,0,0.25);
       }else{
          this.headParts().forEach((HeadPart) -> {
-            //LogUtils.getLogger().info();
-            HeadPart.render(Pose, VC, PackedLightCoords, p_1_, p_2_, p_102039_, p_102040_, p_102041_);
+            HeadPart.render(Pose, VC, PackedLightCoords, OverlayCoords, r, g, b, a);
          });
       }
       this.bodyParts().forEach((BodyPart) -> {
-         BodyPart.render(Pose, VC, PackedLightCoords, p_1_, p_2_, p_102039_, p_102040_, p_102041_);
+         BodyPart.render(Pose, VC, PackedLightCoords, OverlayCoords, r, g, b, a);
       });
    }
 
    protected abstract Iterable<ModelPart> headParts();
-
    protected abstract Iterable<ModelPart> bodyParts();
 }

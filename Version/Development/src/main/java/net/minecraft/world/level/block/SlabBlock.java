@@ -65,9 +65,8 @@ public class SlabBlock extends Block implements SimpleWaterloggedBlock {
             return FRONT_SHAPE;
          case BACK:
             return BACK_SHAPE;
-         default:
-            return Shapes.block();
       }
+      return Shapes.block();
    }
 
    @Nullable
@@ -118,8 +117,10 @@ public class SlabBlock extends Block implements SimpleWaterloggedBlock {
       return super.updateShape(p_56381_, p_56382_, p_56383_, p_56384_, p_56385_, p_56386_);
    }
 
-   public boolean isPathfindable(BlockState p_56376_, BlockGetter p_56377_, BlockPos p_56378_, PathComputationType p_56379_) {
-      switch (p_56379_) {
+   /*public boolean isPathfindable(BlockState p_56376_, BlockGetter p_56377_, BlockPos p_56378_, PathComputationType p_56379_) {
+      LogUtils.getLogger().info("CHECK CAN ENTITY PATH SLAB " + p_56379_.name());
+      return true;//super.isPathfindable(p_56376_, p_56377_, p_56378_, p_56379_);
+      /*switch (p_56379_) {
          case LAND:
             return true;
          case WATER:
@@ -128,6 +129,6 @@ public class SlabBlock extends Block implements SimpleWaterloggedBlock {
             return false;
          default:
             return false;
-      }
-   }
+      }*/
+   //}
 }

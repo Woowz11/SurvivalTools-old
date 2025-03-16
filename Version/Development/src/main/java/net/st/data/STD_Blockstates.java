@@ -29,10 +29,13 @@ public class STD_Blockstates {
     }
 
     public static void GenerateBlock(STO_Block BlockInfo){
-        GenerateBlockstate(BlockInfo.ID, Blockstate_One("minecraft:block/generated/" + BlockInfo.ID));
+        GenerateBlockstate(BlockInfo.ID, Blockstate_One(BlockInfo.ID));
 
         if(BlockInfo.Blockstate.HasSlab()){
             GenerateBlockstate(BlockInfo.ID + "_slab", Blockstate_Slab(BlockInfo.ID));
+        }
+        if(BlockInfo.Blockstate.HasStairs()){
+            GenerateBlockstate(BlockInfo.ID + "_stairs", Blockstate_Stairs(BlockInfo.ID));
         }
     }
 
@@ -42,7 +45,7 @@ public class STD_Blockstates {
         return "{\n" +
                 "\t\"variants\": {\n" +
                 "\t\t\"\": {\n" +
-                "\t\t\t\"model\": \"" + Model + "\"\n" +
+                "\t\t\t\"model\": \"minecraft:block/generated/" + Model + "\"\n" +
                 "\t\t}\n" +
                 "\t}\n" +
                 "}";
@@ -77,6 +80,72 @@ public class STD_Blockstates {
                 new BlockstateType("type=back"  ,Map.of(
                         "uvlock","true",
                         "model","\"minecraft:block/generated/" + MainBlock + "_slab_side\""
+                ))
+        ));
+    }
+
+    public static String Blockstate_Stairs(String MainBlock){
+        return Blockstate_Default(Arrays.asList(
+                new BlockstateType("halfside=bottom,facing=north",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs\""
+                )),
+                new BlockstateType("halfside=bottom,facing=east",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs\"",
+                        "y","90"
+                )),
+                new BlockstateType("halfside=bottom,facing=south",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs\"",
+                        "y","180"
+                )),
+                new BlockstateType("halfside=bottom,facing=west",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs\"",
+                        "y","270"
+                )),
+                new BlockstateType("halfside=top,facing=south",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs\"",
+                        "x","180"
+                )),
+                new BlockstateType("halfside=top,facing=west",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs\"",
+                        "x","180",
+                        "y","90"
+                )),
+                new BlockstateType("halfside=top,facing=north",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs\"",
+                        "x","180",
+                        "y","180"
+                )),
+                new BlockstateType("halfside=top,facing=east",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs\"",
+                        "x","180",
+                        "y","270"
+                )),
+                new BlockstateType("halfside=side,facing=south",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs_side\""
+                )),
+                new BlockstateType("halfside=side,facing=west",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs_side\"",
+                        "y","90"
+                )),
+                new BlockstateType("halfside=side,facing=north",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs_side\"",
+                        "y","180"
+                )),
+                new BlockstateType("halfside=side,facing=east",Map.of(
+                        "uvlock","true",
+                        "model","\"minecraft:block/generated/" + MainBlock + "_stairs_side\"",
+                        "y","270"
                 ))
         ));
     }

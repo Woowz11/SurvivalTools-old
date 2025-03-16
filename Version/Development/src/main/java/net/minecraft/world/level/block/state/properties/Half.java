@@ -3,20 +3,12 @@ package net.minecraft.world.level.block.state.properties;
 import net.minecraft.util.StringRepresentable;
 
 public enum Half implements StringRepresentable {
-   TOP("top"),
+   TOP   ("top"   ),
    BOTTOM("bottom");
 
    private final String name;
 
-   private Half(String p_61615_) {
-      this.name = p_61615_;
-   }
-
-   public String toString() {
-      return this.name;
-   }
-
-   public String getSerializedName() {
-      return this.name;
-   }
+   private Half(String Name) { this.name = Name; }
+   public String toString() { return this.name; }
+   public String getSerializedName() { return this.name; }
 }

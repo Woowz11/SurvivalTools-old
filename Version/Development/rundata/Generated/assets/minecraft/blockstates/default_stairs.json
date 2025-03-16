@@ -1,0 +1,65 @@
+{
+	"variants": {
+		"halfside=bottom,facing=east": {
+			"y": 90,
+			"uvlock": true,
+			"model": "minecraft:block/generated/default_stairs"
+		},
+		"halfside=bottom,facing=north": {
+			"model": "minecraft:block/generated/default_stairs",
+			"uvlock": true
+		},
+		"halfside=bottom,facing=south": {
+			"y": 180,
+			"uvlock": true,
+			"model": "minecraft:block/generated/default_stairs"
+		},
+		"halfside=bottom,facing=west": {
+			"y": 270,
+			"uvlock": true,
+			"model": "minecraft:block/generated/default_stairs"
+		},
+		"halfside=top,facing=east": {
+			"uvlock": true,
+			"y": 270,
+			"model": "minecraft:block/generated/default_stairs",
+			"x": 180
+		},
+		"halfside=top,facing=north": {
+			"uvlock": true,
+			"y": 180,
+			"model": "minecraft:block/generated/default_stairs",
+			"x": 180
+		},
+		"halfside=top,facing=south": {
+			"uvlock": true,
+			"model": "minecraft:block/generated/default_stairs",
+			"x": 180
+		},
+		"halfside=top,facing=west": {
+			"uvlock": true,
+			"y": 90,
+			"model": "minecraft:block/generated/default_stairs",
+			"x": 180
+		},
+		"halfside=side,facing=east": {
+			"y": 270,
+			"uvlock": true,
+			"model": "minecraft:block/generated/default_stairs_side"
+		},
+		"halfside=side,facing=north": {
+			"y": 180,
+			"uvlock": true,
+			"model": "minecraft:block/generated/default_stairs_side"
+		},
+		"halfside=side,facing=south": {
+			"model": "minecraft:block/generated/default_stairs_side",
+			"uvlock": true
+		},
+		"halfside=side,facing=west": {
+			"y": 90,
+			"uvlock": true,
+			"model": "minecraft:block/generated/default_stairs_side"
+		}
+	}
+}

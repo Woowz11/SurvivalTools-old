@@ -10,6 +10,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.joml.Vector3f;
+import org.joml.Vector4f;
 
 public class Vec3 implements Position {
    public static final Codec<Vec3> CODEC = Codec.DOUBLE.listOf().comapFlatMap((p_231079_) -> {
@@ -51,15 +52,9 @@ public class Vec3 implements Position {
       return atLowerCornerWithOffset(p_82515_, 0.5D, p_82516_, 0.5D);
    }
 
-   public Vec3(double X, double Y, double Z) {
-      this.x = X;
-      this.y = Y;
-      this.z = Z;
-   }
-
-   public Vec3(Vector3f p_253821_) {
-      this((double)p_253821_.x(), (double)p_253821_.y(), (double)p_253821_.z());
-   }
+   public Vec3(double X, double Y, double Z) { this.x = X; this.y = Y; this.z = Z; }
+   public Vec3(Vector4f vec4){ this((double)vec4.x, (double)vec4.y, (double)vec4.z); }
+   public Vec3(Vector3f vec3) { this((double)vec3.x(), (double)vec3.y(), (double)vec3.z()); }
 
    public Vec3 vectorTo(Vec3 p_82506_) {
       return new Vec3(p_82506_.x - this.x, p_82506_.y - this.y, p_82506_.z - this.z);
@@ -123,6 +118,7 @@ public class Vec3 implements Position {
    public Vec3 multiply(Vec3 mulVec) { return this.multiply(mulVec.x, mulVec.y, mulVec.z); }
    public Vec3 multiply(double mulX, double mulY, double mulZ) { return new Vec3(this.x * mulX, this.y * mulY, this.z * mulZ); }
    public Vec3 multiply(double mul) { return new Vec3(this.x * mul, this.y * mul, this.z * mul); }
+   public Vec3 middle(Vec3 Vec){ return new Vec3(this.x / 2 + Vec.x / 2, this.y / 2 + Vec.y / 2, this.z / 2 + Vec.z / 2); }
 
    public Vec3 offsetRandom(RandomSource p_272810_, float p_273473_) {
       return this.add((double)((p_272810_.nextFloat() - 0.5F) * p_273473_), (double)((p_272810_.nextFloat() - 0.5F) * p_273473_), (double)((p_272810_.nextFloat() - 0.5F) * p_273473_));

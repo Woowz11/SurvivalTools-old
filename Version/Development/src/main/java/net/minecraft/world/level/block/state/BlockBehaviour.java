@@ -105,11 +105,8 @@ public abstract class BlockBehaviour implements FeatureElement {
 
    /** @deprecated */
    @Deprecated
-   public void updateIndirectNeighbourShapes(BlockState p_60520_, LevelAccessor p_60521_, BlockPos p_60522_, int p_60523_, int p_60524_) {
-   }
+   public void updateIndirectNeighbourShapes(BlockState p_60520_, LevelAccessor p_60521_, BlockPos p_60522_, int p_60523_, int p_60524_) {}
 
-   /** @deprecated */
-   @Deprecated
    public boolean isPathfindable(BlockState p_60475_, BlockGetter p_60476_, BlockPos p_60477_, PathComputationType p_60478_) {
       switch (p_60478_) {
          case LAND:

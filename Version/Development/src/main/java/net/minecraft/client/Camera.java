@@ -37,8 +37,6 @@ public class Camera {
    private float eyeHeight;
    private float eyeHeightOld;
    public static final float FOG_DISTANCE_SCALE = 0.083333336F;
-   private static Vec3 HeadPositionOld = Vec3.ZERO;
-   public static Vec3 HeadPosition = Vec3.ZERO;
 
    public void setup(BlockGetter p_90576_, Entity p_90577_, boolean p_90578_, boolean p_90579_, float p_90580_) {
       this.initialized = true;
@@ -46,7 +44,7 @@ public class Camera {
       this.entity = p_90577_;
       this.detached = p_90578_;
       this.setRotation(p_90577_.getViewYRot(p_90580_), p_90577_.getViewXRot(p_90580_));
-      //this.setPosition(Mth.lerp(p_90580_,HeadPositionOld,HeadPosition));
+      //this.setPosition(HeadPosition);//Mth.lerp(p_90580_,HeadPositionOld,HeadPosition));
       this.setPosition(Mth.lerp((double)p_90580_, p_90577_.xo, p_90577_.getX()), Mth.lerp((double)p_90580_, p_90577_.yo, p_90577_.getY()) + (double)Mth.lerp(p_90580_, this.eyeHeightOld, this.eyeHeight), Mth.lerp((double)p_90580_, p_90577_.zo, p_90577_.getZ()));
       if (p_90578_) {
          if (p_90579_) {
@@ -65,7 +63,6 @@ public class Camera {
    public void tick() {
       if (this.entity != null) {
          this.eyeHeightOld = this.eyeHeight;
-         this.HeadPositionOld = this.HeadPosition;
          this.eyeHeight += (this.entity.getEyeHeight() - this.eyeHeight) * 0.5F;
       }
 

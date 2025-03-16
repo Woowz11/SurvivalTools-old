@@ -5739,5 +5739,6 @@
 	"item.minecraft.default_item": "Default Item",
 	"block.minecraft.default": "Default Block",
 	"block.minecraft.default_slab": "Default Block (Slab)",
+	"block.minecraft.default_stairs": "Default Block (Stairs)",
 	"block.minecraft.wip": "WIP!"
 }

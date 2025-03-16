@@ -16,15 +16,10 @@ import org.lwjgl.system.MemoryStack;
 @OnlyIn(Dist.CLIENT)
 public interface VertexConsumer {
    VertexConsumer vertex(double x, double y, double z);
-
    VertexConsumer color(int r, int g, int b, int a);
-
    VertexConsumer uv(float x, float y);
-
    VertexConsumer overlayCoords(int x, int y);
-
    VertexConsumer uv2(int x, int y);
-
    VertexConsumer normal(float x, float y, float z);
 
    void endVertex();
@@ -43,9 +38,7 @@ public interface VertexConsumer {
 
    void unsetDefaultColor();
 
-   default VertexConsumer color(float r, float g, float b, float a) {
-      return this.color((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));
-   }
+   default VertexConsumer color(float r, float g, float b, float a) { return this.color((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255)); }
 
    default VertexConsumer color(int Color) {
       return this.color(FastColor.ARGB32.red(Color), FastColor.ARGB32.green(Color), FastColor.ARGB32.blue(Color), FastColor.ARGB32.alpha(Color));

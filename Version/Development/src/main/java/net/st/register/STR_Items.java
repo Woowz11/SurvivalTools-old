@@ -36,6 +36,9 @@ public class STR_Items {
         if(BlockItemInfo.Blockstate.HasSlab()){
             Register_BlockItem(ItemID + "_slab",BlockItemInfo,I);
         }
+        if(BlockItemInfo.Blockstate.HasStairs()){
+            Register_BlockItem(ItemID + "_stairs",BlockItemInfo,I);
+        }
     }
 
     static private void Register_Item(String ItemID, STO_Item ItemInfo, Item.Properties I){

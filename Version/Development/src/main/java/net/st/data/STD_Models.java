@@ -81,7 +81,12 @@ public class STD_Models {
     }
 
     private static void GenerateBlockStairsModel(STO_Block BlockInfo){
-
+        String SideTexture   = BlockInfo.Texture.GetMainTexture()  ;
+        String TopTexture    = BlockInfo.Texture.GetTopTexture()   ;
+        String BottomTexture = BlockInfo.Texture.GetBottomTexture();
+        GenerateModel(false, BlockInfo.ID + "_stairs"     , Model_MoreTexture("minecraft:block/st/stairs"     ,Map.of("Side",SideTexture,"Top",TopTexture,"Bottom",BottomTexture)));
+        GenerateModel(false, BlockInfo.ID + "_stairs_side", Model_MoreTexture("minecraft:block/st/stairs_side",Map.of("Side",SideTexture,"Top",TopTexture,"Bottom",BottomTexture)));
+        GenerateModel(true , BlockInfo.ID + "_stairs"     , Model_OnlyParent("minecraft:block/generated/" + BlockInfo.ID + "_stairs"    ));
     }
 
     /* ==================================================================== */

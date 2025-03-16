@@ -5736,5 +5736,6 @@
 	"item.minecraft.default_item": "Обычный предмет",
 	"block.minecraft.default": "Обычный блок",
 	"block.minecraft.default_slab": "Обычный блок (Плита)",
+	"block.minecraft.default_stairs": "Обычный блок (Ступеньки)",
 	"block.minecraft.wip": "В разработке!"
 }

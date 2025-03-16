@@ -1,0 +1,35 @@
+{
+	"credit": "By Woowz11",
+	"parent": "minecraft:block/cube_all",
+	"textures": {
+		"Side"  : "block_and_item/default",
+		"Top"   : "block_and_item/default2",
+		"Bottom": "block_and_item/default3"
+	},
+	"elements": [
+		{
+			"from": [0 , 0 , 0 ],
+			"to"  : [16, 8 , 16],
+			"faces": {
+				"north": {"uv": [0 , 8 , 16, 16], "texture": "#Side"  },
+				"east" : {"uv": [0 , 8 , 16, 16], "texture": "#Side"  },
+				"south": {"uv": [0 , 8 , 16, 16], "texture": "#Side"  },
+				"west" : {"uv": [0 , 8 , 16, 16], "texture": "#Side"  },
+				"up"   : {"uv": [0 , 0 , 16, 16], "texture": "#Top"   },
+				"down" : {"uv": [0 , 0 , 16, 16], "texture": "#Bottom"}
+			}
+		},
+		{
+			"from": [0 , 8 , 0 ],
+			"to"  : [16, 16, 8 ],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 8, -8]},
+			"faces": {
+				"north": {"uv": [0 , 0 , 16, 8 ], "texture": "#Side"},
+				"east" : {"uv": [8 , 0 , 16, 8 ], "texture": "#Side"},
+				"south": {"uv": [0 , 0 , 16, 8 ], "texture": "#Side"},
+				"west" : {"uv": [0 , 0 , 8 , 8 ], "texture": "#Side"},
+				"up"   : {"uv": [0 , 0 , 16, 8 ], "texture": "#Top" }
+			}
+		}
+	]
+}
