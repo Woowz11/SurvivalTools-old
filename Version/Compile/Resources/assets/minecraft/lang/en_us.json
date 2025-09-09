@@ -5732,5 +5732,8 @@
 	"tutorial.socialInteractions.description": "Press %s to open",
 	"tutorial.socialInteractions.title": "Social Interactions",
 	"upgrade.minecraft.netherite_upgrade": "Netherite Upgrade",
-	"block.minecraft.unknown": "Unknown Object"
+	
+	"block.minecraft.unknown": "Unknown Object",
+	"commands.project.get": "Selected project: %s",
+	"commands.project.set": "Project is selected on: %s"
 }

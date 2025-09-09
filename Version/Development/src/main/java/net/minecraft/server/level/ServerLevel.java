@@ -571,14 +571,14 @@ public class ServerLevel extends Level implements WorldGenLevel {
             boolean flag1 = this.levelData.isThundering();
             boolean flag2 = this.levelData.isRaining();
             if (i > 0) {
-               --i;
+               i--;
                j = flag1 ? 0 : 1;
                k = flag2 ? 0 : 1;
                flag1 = false;
                flag2 = false;
             } else {
                if (j > 0) {
-                  --j;
+                  j--;
                   if (j == 0) {
                      flag1 = !flag1;
                   }
@@ -589,7 +589,7 @@ public class ServerLevel extends Level implements WorldGenLevel {
                }
 
                if (k > 0) {
-                  --k;
+                  k--;
                   if (k == 0) {
                      flag2 = !flag2;
                   }
@@ -676,7 +676,7 @@ public class ServerLevel extends Level implements WorldGenLevel {
    public void tickNonPassenger(Entity p_8648_) {
       p_8648_.setOldPosAndRot();
       ProfilerFiller profilerfiller = this.getProfiler();
-      ++p_8648_.tickCount;
+      p_8648_.tickCount++;
       this.getProfiler().push(() -> {
          return BuiltInRegistries.ENTITY_TYPE.getKey(p_8648_.getType()).toString();
       });

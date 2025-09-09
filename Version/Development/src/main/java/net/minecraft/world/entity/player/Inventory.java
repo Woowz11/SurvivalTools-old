@@ -154,7 +154,9 @@ public class Inventory implements Container, Nameable {
       int i = 0;
       boolean flag = p_36024_ == 0;
       i += ContainerHelper.clearOrCountMatchingItems(this, p_36023_, p_36024_ - i, flag);
-      i += ContainerHelper.clearOrCountMatchingItems(p_36025_, p_36023_, p_36024_ - i, flag);
+      if(p_36025_ != null) {
+         i += ContainerHelper.clearOrCountMatchingItems(p_36025_, p_36023_, p_36024_ - i, flag);
+      }
       ItemStack itemstack = this.player.containerMenu.getCarried();
       i += ContainerHelper.clearOrCountMatchingItems(itemstack, p_36023_, p_36024_ - i, flag);
       if (itemstack.isEmpty()) {

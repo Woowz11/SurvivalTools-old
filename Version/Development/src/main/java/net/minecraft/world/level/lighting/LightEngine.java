@@ -93,7 +93,7 @@ public abstract class LightEngine<M extends DataLayerStorageMap<M>, S extends La
    protected LightChunk getChunk(int p_284967_, int p_285447_) {
       long i = ChunkPos.asLong(p_284967_, p_285447_);
 
-      for(int j = 0; j < 2; ++j) {
+      for(int j = 0; j < 2; j++) {
          if (i == this.lastChunkPos[j]) {
             return this.lastChunk[j];
          }
@@ -101,7 +101,7 @@ public abstract class LightEngine<M extends DataLayerStorageMap<M>, S extends La
 
       LightChunk lightchunk = this.chunkSource.getChunkForLighting(p_284967_, p_285447_);
 
-      for(int k = 1; k > 0; --k) {
+      for(int k = 1; k > 0; k--) {
          this.lastChunkPos[k] = this.lastChunkPos[k - 1];
          this.lastChunk[k] = this.lastChunk[k - 1];
       }

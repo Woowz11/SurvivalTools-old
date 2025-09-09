@@ -38,7 +38,7 @@ public abstract class SavedData {
          try {
             NbtIo.writeCompressed(compoundtag, p_77758_);
          } catch (IOException ioexception) {
-            LOGGER.error("Could not save data {}", this, ioexception);
+            LOGGER.error("Could not save data " + this, ioexception);
          }
 
          this.setDirty(false);

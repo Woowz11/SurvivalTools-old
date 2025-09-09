@@ -55,8 +55,8 @@ public class CrashReport {
       }
 
       if (this.uncategorizedStackTrace != null && this.uncategorizedStackTrace.length > 0) {
-         p_127520_.append("-- Head --\n");
-         p_127520_.append("Thread: ").append(Thread.currentThread().getName()).append("\n");
+         p_127520_.append("-- Основное --\n");
+         p_127520_.append("Поток: ").append(Thread.currentThread().getName()).append("\n");
          p_127520_.append("Stacktrace:\n");
 
          for(StackTraceElement stacktraceelement : this.uncategorizedStackTrace) {
@@ -107,7 +107,7 @@ public class CrashReport {
 
    public String getFriendlyReport() {
       StringBuilder stringbuilder = new StringBuilder();
-      stringbuilder.append(":=====: SurvivalTools КРАШ :=====:\n\n");
+      stringbuilder.append(":==========: SurvivalTools КРАШ :==========:\n\n");
       stringbuilder.append(getErrorComment());
       stringbuilder.append("\n\n");
       stringbuilder.append("Время: ");
@@ -148,7 +148,7 @@ public class CrashReport {
             this.saveFile = CrashFile;
             return true;
          } catch (Throwable throwable) {
-            LOGGER.error("Не получилось сохранить краш-лог: {}", CrashFile, throwable);
+            LOGGER.error("Не получилось сохранить краш-лог: " + CrashFile, throwable);
             flag = false;
          } finally {
             IOUtils.closeQuietly(writer);
@@ -175,7 +175,7 @@ public class CrashReport {
          StackTraceElement stacktraceelement1 = null;
          int j = astacktraceelement.length - i;
          if (j < 0) {
-            LOGGER.error("Negative index in crash report handler ({}/{})", astacktraceelement.length, i, ")");
+            LOGGER.error("Negative index in crash report handler (" + astacktraceelement.length + "/" + i + ")", ")");
          }
 
          if (astacktraceelement != null && 0 <= j && j < astacktraceelement.length) {
@@ -211,7 +211,8 @@ public class CrashReport {
               "Майнкрафт не выдержал майнера...","Кто виноват? разрабы ST или майнкрафта???","Топ 100 исключений",
               "Ещё раз вылезет ошибка... и я выпелюсь!!!","КТО ЭТО КОДИЛ УРОД!!!","卐","Твою мать!",
               "Вулди в этом 100% замешан...","Я блять не понимаю что ему не нравится","ТВОЮ НАЛЕВО!",
-              "Сучка","Я удалил нахуй весь код)))","Гадство","Параша"
+              "Сучка","Я удалил нахуй весь код)))","Гадство","Параша","Я ебал это дело всё да...",
+              "Вы не должны были это увидеть"
       };
 
       try {

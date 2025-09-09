@@ -65,6 +65,7 @@ import net.minecraft.network.chat.ChatDecorator;
 import net.minecraft.network.chat.ChatType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundChangeDifficultyPacket;
+import net.minecraft.network.protocol.game.ClientboundChangeProject;
 import net.minecraft.network.protocol.game.ClientboundSetTimePacket;
 import net.minecraft.network.protocol.status.ServerStatus;
 import net.minecraft.obfuscate.DontObfuscate;
@@ -156,6 +157,7 @@ import net.minecraft.world.level.storage.loot.LootDataManager;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.st.SurvivalTools;
+import net.st.enums.SurvivalToolsProjectType;
 import net.st.other.ST;
 import org.slf4j.Logger;
 
@@ -299,8 +301,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
    protected abstract boolean initServer() throws IOException;
 
    protected void loadLevel() {
-      if (!JvmProfiler.INSTANCE.isRunning()) {
-      }
+      if (!JvmProfiler.INSTANCE.isRunning()) {}
 
       boolean flag = false;
       ProfiledDuration profiledduration = JvmProfiler.INSTANCE.onWorldLoadedStarted();
@@ -323,8 +324,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
 
    }
 
-   protected void forceDifficulty() {
-   }
+   protected void forceDifficulty() {}
 
    protected void createLevels(ChunkProgressListener p_129816_) {
       ServerLevelData serverleveldata = this.worldData.overworldData();
@@ -837,7 +837,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          ObjectArrayList<GameProfile> objectarraylist = new ObjectArrayList<>(j);
          int k = Mth.nextInt(this.random, 0, list.size() - j);
 
-         for(int l = 0; l < j; ++l) {
+         for(int l = 0; l < j; l++) {
             ServerPlayer serverplayer = list.get(k + l);
             objectarraylist.add(serverplayer.allowsListing() ? serverplayer.getGameProfile() : ANONYMOUS_PLAYER_PROFILE);
          }
@@ -1050,6 +1050,11 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
       }
    }
 
+   public void setProject(SurvivalToolsProjectType project){
+      this.worldData.setProject(project);
+      this.getPlayerList().getPlayers().forEach(this::sendProjectUpdate);
+   }
+
    public void setDifficulty(Difficulty p_129828_, boolean p_129829_) {
       if (p_129829_ || !this.worldData.isDifficultyLocked()) {
          this.worldData.setDifficulty(this.worldData.isHardcore() ? Difficulty.HARD : p_129828_);
@@ -1066,12 +1071,16 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
       for(ServerLevel serverlevel : this.getAllLevels()) {
          serverlevel.setSpawnSettings(this.isSpawningMonsters(), this.isSpawningAnimals());
       }
-
    }
 
    public void setDifficultyLocked(boolean p_129959_) {
       this.worldData.setDifficultyLocked(p_129959_);
       this.getPlayerList().getPlayers().forEach(this::sendDifficultyUpdate);
+   }
+
+   private void sendProjectUpdate(ServerPlayer p){
+      LevelData l = p.level().getLevelData();
+      p.connection.send(new ClientboundChangeProject(l.getProject()));
    }
 
    private void sendDifficultyUpdate(ServerPlayer p_129939_) {

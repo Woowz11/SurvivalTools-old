@@ -83,9 +83,7 @@ public class LevelStorageSource {
    static final DateTimeFormatter FORMATTER = (new DateTimeFormatterBuilder()).appendValue(ChronoField.YEAR, 4, 10, SignStyle.EXCEEDS_PAD).appendLiteral('-').appendValue(ChronoField.MONTH_OF_YEAR, 2).appendLiteral('-').appendValue(ChronoField.DAY_OF_MONTH, 2).appendLiteral('_').appendValue(ChronoField.HOUR_OF_DAY, 2).appendLiteral('-').appendValue(ChronoField.MINUTE_OF_HOUR, 2).appendLiteral('-').appendValue(ChronoField.SECOND_OF_MINUTE, 2).toFormatter();
    private static final ImmutableList<String> OLD_SETTINGS_KEYS = ImmutableList.of("RandomSeed", "generatorName", "generatorOptions", "generatorVersion", "legacy_custom_options", "MapFeatures", "BonusChest");
    private static final String TAG_DATA = "Data";
-   private static final PathMatcher NO_SYMLINKS_ALLOWED = (p_296993_) -> {
-      return false;
-   };
+   private static final PathMatcher NO_SYMLINKS_ALLOWED = (path) -> { return false; };
    public static final String ALLOWED_SYMLINKS_CONFIG_NAME = "allowed_symlinks.txt";
    private static final int SUMMARY_UNCOMPRESSED_NBT_QUOTA = 104857600;
    private final Path baseDir;
@@ -112,7 +110,7 @@ public class LevelStorageSource {
          try (BufferedReader bufferedreader = Files.newBufferedReader(p_289968_)) {
             return new DirectoryValidator(PathAllowList.readPlain(bufferedreader));
          } catch (Exception exception) {
-            LOGGER.error("Failed to parse {}, disallowing all symbolic links", "allowed_symlinks.txt", exception);
+            LOGGER.error("Failed to parse " + ALLOWED_SYMLINKS_CONFIG_NAME + ", disallowing all symbolic links", exception);
          }
       }
 
@@ -120,7 +118,7 @@ public class LevelStorageSource {
    }
 
    public static LevelStorageSource createDefault(Path p_78243_) {
-      DirectoryValidator directoryvalidator = parseValidator(p_78243_.resolve("allowed_symlinks.txt"));
+      DirectoryValidator directoryvalidator = parseValidator(p_78243_.resolve(ALLOWED_SYMLINKS_CONFIG_NAME));
       return new LevelStorageSource(p_78243_, p_78243_.resolve("../backups"), directoryvalidator, DataFixers.getDataFixer());
    }
 
@@ -298,12 +296,12 @@ public class LevelStorageSource {
                   return new LevelSummary(levelsettings, levelversion, p_230821_.directoryName(), flag, p_230822_, flag1, path);
                }
             } else {
-               LOGGER.warn("Invalid root tag in {}", (Object)p_296991_);
+               LOGGER.warn("Invalid root tag in " + (Object)p_296991_);
             }
 
             return null;
          } catch (Exception exception) {
-            LOGGER.error("Exception reading {}", p_296991_, exception);
+            LOGGER.error("Exception reading " + p_296991_, exception);
             return null;
          }
       };
@@ -500,16 +498,16 @@ public class LevelStorageSource {
       public void deleteLevel() throws IOException {
          this.checkLock();
          final Path path = this.levelDirectory.lockFile();
-         LevelStorageSource.LOGGER.info("Deleting level {}", (Object)this.levelId);
+         LevelStorageSource.LOGGER.info("Deleting level " + (Object)this.levelId);
 
          for(int i = 1; i <= 5; ++i) {
-            LevelStorageSource.LOGGER.info("Attempt {}...", (int)i);
+            LevelStorageSource.LOGGER.info("Attempt " + (int)i + "...");
 
             try {
                Files.walkFileTree(this.levelDirectory.path(), new SimpleFileVisitor<Path>() {
                   public FileVisitResult visitFile(Path p_78323_, BasicFileAttributes p_78324_) throws IOException {
                      if (!p_78323_.equals(path)) {
-                        LevelStorageSource.LOGGER.debug("Deleting {}", (Object)p_78323_);
+                        LevelStorageSource.LOGGER.debug("Deleting " + (Object)p_78323_);
                         Files.delete(p_78323_);
                      }
 
@@ -536,7 +534,7 @@ public class LevelStorageSource {
                   throw ioexception;
                }
 
-               LevelStorageSource.LOGGER.warn("Failed to delete {}", this.levelDirectory.path(), ioexception);
+               LevelStorageSource.LOGGER.warn("Failed to delete " + this.levelDirectory.path(), ioexception);
 
                try {
                   Thread.sleep(500L);

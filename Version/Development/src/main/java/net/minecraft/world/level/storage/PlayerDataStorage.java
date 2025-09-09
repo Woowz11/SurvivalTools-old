@@ -32,7 +32,7 @@ public class PlayerDataStorage {
          File file3 = new File(this.playerDir, p_78434_.getStringUUID() + ".dat_old");
          Util.safeReplaceFile(file2, file1, file3);
       } catch (Exception exception) {
-         LOGGER.warn("Failed to save player data for {}", (Object)p_78434_.getName().getString());
+         LOGGER.warn("Failed to save player data for " + (Object)p_78434_.getName().getString());
       }
 
    }
@@ -47,7 +47,7 @@ public class PlayerDataStorage {
             compoundtag = NbtIo.readCompressed(file1);
          }
       } catch (Exception exception) {
-         LOGGER.warn("Failed to load player data for {}", (Object)p_78436_.getName().getString());
+         LOGGER.warn("Failed to load player data for " + (Object)p_78436_.getName().getString());
       }
 
       if (compoundtag != null) {

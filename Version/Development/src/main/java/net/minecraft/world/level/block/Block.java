@@ -93,7 +93,7 @@ public class Block extends BlockBehaviour implements ItemLike {
    private Item item;
    private static final int CACHE_SIZE = 2048;
    private static final ThreadLocal<Object2ByteLinkedOpenHashMap<Block.BlockStatePairKey>> OCCLUSION_CACHE = ThreadLocal.withInitial(() -> {
-      Object2ByteLinkedOpenHashMap<Block.BlockStatePairKey> object2bytelinkedopenhashmap = new Object2ByteLinkedOpenHashMap<Block.BlockStatePairKey>(2048, 0.25F) {
+      Object2ByteLinkedOpenHashMap<Block.BlockStatePairKey> object2bytelinkedopenhashmap = new Object2ByteLinkedOpenHashMap<Block.BlockStatePairKey>(CACHE_SIZE, 0.25F) {
          protected void rehash(int p_49979_) {
          }
       };
@@ -199,7 +199,7 @@ public class Block extends BlockBehaviour implements ItemLike {
             } else {
                VoxelShape voxelshape1 = blockstate.getFaceOcclusionShape(p_152446_, p_152449_, p_152448_.getOpposite());
                boolean flag = Shapes.joinIsNotEmpty(voxelshape, voxelshape1, BooleanOp.ONLY_FIRST);
-               if (object2bytelinkedopenhashmap.size() == 2048) {
+               if (object2bytelinkedopenhashmap.size() == CACHE_SIZE) {
                   object2bytelinkedopenhashmap.removeLastByte();
                }
 

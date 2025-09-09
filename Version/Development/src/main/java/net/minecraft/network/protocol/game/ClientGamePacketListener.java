@@ -135,6 +135,8 @@ public interface ClientGamePacketListener extends ClientPongPacketListener, Clie
 
    void handleChangeDifficulty(ClientboundChangeDifficultyPacket p_131380_);
 
+   void handleChangeProject(ClientboundChangeProject cbCP);
+
    void handleSetCamera(ClientboundSetCameraPacket p_131426_);
 
    void handleInitializeBorder(ClientboundInitializeBorderPacket p_178544_);

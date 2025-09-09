@@ -41,6 +41,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.st.register.STR_Blocks;
+import net.st.register.STR_Objects;
 
 public class Blocks {
    public static final Block AIR = register("air", new AirBlock(BlockBehaviour.Properties.of().replaceable().noCollission().noLootTable().air()));
@@ -1215,6 +1216,5 @@ public class Blocks {
 
          block.getLootTable();
       }
-
    }
 }

@@ -17,7 +17,7 @@ public class PlayerListComponent extends JList<String> {
       if (this.tickCount++ % 20 == 0) {
          Vector<String> vector = new Vector<>();
 
-         for(int i = 0; i < this.server.getPlayerList().getPlayers().size(); ++i) {
+         for(int i = 0; i < this.server.getPlayerList().getPlayers().size(); i++) {
             vector.add(this.server.getPlayerList().getPlayers().get(i).getGameProfile().getName());
          }
 

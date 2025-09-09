@@ -452,7 +452,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       GameLoadTimesEvent.INSTANCE.endStep(TelemetryProperty.LOAD_TIME_PRE_WINDOW_MS);
 
       try {
-         this.window.setIcon(this.vanillaPackResources, SharedConstants.getCurrentVersion().isStable() ? IconSet.RELEASE : IconSet.SNAPSHOT);
+         this.window.setIcon(this.vanillaPackResources, IconSet.RELEASE);
       } catch (IOException ioexception) {
          LOGGER.error("Не получилось установить иконку приложению!", (Throwable)ioexception);
       }
@@ -668,6 +668,18 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       if(SurvivalTools.TrueDebugVersion){
          Result += " | name: " + this.user.getName() + " | fps: " + this.getFps() + " | user: " + this.user.getType().getName();
       }
+
+      String project = "NULL";
+
+      if(this.level != null){
+         if(this.level.Project() == null){
+            project = "NULL BAD";
+         }else{
+            project = this.level.Project().getName();
+         }
+      }
+
+      Result += " -> " + project;
 
       return Result;
    }

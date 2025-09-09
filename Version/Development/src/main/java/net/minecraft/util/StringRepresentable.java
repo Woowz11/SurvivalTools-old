@@ -27,7 +27,7 @@ public interface StringRepresentable {
 
    static <E extends Enum<E> & StringRepresentable> StringRepresentable.EnumCodec<E> fromEnumWithMapping(Supplier<E[]> p_275615_, Function<String, String> p_275259_) {
       E[] ae = p_275615_.get();
-      if (ae.length > 16) {
+      if (ae.length > PRE_BUILT_MAP_THRESHOLD) {
          Map<String, E> map = Arrays.stream(ae).collect(Collectors.toMap((p_274905_) -> {
             return p_275259_.apply(p_274905_.getSerializedName());
          }, (p_274903_) -> {

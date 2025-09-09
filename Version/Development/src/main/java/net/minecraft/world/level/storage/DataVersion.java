@@ -9,9 +9,9 @@ public class DataVersion {
       this(p_192998_, MAIN_SERIES);
    }
 
-   public DataVersion(int p_193000_, String p_193001_) {
-      this.version = p_193000_;
-      this.series = p_193001_;
+   public DataVersion(int Version, String Series) {
+      this.version = Version;
+      this.series = Series;
    }
 
    public boolean isSideSeries() {

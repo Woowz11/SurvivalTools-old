@@ -5734,6 +5734,9 @@
 
 
 	"item.minecraft.default_item": "Обычный предмет",
+	"block.minecraft.concrete": "Бетон",
+	"block.minecraft.concrete_slab": "Бетон (Плита)",
+	"block.minecraft.concrete_stairs": "Бетон (Ступеньки)",
 	"block.minecraft.default": "Обычный блок",
 	"block.minecraft.default_slab": "Обычный блок (Плита)",
 	"block.minecraft.default_stairs": "Обычный блок (Ступеньки)",

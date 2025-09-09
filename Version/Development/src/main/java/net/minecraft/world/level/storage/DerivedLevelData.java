@@ -10,6 +10,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.timers.TimerQueue;
+import net.st.enums.SurvivalToolsProjectType;
 
 public class DerivedLevelData implements ServerLevelData {
    private final WorldData worldData;
@@ -75,41 +76,33 @@ public class DerivedLevelData implements ServerLevelData {
       return this.worldData.getGameType();
    }
 
-   public void setXSpawn(int p_78103_) {
-   }
+   public SurvivalToolsProjectType getProject() { return this.wrapped.getProject(); }
 
-   public void setYSpawn(int p_78110_) {
-   }
+   public void setProject(SurvivalToolsProjectType val){}
 
-   public void setZSpawn(int p_78115_) {
-   }
+   public void setXSpawn(int p_78103_) {}
 
-   public void setSpawnAngle(float p_78083_) {
-   }
+   public void setYSpawn(int p_78110_) {}
 
-   public void setGameTime(long p_78087_) {
-   }
+   public void setZSpawn(int p_78115_) {}
 
-   public void setDayTime(long p_78105_) {
-   }
+   public void setSpawnAngle(float p_78083_) {}
 
-   public void setSpawn(BlockPos p_78093_, float p_78094_) {
-   }
+   public void setGameTime(long p_78087_) {}
 
-   public void setThundering(boolean p_78100_) {
-   }
+   public void setDayTime(long p_78105_) {}
 
-   public void setThunderTime(int p_78118_) {
-   }
+   public void setSpawn(BlockPos p_78093_, float p_78094_) {}
 
-   public void setRaining(boolean p_78107_) {
-   }
+   public void setThundering(boolean p_78100_) {}
 
-   public void setRainTime(int p_78121_) {
-   }
+   public void setThunderTime(int p_78118_) {}
 
-   public void setGameType(GameType p_78089_) {
-   }
+   public void setRaining(boolean p_78107_) {}
+
+   public void setRainTime(int p_78121_) {}
+
+   public void setGameType(GameType p_78089_) {}
 
    public boolean isHardcore() {
       return this.worldData.isHardcore();
@@ -123,8 +116,7 @@ public class DerivedLevelData implements ServerLevelData {
       return this.wrapped.isInitialized();
    }
 
-   public void setInitialized(boolean p_78112_) {
-   }
+   public void setInitialized(boolean p_78112_) {}
 
    public GameRules getGameRules() {
       return this.worldData.getGameRules();
@@ -134,8 +126,7 @@ public class DerivedLevelData implements ServerLevelData {
       return this.wrapped.getWorldBorder();
    }
 
-   public void setWorldBorder(WorldBorder.Settings p_78091_) {
-   }
+   public void setWorldBorder(WorldBorder.Settings p_78091_) {}
 
    public Difficulty getDifficulty() {
       return this.worldData.getDifficulty();
@@ -153,22 +144,19 @@ public class DerivedLevelData implements ServerLevelData {
       return 0;
    }
 
-   public void setWanderingTraderSpawnDelay(int p_78124_) {
-   }
+   public void setWanderingTraderSpawnDelay(int p_78124_) {}
 
    public int getWanderingTraderSpawnChance() {
       return 0;
    }
 
-   public void setWanderingTraderSpawnChance(int p_78127_) {
-   }
+   public void setWanderingTraderSpawnChance(int p_78127_) {}
 
    public UUID getWanderingTraderId() {
       return null;
    }
 
-   public void setWanderingTraderId(UUID p_78096_) {
-   }
+   public void setWanderingTraderId(UUID p_78096_) {}
 
    public void fillCrashReportCategory(CrashReportCategory p_164852_, LevelHeightAccessor p_164853_) {
       p_164852_.setDetail("Derived", true);

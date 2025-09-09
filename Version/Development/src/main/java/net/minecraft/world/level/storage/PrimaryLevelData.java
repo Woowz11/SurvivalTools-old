@@ -40,6 +40,7 @@ import net.minecraft.world.level.levelgen.WorldGenSettings;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.timers.TimerCallbacks;
 import net.minecraft.world.level.timers.TimerQueue;
+import net.st.enums.SurvivalToolsProjectType;
 import org.slf4j.Logger;
 
 public class PrimaryLevelData implements ServerLevelData, WorldData {
@@ -82,8 +83,9 @@ public class PrimaryLevelData implements ServerLevelData, WorldData {
    private boolean wasModded;
    private final Set<String> removedFeatureFlags;
    private final TimerQueue<MinecraftServer> scheduledEvents;
+   private SurvivalToolsProjectType SelectedSurvivalToolsProject;
 
-   private PrimaryLevelData(@Nullable DataFixer p_277859_, int p_277672_, @Nullable CompoundTag p_277888_, boolean p_278109_, int p_277714_, int p_278088_, int p_278037_, float p_277542_, long p_277414_, long p_277635_, int p_277595_, int p_277794_, int p_278007_, boolean p_277943_, int p_277674_, boolean p_277644_, boolean p_277749_, boolean p_278004_, WorldBorder.Settings p_277729_, int p_277856_, int p_278051_, @Nullable UUID p_277341_, Set<String> p_277989_, Set<String> p_277399_, TimerQueue<MinecraftServer> p_277860_, @Nullable CompoundTag p_277936_, EndDragonFight.Data p_289764_, LevelSettings p_278064_, WorldOptions p_278072_, PrimaryLevelData.SpecialWorldProperty p_277548_, Lifecycle p_277915_) {
+   private PrimaryLevelData(@Nullable DataFixer p_277859_, int p_277672_, @Nullable CompoundTag p_277888_, boolean p_278109_, int p_277714_, int p_278088_, int p_278037_, float p_277542_, long p_277414_, long p_277635_, int p_277595_, int p_277794_, int p_278007_, boolean p_277943_, int p_277674_, boolean p_277644_, boolean p_277749_, boolean p_278004_, WorldBorder.Settings p_277729_, int p_277856_, int p_278051_, @Nullable UUID p_277341_, Set<String> p_277989_, Set<String> p_277399_, TimerQueue<MinecraftServer> p_277860_, @Nullable CompoundTag p_277936_, EndDragonFight.Data p_289764_, LevelSettings p_278064_, WorldOptions p_278072_, PrimaryLevelData.SpecialWorldProperty p_277548_, Lifecycle p_277915_, SurvivalToolsProjectType selectedstproject) {
       this.fixerUpper = p_277859_;
       this.wasModded = p_278109_;
       this.xSpawn = p_277714_;
@@ -115,19 +117,87 @@ public class PrimaryLevelData implements ServerLevelData, WorldData {
       this.worldOptions = p_278072_;
       this.specialWorldProperty = p_277548_;
       this.worldGenSettingsLifecycle = p_277915_;
+      this.SelectedSurvivalToolsProject = selectedstproject;
    }
 
    public PrimaryLevelData(LevelSettings p_251081_, WorldOptions p_251666_, PrimaryLevelData.SpecialWorldProperty p_252268_, Lifecycle p_251714_) {
-      this((DataFixer)null, SharedConstants.getCurrentVersion().getDataVersion().getVersion(), (CompoundTag)null, false, 0, 0, 0, 0.0F, 0L, 0L, 19133, 0, 0, false, 0, false, false, false, WorldBorder.DEFAULT_SETTINGS, 0, 0, (UUID)null, Sets.newLinkedHashSet(), new HashSet<>(), new TimerQueue<>(TimerCallbacks.SERVER_CALLBACKS), (CompoundTag)null, EndDragonFight.Data.DEFAULT, p_251081_.copy(), p_251666_, p_252268_, p_251714_);
+      this(
+              (DataFixer)null,
+              SharedConstants.getCurrentVersion().getDataVersion().getVersion(),
+              (CompoundTag)null,
+              false,
+              0,
+              0,
+              0,
+              0.0F,
+              0L,
+              0L,
+              19133,
+              0,
+              0,
+              false,
+              0,
+              false,
+              false,
+              false,
+              WorldBorder.DEFAULT_SETTINGS,
+              0,
+              0,
+              (UUID)null,
+              Sets.newLinkedHashSet(),
+              new HashSet<>(),
+              new TimerQueue<>(TimerCallbacks.SERVER_CALLBACKS),
+              (CompoundTag)null,
+              EndDragonFight.Data.DEFAULT,
+              p_251081_.copy(),
+              p_251666_,
+              p_252268_,
+              p_251714_,
+              SurvivalToolsProjectType.NOTSELECTED
+      );
    }
 
    public static <T> PrimaryLevelData parse(Dynamic<T> p_78531_, DataFixer p_78532_, int p_78533_, @Nullable CompoundTag p_78534_, LevelSettings p_78535_, LevelVersion p_78536_, PrimaryLevelData.SpecialWorldProperty p_250651_, WorldOptions p_251864_, Lifecycle p_78538_) {
       long i = p_78531_.get("Time").asLong(0L);
-      return new PrimaryLevelData(p_78532_, p_78533_, p_78534_, p_78531_.get("WasModded").asBoolean(false), p_78531_.get("SpawnX").asInt(0), p_78531_.get("SpawnY").asInt(0), p_78531_.get("SpawnZ").asInt(0), p_78531_.get("SpawnAngle").asFloat(0.0F), i, p_78531_.get("DayTime").asLong(i), p_78536_.levelDataVersion(), p_78531_.get("clearWeatherTime").asInt(0), p_78531_.get("rainTime").asInt(0), p_78531_.get("raining").asBoolean(false), p_78531_.get("thunderTime").asInt(0), p_78531_.get("thundering").asBoolean(false), p_78531_.get("initialized").asBoolean(true), p_78531_.get("DifficultyLocked").asBoolean(false), WorldBorder.Settings.read(p_78531_, WorldBorder.DEFAULT_SETTINGS), p_78531_.get("WanderingTraderSpawnDelay").asInt(0), p_78531_.get("WanderingTraderSpawnChance").asInt(0), p_78531_.get("WanderingTraderId").read(UUIDUtil.CODEC).result().orElse((UUID)null), p_78531_.get("ServerBrands").asStream().flatMap((p_78529_) -> {
-         return p_78529_.asString().result().stream();
-      }).collect(Collectors.toCollection(Sets::newLinkedHashSet)), p_78531_.get("removed_features").asStream().flatMap((p_277335_) -> {
-         return p_277335_.asString().result().stream();
-      }).collect(Collectors.toSet()), new TimerQueue<>(TimerCallbacks.SERVER_CALLBACKS, p_78531_.get("ScheduledEvents").asStream()), (CompoundTag)p_78531_.get("CustomBossEvents").orElseEmptyMap().getValue(), p_78531_.get("DragonFight").read(EndDragonFight.Data.CODEC).resultOrPartial(LOGGER::error).orElse(EndDragonFight.Data.DEFAULT), p_78535_, p_251864_, p_250651_, p_78538_);
+
+      return new PrimaryLevelData(
+              p_78532_,
+              p_78533_,
+              p_78534_,
+              p_78531_.get("WasModded").asBoolean(false),
+              p_78531_.get("SpawnX").asInt(0),
+              p_78531_.get("SpawnY").asInt(0),
+              p_78531_.get("SpawnZ").asInt(0),
+              p_78531_.get("SpawnAngle").asFloat(0.0F),
+              i,
+              p_78531_.get("DayTime").asLong(i),
+              p_78536_.levelDataVersion(),
+              p_78531_.get("clearWeatherTime").asInt(0),
+              p_78531_.get("rainTime").asInt(0),
+              p_78531_.get("raining").asBoolean(false),
+              p_78531_.get("thunderTime").asInt(0),
+              p_78531_.get("thundering").asBoolean(false),
+              p_78531_.get("initialized").asBoolean(true),
+              p_78531_.get("DifficultyLocked").asBoolean(false),
+              WorldBorder.Settings.read(p_78531_, WorldBorder.DEFAULT_SETTINGS),
+              p_78531_.get("WanderingTraderSpawnDelay").asInt(0),
+              p_78531_.get("WanderingTraderSpawnChance").asInt(0),
+              p_78531_.get("WanderingTraderId").read(UUIDUtil.CODEC).result().orElse((UUID)null),
+              p_78531_.get("ServerBrands").asStream().flatMap((p_78529_) -> {
+                  return p_78529_.asString().result().stream();
+              }).collect(Collectors.toCollection(Sets::newLinkedHashSet)),
+              p_78531_.get("removed_features").asStream().flatMap((p_277335_) -> {
+                  return p_277335_.asString().result().stream();
+              }).collect(Collectors.toSet()),
+              new TimerQueue<>(TimerCallbacks.SERVER_CALLBACKS, p_78531_.get("ScheduledEvents").asStream()),
+              (CompoundTag)p_78531_.get("CustomBossEvents").orElseEmptyMap().getValue(),
+              p_78531_.get("DragonFight").read(EndDragonFight.Data.CODEC).resultOrPartial(LOGGER::error).orElse(EndDragonFight.Data.DEFAULT),
+              p_78535_,
+              p_251864_,
+              p_250651_,
+              p_78538_,
+              SurvivalToolsProjectType.byId(p_78531_.get("STProject").asInt(0))
+      );
    }
 
    public CompoundTag createTag(RegistryAccess p_78543_, @Nullable CompoundTag p_78544_) {
@@ -202,7 +272,7 @@ public class PrimaryLevelData implements ServerLevelData, WorldData {
       if (this.wanderingTraderId != null) {
          p_78547_.putUUID("WanderingTraderId", this.wanderingTraderId);
       }
-
+      p_78547_.putInt("STProject", this.SelectedSurvivalToolsProject.getId());
    }
 
    private static ListTag stringCollectionToTag(Set<String> p_277880_) {
@@ -484,6 +554,9 @@ public class PrimaryLevelData implements ServerLevelData, WorldData {
    public LevelSettings getLevelSettings() {
       return this.settings.copy();
    }
+
+   public void setProject(SurvivalToolsProjectType val) { this.SelectedSurvivalToolsProject = val; }
+   public SurvivalToolsProjectType getProject() { return this.SelectedSurvivalToolsProject; }
 
    /** @deprecated */
    @Deprecated

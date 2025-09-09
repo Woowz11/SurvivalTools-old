@@ -1,0 +1,65 @@
+{
+	"variants": {
+		"halfside=bottom,facing=north": {
+			"uvlock": true,
+			"model": "minecraft:block/generated/concrete_stairs"
+		},
+		"halfside=bottom,facing=east": {
+			"y": 90,
+			"model": "minecraft:block/generated/concrete_stairs",
+			"uvlock": true
+		},
+		"halfside=bottom,facing=south": {
+			"y": 180,
+			"model": "minecraft:block/generated/concrete_stairs",
+			"uvlock": true
+		},
+		"halfside=bottom,facing=west": {
+			"y": 270,
+			"model": "minecraft:block/generated/concrete_stairs",
+			"uvlock": true
+		},
+		"halfside=top,facing=south": {
+			"x": 180,
+			"model": "minecraft:block/generated/concrete_stairs",
+			"uvlock": true
+		},
+		"halfside=top,facing=west": {
+			"uvlock": true,
+			"x": 180,
+			"model": "minecraft:block/generated/concrete_stairs",
+			"y": 90
+		},
+		"halfside=top,facing=north": {
+			"uvlock": true,
+			"x": 180,
+			"model": "minecraft:block/generated/concrete_stairs",
+			"y": 180
+		},
+		"halfside=top,facing=east": {
+			"uvlock": true,
+			"x": 180,
+			"model": "minecraft:block/generated/concrete_stairs",
+			"y": 270
+		},
+		"halfside=side,facing=south": {
+			"uvlock": true,
+			"model": "minecraft:block/generated/concrete_stairs_side"
+		},
+		"halfside=side,facing=west": {
+			"y": 90,
+			"model": "minecraft:block/generated/concrete_stairs_side",
+			"uvlock": true
+		},
+		"halfside=side,facing=north": {
+			"y": 180,
+			"model": "minecraft:block/generated/concrete_stairs_side",
+			"uvlock": true
+		},
+		"halfside=side,facing=east": {
+			"y": 270,
+			"model": "minecraft:block/generated/concrete_stairs_side",
+			"uvlock": true
+		}
+	}
+}

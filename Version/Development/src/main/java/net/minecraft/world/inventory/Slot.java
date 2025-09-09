@@ -15,11 +15,11 @@ public class Slot {
    public final int x;
    public final int y;
 
-   public Slot(Container p_40223_, int p_40224_, int p_40225_, int p_40226_) {
+   public Slot(Container p_40223_, int SlotID, int X, int y) {
       this.container = p_40223_;
-      this.slot = p_40224_;
-      this.x = p_40225_;
-      this.y = p_40226_;
+      this.slot = SlotID;
+      this.x = X;
+      this.y = y;
    }
 
    public void onQuickCraft(ItemStack p_40235_, ItemStack p_40236_) {

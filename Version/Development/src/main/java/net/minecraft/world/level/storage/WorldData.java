@@ -15,6 +15,7 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.dimension.end.EndDragonFight;
 import net.minecraft.world.level.levelgen.WorldOptions;
+import net.st.enums.SurvivalToolsProjectType;
 
 public interface WorldData {
    int ANVIL_VERSION_ID = 19133;
@@ -50,9 +51,9 @@ public interface WorldData {
 
    default String getStorageVersionName(int p_78647_) {
       switch (p_78647_) {
-         case 19132:
+         case MCREGION_VERSION_ID:
             return "McRegion";
-         case 19133:
+         case ANVIL_VERSION_ID:
             return "Anvil";
          default:
             return "Unknown?";
@@ -106,6 +107,10 @@ public interface WorldData {
    boolean isDebugWorld();
 
    Lifecycle worldGenSettingsLifecycle();
+
+   void setProject(SurvivalToolsProjectType val);
+
+   SurvivalToolsProjectType getProject();
 
    default FeatureFlagSet enabledFeatures() {
       return this.getDataConfiguration().enabledFeatures();

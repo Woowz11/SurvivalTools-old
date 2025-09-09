@@ -66,7 +66,6 @@ public class Main {
       SharedConstants.tryDetectVersion();
       OptionParser optionparser = new OptionParser();
       OptionSpec<Void> optionspec = optionparser.accepts("nogui");
-      OptionSpec<Void> optionspec1 = optionparser.accepts("initSettings", "Initializes 'server.properties' and 'eula.txt', then quits");
       OptionSpec<Void> optionspec2 = optionparser.accepts("demo");
       OptionSpec<Void> optionspec3 = optionparser.accepts("bonusChest");
       OptionSpec<Void> optionspec4 = optionparser.accepts("forceUpgrade");

@@ -43,5 +43,11 @@ public class STL_Blocks {
                 STC_TKey.RU("В разработке!").EN("WIP!"),
                 STC_Texture.SingleTexture("minecraft:block/wip")
         ));
+
+        put("concrete", new STO_Block(
+                STC_TKey.RU("Бетон").EN("Concrete"),
+                STC_Texture.SingleTexture("minecraft:block/concrete"),
+                new STC_Blockstate(true)
+        ));
     }
 }

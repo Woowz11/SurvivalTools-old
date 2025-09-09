@@ -25,7 +25,7 @@ public class DifficultyCommand {
       }
 
       p_136939_.register(literalargumentbuilder.requires((p_136943_) -> {
-         return p_136943_.hasPermission(2);
+         return p_136943_.hasPermission(Commands.LEVEL_GAMEMASTERS);
       }).executes((p_288367_) -> {
          Difficulty difficulty1 = p_288367_.getSource().getLevel().getDifficulty();
          p_288367_.getSource().sendSuccess(() -> {

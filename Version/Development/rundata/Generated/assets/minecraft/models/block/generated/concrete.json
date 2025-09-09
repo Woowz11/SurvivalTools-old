@@ -1,0 +1,7 @@
+{
+	"credit": "Auto generated for SurvivalTools 0.0.0B!",
+	"parent": "minecraft:block/cube_all",
+	"textures": {
+		"all": "minecraft:block/concrete"
+	}
+}

@@ -69,6 +69,7 @@ import net.minecraft.world.level.storage.WritableLevelData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Scoreboard;
+import net.st.enums.SurvivalToolsProjectType;
 
 public abstract class Level implements LevelAccessor, AutoCloseable {
    public static final Codec<ResourceKey<Level>> RESOURCE_KEY_CODEC = ResourceKey.codec(Registries.DIMENSION);
@@ -686,6 +687,10 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
       float f = Mth.clamp(p_46708_, 0.0F, 1.0F);
       this.oThunderLevel = f;
       this.thunderLevel = f;
+   }
+
+   public SurvivalToolsProjectType Project(){
+      return this.levelData.getProject();
    }
 
    public float getRainLevel(float p_46723_) {

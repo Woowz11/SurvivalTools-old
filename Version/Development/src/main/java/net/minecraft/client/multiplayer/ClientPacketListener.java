@@ -174,6 +174,7 @@ import net.minecraft.world.scores.Team;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.enums.SurvivalToolsProjectType;
 import org.slf4j.Logger;
 
 @OnlyIn(Dist.CLIENT)
@@ -250,7 +251,7 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl impleme
       this.serverSimulationDistance = p_105030_.simulationDistance();
       boolean flag = commonplayerspawninfo.isDebug();
       boolean flag1 = commonplayerspawninfo.isFlat();
-      ClientLevel.ClientLevelData clientlevel$clientleveldata = new ClientLevel.ClientLevelData(Difficulty.NORMAL, p_105030_.hardcore(), flag1);
+      ClientLevel.ClientLevelData clientlevel$clientleveldata = new ClientLevel.ClientLevelData(Difficulty.NORMAL, p_105030_.hardcore(), flag1, SurvivalToolsProjectType.NOTSELECTED);
       this.levelData = clientlevel$clientleveldata;
       this.level = new ClientLevel(this, clientlevel$clientleveldata, resourcekey, holder, this.serverChunkRadius, this.serverSimulationDistance, this.minecraft::getProfiler, this.minecraft.levelRenderer, flag, commonplayerspawninfo.seed());
       this.minecraft.setLevel(this.level);
@@ -864,7 +865,7 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl impleme
          Map<String, MapItemSavedData> map = this.level.getAllMapData();
          boolean flag = commonplayerspawninfo.isDebug();
          boolean flag1 = commonplayerspawninfo.isFlat();
-         ClientLevel.ClientLevelData clientlevel$clientleveldata = new ClientLevel.ClientLevelData(this.levelData.getDifficulty(), this.levelData.isHardcore(), flag1);
+         ClientLevel.ClientLevelData clientlevel$clientleveldata = new ClientLevel.ClientLevelData(this.levelData.getDifficulty(), this.levelData.isHardcore(), flag1, this.levelData.getProject());
          this.levelData = clientlevel$clientleveldata;
          this.level = new ClientLevel(this, clientlevel$clientleveldata, resourcekey, holder, this.serverChunkRadius, this.serverSimulationDistance, this.minecraft::getProfiler, this.minecraft.levelRenderer, flag, commonplayerspawninfo.seed());
          this.level.setScoreboard(scoreboard);
@@ -1250,6 +1251,11 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl impleme
          }
       }
 
+   }
+
+   public void handleChangeProject(ClientboundChangeProject cb){
+      PacketUtils.ensureRunningOnSameThread(cb, this, this.minecraft);
+      this.levelData.setProject(cb.getProject());
    }
 
    public void handleChangeDifficulty(ClientboundChangeDifficultyPacket p_104984_) {

@@ -5737,6 +5737,9 @@
 
 
 	"item.minecraft.default_item": "Default Item",
+	"block.minecraft.concrete": "Concrete",
+	"block.minecraft.concrete_slab": "Concrete (Slab)",
+	"block.minecraft.concrete_stairs": "Concrete (Stairs)",
 	"block.minecraft.default": "Default Block",
 	"block.minecraft.default_slab": "Default Block (Slab)",
 	"block.minecraft.default_stairs": "Default Block (Stairs)",

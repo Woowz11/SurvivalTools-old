@@ -30,76 +30,73 @@ public class GameRules {
    private static final Map<GameRules.Key<?>, GameRules.Type<?>> GAME_RULE_TYPES = Maps.newTreeMap(Comparator.comparing((p_46218_) -> {
       return p_46218_.id;
    }));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOFIRETICK = register("doFireTick", GameRules.Category.UPDATES, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_MOBGRIEFING = register("mobGriefing", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_KEEPINVENTORY = register("keepInventory", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOMOBSPAWNING = register("doMobSpawning", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOMOBLOOT = register("doMobLoot", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOBLOCKDROPS = register("doTileDrops", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOENTITYDROPS = register("doEntityDrops", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_COMMANDBLOCKOUTPUT = register("commandBlockOutput", GameRules.Category.CHAT, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_NATURAL_REGENERATION = register("naturalRegeneration", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DAYLIGHT = register("doDaylightCycle", GameRules.Category.UPDATES, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_LOGADMINCOMMANDS = register("logAdminCommands", GameRules.Category.CHAT, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_SHOWDEATHMESSAGES = register("showDeathMessages", GameRules.Category.CHAT, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.IntegerValue> RULE_RANDOMTICKING = register("randomTickSpeed", GameRules.Category.UPDATES, GameRules.IntegerValue.create(3));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_SENDCOMMANDFEEDBACK = register("sendCommandFeedback", GameRules.Category.CHAT, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_REDUCEDDEBUGINFO = register("reducedDebugInfo", GameRules.Category.MISC, GameRules.BooleanValue.create(false, (p_296932_, p_296933_) -> {
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOFIRETICK           = register("doFireTick", GameRules.Category.UPDATES, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_MOBGRIEFING          = register("mobGriefing", GameRules.Category.MOBS, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_KEEPINVENTORY        = register("keepInventory", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOMOBSPAWNING        = register("doMobSpawning", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOMOBLOOT            = register("doMobLoot", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOBLOCKDROPS         = register("doTileDrops", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOENTITYDROPS        = register("doEntityDrops", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_COMMANDBLOCKOUTPUT   = register("commandBlockOutput", GameRules.Category.CHAT, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_NATURAL_REGENERATION = register("naturalRegeneration", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DAYLIGHT             = register("doDaylightCycle", GameRules.Category.UPDATES, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_LOGADMINCOMMANDS     = register("logAdminCommands", GameRules.Category.CHAT, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_SHOWDEATHMESSAGES    = register("showDeathMessages", GameRules.Category.CHAT, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.IntegerValue> RULE_RANDOMTICKING        = register("randomTickSpeed", GameRules.Category.UPDATES, GameRules.IntegerValue.create(DEFAULT_RANDOM_TICK_SPEED));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_SENDCOMMANDFEEDBACK  = register("sendCommandFeedback", GameRules.Category.CHAT, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_REDUCEDDEBUGINFO     = register("reducedDebugInfo", GameRules.Category.MISC, GameRules.BooleanValue.create(false, (p_296932_, p_296933_) -> {
       byte b0 = (byte)(p_296933_.get() ? 22 : 23);
-
       for(ServerPlayer serverplayer : p_296932_.getPlayerList().getPlayers()) {
          serverplayer.connection.send(new ClientboundEntityEventPacket(serverplayer, b0));
       }
-
    }));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_SPECTATORSGENERATECHUNKS = register("spectatorsGenerateChunks", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.IntegerValue> RULE_SPAWN_RADIUS = register("spawnRadius", GameRules.Category.PLAYER, GameRules.IntegerValue.create(10));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_SPECTATORSGENERATECHUNKS      = register("spectatorsGenerateChunks", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.IntegerValue> RULE_SPAWN_RADIUS                  = register("spawnRadius", GameRules.Category.PLAYER, GameRules.IntegerValue.create(0));
    public static final GameRules.Key<GameRules.BooleanValue> RULE_DISABLE_ELYTRA_MOVEMENT_CHECK = register("disableElytraMovementCheck", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
-   public static final GameRules.Key<GameRules.IntegerValue> RULE_MAX_ENTITY_CRAMMING = register("maxEntityCramming", GameRules.Category.MOBS, GameRules.IntegerValue.create(24));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_WEATHER_CYCLE = register("doWeatherCycle", GameRules.Category.UPDATES, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_LIMITED_CRAFTING = register("doLimitedCrafting", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false, (p_296930_, p_296931_) -> {
+   public static final GameRules.Key<GameRules.IntegerValue> RULE_MAX_ENTITY_CRAMMING           = register("maxEntityCramming", GameRules.Category.MOBS, GameRules.IntegerValue.create(0));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_WEATHER_CYCLE                 = register("doWeatherCycle", GameRules.Category.UPDATES, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_LIMITED_CRAFTING              = register("doLimitedCrafting", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false, (p_296930_, p_296931_) -> {
       for(ServerPlayer serverplayer : p_296930_.getPlayerList().getPlayers()) {
          serverplayer.connection.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.LIMITED_CRAFTING, p_296931_.get() ? 1.0F : 0.0F));
       }
-
    }));
-   public static final GameRules.Key<GameRules.IntegerValue> RULE_MAX_COMMAND_CHAIN_LENGTH = register("maxCommandChainLength", GameRules.Category.MISC, GameRules.IntegerValue.create(65536));
+   public static final GameRules.Key<GameRules.IntegerValue> RULE_MAX_COMMAND_CHAIN_LENGTH         = register("maxCommandChainLength", GameRules.Category.MISC, GameRules.IntegerValue.create(65536));
    public static final GameRules.Key<GameRules.IntegerValue> RULE_COMMAND_MODIFICATION_BLOCK_LIMIT = register("commandModificationBlockLimit", GameRules.Category.MISC, GameRules.IntegerValue.create(32768));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_ANNOUNCE_ADVANCEMENTS = register("announceAdvancements", GameRules.Category.CHAT, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DISABLE_RAIDS = register("disableRaids", GameRules.Category.MOBS, GameRules.BooleanValue.create(false));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOINSOMNIA = register("doInsomnia", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_IMMEDIATE_RESPAWN = register("doImmediateRespawn", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false, (p_296928_, p_296929_) -> {
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_ANNOUNCE_ADVANCEMENTS            = register("announceAdvancements", GameRules.Category.CHAT, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DISABLE_RAIDS                    = register("disableRaids", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DOINSOMNIA                       = register("doInsomnia", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_IMMEDIATE_RESPAWN             = register("doImmediateRespawn", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false, (p_296928_, p_296929_) -> {
       for(ServerPlayer serverplayer : p_296928_.getPlayerList().getPlayers()) {
          serverplayer.connection.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.IMMEDIATE_RESPAWN, p_296929_.get() ? 1.0F : 0.0F));
       }
-
    }));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DROWNING_DAMAGE = register("drowningDamage", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_FALL_DAMAGE = register("fallDamage", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_FIRE_DAMAGE = register("fireDamage", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_FREEZE_DAMAGE = register("freezeDamage", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_PATROL_SPAWNING = register("doPatrolSpawning", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_TRADER_SPAWNING = register("doTraderSpawning", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_WARDEN_SPAWNING = register("doWardenSpawning", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_FORGIVE_DEAD_PLAYERS = register("forgiveDeadPlayers", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_UNIVERSAL_ANGER = register("universalAnger", GameRules.Category.MOBS, GameRules.BooleanValue.create(false));
-   public static final GameRules.Key<GameRules.IntegerValue> RULE_PLAYERS_SLEEPING_PERCENTAGE = register("playersSleepingPercentage", GameRules.Category.PLAYER, GameRules.IntegerValue.create(100));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_BLOCK_EXPLOSION_DROP_DECAY = register("blockExplosionDropDecay", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_MOB_EXPLOSION_DROP_DECAY = register("mobExplosionDropDecay", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_TNT_EXPLOSION_DROP_DECAY = register("tntExplosionDropDecay", GameRules.Category.DROPS, GameRules.BooleanValue.create(false));
-   public static final GameRules.Key<GameRules.IntegerValue> RULE_SNOW_ACCUMULATION_HEIGHT = register("snowAccumulationHeight", GameRules.Category.UPDATES, GameRules.IntegerValue.create(1));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_WATER_SOURCE_CONVERSION = register("waterSourceConversion", GameRules.Category.UPDATES, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_LAVA_SOURCE_CONVERSION = register("lavaSourceConversion", GameRules.Category.UPDATES, GameRules.BooleanValue.create(false));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_GLOBAL_SOUND_EVENTS = register("globalSoundEvents", GameRules.Category.MISC, GameRules.BooleanValue.create(true));
-   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_VINES_SPREAD = register("doVinesSpread", GameRules.Category.UPDATES, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DROWNING_DAMAGE              = register("drowningDamage", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_FALL_DAMAGE                  = register("fallDamage", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_FIRE_DAMAGE                  = register("fireDamage", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_FREEZE_DAMAGE                = register("freezeDamage", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_PATROL_SPAWNING           = register("doPatrolSpawning", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_TRADER_SPAWNING           = register("doTraderSpawning", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_WARDEN_SPAWNING           = register("doWardenSpawning", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_FORGIVE_DEAD_PLAYERS         = register("forgiveDeadPlayers", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_UNIVERSAL_ANGER              = register("universalAnger", GameRules.Category.MOBS, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.IntegerValue> RULE_PLAYERS_SLEEPING_PERCENTAGE  = register("playersSleepingPercentage", GameRules.Category.PLAYER, GameRules.IntegerValue.create(100));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_BLOCK_EXPLOSION_DROP_DECAY   = register("blockExplosionDropDecay", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_MOB_EXPLOSION_DROP_DECAY     = register("mobExplosionDropDecay", GameRules.Category.DROPS, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_TNT_EXPLOSION_DROP_DECAY     = register("tntExplosionDropDecay", GameRules.Category.DROPS, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.IntegerValue> RULE_SNOW_ACCUMULATION_HEIGHT     = register("snowAccumulationHeight", GameRules.Category.UPDATES, GameRules.IntegerValue.create(1));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_WATER_SOURCE_CONVERSION      = register("waterSourceConversion", GameRules.Category.UPDATES, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_LAVA_SOURCE_CONVERSION       = register("lavaSourceConversion", GameRules.Category.UPDATES, GameRules.BooleanValue.create(false));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_GLOBAL_SOUND_EVENTS          = register("globalSoundEvents", GameRules.Category.MISC, GameRules.BooleanValue.create(true));
+   public static final GameRules.Key<GameRules.BooleanValue> RULE_DO_VINES_SPREAD              = register("doVinesSpread", GameRules.Category.UPDATES, GameRules.BooleanValue.create(true));
    public static final GameRules.Key<GameRules.BooleanValue> RULE_ENDER_PEARLS_VANISH_ON_DEATH = register("enderPearlsVanishOnDeath", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+
    private final Map<GameRules.Key<?>, GameRules.Value<?>> rules;
 
    private static <T extends GameRules.Value<T>> GameRules.Key<T> register(String p_46190_, GameRules.Category p_46191_, GameRules.Type<T> p_46192_) {
       GameRules.Key<T> key = new GameRules.Key<>(p_46190_, p_46191_);
       GameRules.Type<?> type = GAME_RULE_TYPES.put(key, p_46192_);
       if (type != null) {
-         throw new IllegalStateException("Duplicate game rule registration for " + p_46190_);
+         throw new IllegalStateException("Такое игровое правило [" + p_46190_ + "] уже есть! ");
       } else {
          return key;
       }
@@ -233,23 +230,17 @@ public class GameRules {
    }
 
    public static enum Category {
-      PLAYER("gamerule.category.player"),
-      MOBS("gamerule.category.mobs"),
+      PLAYER  ("gamerule.category.player"  ),
+      MOBS    ("gamerule.category.mobs"    ),
       SPAWNING("gamerule.category.spawning"),
-      DROPS("gamerule.category.drops"),
-      UPDATES("gamerule.category.updates"),
-      CHAT("gamerule.category.chat"),
-      MISC("gamerule.category.misc");
+      DROPS   ("gamerule.category.drops"   ),
+      UPDATES ("gamerule.category.updates" ),
+      CHAT    ("gamerule.category.chat"    ),
+      MISC    ("gamerule.category.misc"    );
 
       private final String descriptionId;
-
-      private Category(String p_46273_) {
-         this.descriptionId = p_46273_;
-      }
-
-      public String getDescriptionId() {
-         return this.descriptionId;
-      }
+      private Category(String TranslateKey) { this.descriptionId = TranslateKey; }
+      public String getDescriptionId() { return this.descriptionId; }
    }
 
    public interface GameRuleTypeVisitor {

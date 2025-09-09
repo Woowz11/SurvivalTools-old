@@ -5729,5 +5729,8 @@
 	"tutorial.socialInteractions.description": "Нажмите %s, чтобы открыть",
 	"tutorial.socialInteractions.title": "Социальные взаимодействия",
 	"upgrade.minecraft.netherite_upgrade": "Незеритовое улучшение",
-	"block.minecraft.unknown": "Неизвестный объект"
+	
+	"block.minecraft.unknown": "Неизвестный объект",
+	"commands.project.get": "Установленный проект: %s",
+	"commands.project.set": "Проект установлен на: %s"
 }

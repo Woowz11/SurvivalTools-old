@@ -86,6 +86,7 @@ import net.minecraft.world.ticks.BlackholeTickAccess;
 import net.minecraft.world.ticks.LevelTickAccess;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.st.enums.SurvivalToolsProjectType;
 import org.slf4j.Logger;
 
 @OnlyIn(Dist.CLIENT)
@@ -796,11 +797,13 @@ public class ClientLevel extends Level {
       private boolean raining;
       private Difficulty difficulty;
       private boolean difficultyLocked;
+      private SurvivalToolsProjectType Project;
 
-      public ClientLevelData(Difficulty p_104843_, boolean p_104844_, boolean p_104845_) {
+      public ClientLevelData(Difficulty p_104843_, boolean p_104844_, boolean p_104845_, SurvivalToolsProjectType project) {
          this.difficulty = p_104843_;
          this.hardcore = p_104844_;
          this.isFlat = p_104845_;
+         this.Project = project;
          this.gameRules = new GameRules();
       }
 
@@ -815,6 +818,9 @@ public class ClientLevel extends Level {
       public int getZSpawn() {
          return this.zSpawn;
       }
+
+      public SurvivalToolsProjectType getProject() { return this.Project; }
+      public void setProject(SurvivalToolsProjectType val) { this.Project = val; }
 
       public float getSpawnAngle() {
          return this.spawnAngle;

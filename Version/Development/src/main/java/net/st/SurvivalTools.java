@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.server.packs.repository.FolderRepositorySource;
 import net.st.lists.STL_Blocks;
 import net.st.lists.STL_Items;
+import net.st.register.STR_Objects;
 import org.slf4j.Logger;
 
 import java.nio.file.Files;

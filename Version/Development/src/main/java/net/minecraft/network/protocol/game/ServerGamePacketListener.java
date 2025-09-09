@@ -86,6 +86,8 @@ public interface ServerGamePacketListener extends ServerPingPacketListener, Serv
 
    void handleChangeDifficulty(ServerboundChangeDifficultyPacket p_133742_);
 
+   void handleChangeProject(ServerboundChangeProjectPacket sbCP);
+
    void handleLockDifficulty(ServerboundLockDifficultyPacket p_133757_);
 
    void handleChatSessionUpdate(ServerboundChatSessionUpdatePacket p_254226_);

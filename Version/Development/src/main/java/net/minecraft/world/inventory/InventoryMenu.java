@@ -42,15 +42,15 @@ public class InventoryMenu extends AbstractContainerMenu {
       super((MenuType<?>)null, 0);
       this.active = p_39707_;
       this.owner = p_39708_;
-      this.addSlot(new ResultSlot(p_39706_.player, this.craftSlots, this.resultSlots, 0, 154, 28));
+      this.addSlot(new ResultSlot(p_39706_.player, this.craftSlots, this.resultSlots, 0, -10000000, -10000000));
 
-      for(int i = 0; i < 2; ++i) {
-         for(int j = 0; j < 2; ++j) {
-            this.addSlot(new Slot(this.craftSlots, j + i * 2, 98 + j * 18, 18 + i * 18));
+      for(int i = 0; i < 2; i++) {
+         for(int j = 0; j < 2; j++) {
+            this.addSlot(new Slot(this.craftSlots, j + i * 2, -10000000, -10000000));
          }
       }
 
-      for(int k = 0; k < 4; ++k) {
+      for(int k = 0; k < 4; k++) {
          final EquipmentSlot equipmentslot = SLOT_IDS[k];
          this.addSlot(new Slot(p_39706_, 39 - k, 8, 8 + k * 18) {
             public void setByPlayer(ItemStack p_270969_, ItemStack p_299540_) {

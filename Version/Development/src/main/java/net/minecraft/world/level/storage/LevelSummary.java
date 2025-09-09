@@ -24,13 +24,13 @@ public class LevelSummary implements Comparable<LevelSummary> {
    @Nullable
    private Component info;
 
-   public LevelSummary(LevelSettings p_251217_, LevelVersion p_249179_, String p_250462_, boolean p_252096_, boolean p_251054_, boolean p_252271_, Path p_252001_) {
+   public LevelSummary(LevelSettings p_251217_, LevelVersion p_249179_, String p_250462_, boolean p_252096_, boolean p_251054_, boolean p_252271_, Path WorldIconPath) {
       this.settings = p_251217_;
       this.levelVersion = p_249179_;
       this.levelId = p_250462_;
       this.locked = p_251054_;
       this.experimental = p_252271_;
-      this.icon = p_252001_;
+      this.icon = WorldIconPath;
       this.requiresManualConversion = p_252096_;
    }
 

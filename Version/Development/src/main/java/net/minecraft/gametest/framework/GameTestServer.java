@@ -103,8 +103,7 @@ public class GameTestServer extends MinecraftServer {
    }
 
    public boolean initServer() {
-      this.setPlayerList(new PlayerList(this, this.registries(), this.playerDataStorage, 1) {
-      });
+      this.setPlayerList(new PlayerList(this, this.registries(), this.playerDataStorage, 1) {});
       this.loadLevel();
       ServerLevel serverlevel = this.overworld();
       serverlevel.setDefaultSpawnPos(this.spawnPos, 0.0F);

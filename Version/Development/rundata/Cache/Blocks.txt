@@ -1,3 +1,24 @@
+"concrete":
+STO_Block{
+	Blockstate(STC_Blockstate{
+		Shapes([Slab, Stairs])
+	})
+	ItemInfo(STO_Item{
+		HasBlockInfo(true)
+		ObjectInfo(STO_Object{
+			ID(concrete)
+			Name(STC_TKey{
+				RU(Бетон)
+				EN(Concrete)
+			})
+			Texture(STC_Texture{
+				Textures({Main=[minecraft:block/concrete]})
+			})
+		})
+	})
+}
+--------------------------------------------------------------------------
+
 "default":
 STO_Block{
 	Blockstate(STC_Blockstate{

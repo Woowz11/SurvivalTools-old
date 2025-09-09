@@ -123,7 +123,7 @@ public class Bootstrap {
       });
       if (SurvivalTools.Dev) {
          getMissingTranslations().forEach((p_179915_) -> {
-            LOGGER.error("Missing translations: {}", (Object)p_179915_);
+            LOGGER.error("Missing translations: " + (Object)p_179915_);
          });
          Commands.validate();
       }

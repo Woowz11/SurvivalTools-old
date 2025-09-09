@@ -5,6 +5,7 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.st.enums.SurvivalToolsProjectType;
 
 public interface LevelData {
    int getXSpawn();
@@ -30,6 +31,8 @@ public interface LevelData {
    GameRules getGameRules();
 
    Difficulty getDifficulty();
+
+   SurvivalToolsProjectType getProject();
 
    boolean isDifficultyLocked();
 

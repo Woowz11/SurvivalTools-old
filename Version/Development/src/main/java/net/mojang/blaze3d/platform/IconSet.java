@@ -15,8 +15,7 @@ import org.apache.commons.lang3.ArrayUtils;
 
 @OnlyIn(Dist.CLIENT)
 public enum IconSet {
-   RELEASE("icons"),
-   SNAPSHOT("icons", "snapshot");
+   RELEASE("icons");
 
    private final String[] path;
    private IconSet(String... IconPath) { this.path = IconPath; }
